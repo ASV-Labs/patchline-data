@@ -1,0 +1,101 @@
+{
+  "id": "GHSA-w4fh-qvv9-3v23",
+  "osv_id": "GHSA-w4fh-qvv9-3v23",
+  "aliases": [
+    "CVE-2026-116684"
+  ],
+  "cves": [
+    "CVE-2026-116684"
+  ],
+  "feed_summary": "Model Context Protocol Python SDK: Server bearer-token authentication accepts tokens issued for a different resource server",
+  "feed_details": "### Summary\nIn affected versions, the SDK's server-side bearer authentication had no way to check that a token was issued for your server (its audience). Where one authorization server issues tokens for several services, a valid token for another service was also accepted by your MCP server.\n\n### Am I affected?\nYes, if your HTTP server uses the SDK's bearer authentication (`auth=AuthSettings(...)` with `token_verifier=`), its authorization server also issues tokens for other services, and your `TokenVerifier` does not check the token's audience (`aud`) itself.\n\nAffected versions:\n\n- `mcp` 1.10.0 through 1.29.1\n- `mcp` 2.0.0 through 2.1.1\n\n### Fix\nUpgrade to:\n\n- 1.x: `mcp` 1.30.0 or later\n- 2.x: `mcp` 2.2.0 or later\n\n**Upgrading alone changes nothing.** The patched versions add a `validate_token_resource` setting that is off unless you set it. To turn the check on, make both of these changes together:\n\n1. Set `validate_token_resource=True` in `AuthSettings`, with `resource_server_url` set to the audience your authorization server puts in tokens for your server.\n2. Return the token's audience from `verify_token()` as `AccessToken.resource`.\n\nA token for another service then gets `401`. With only the first change, every request gets `401`.\n\nIf your `TokenVerifier` already checks the audience, set `validate_token_resource=False` to silence the deprecation warning. The setting will default to `True` in 3.0.\n\nIf you cannot upgrade yet, reject any token whose `aud` does not include your server inside `verify_token()`. That closes the issue on every version.",
+  "published": "2026-10-27T21:06:59Z",
+  "modified": "2026-10-27T21:15:03.825987077Z",
+  "severity": "MODERATE",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "mcp",
+      "layer": "mcp",
+      "introduced": [
+        "2.0.0"
+      ],
+      "fixed": [
+        "2.2.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/mcp"
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "mcp",
+      "layer": "mcp",
+      "introduced": [
+        "1.10.0"
+      ],
+      "fixed": [
+        "1.30.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/mcp"
+    }
+  ],
+  "versions": [
+    "1.10.0",
+    "1.30.0",
+    "2.0.0",
+    "2.2.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-w4fh-qvv9-3v23"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/pull/3447"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/pull/3451"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/commit/0c9136841ff092987a20700ff9c2c9789bda2f40"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/commit/8c2fa6eabacde869d75568e33b9d466b58c2f512"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/modelcontextprotocol/python-sdk"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v1.30.0"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.2.0"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-w4fh-qvv9-3v23",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Model Context Protocol Python SDK: Server bearer-token authentication accepts tokens issu…",
+    "plain": "A moderate-severity advisory affects mcp. Fixed in mcp 1.30.0 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install mcp from PyPI in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package mcp to the patched release for the major line this project uses: 1.30.0, 2.2.0. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read mcp's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-w4fh-qvv9-3v23."
+}

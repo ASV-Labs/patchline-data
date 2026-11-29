@@ -1,0 +1,75 @@
+{
+  "id": "GHSA-w2qp-rph6-63g4",
+  "osv_id": "GHSA-w2qp-rph6-63g4",
+  "aliases": [
+    "CVE-2026-18504"
+  ],
+  "cves": [
+    "CVE-2026-18504"
+  ],
+  "feed_summary": "fastify vulnerable to schema validation bypass via root primitive coercion mismatch",
+  "feed_details": "### Impact\n\n`fastify` before 5.12.1, when a route uses a root-level primitive body schema (for example an integer with a minimum and maximum) and the default type coercion, validates the coerced value but exposes the original, uncoerced value to the route handler. For example, a JSON body `\"10\"` is coerced to the number `10` and passes an integer 1 to 10 schema, but `request.body` stays the string `\"10\"`. An application that trusts the validated type is handed a value that did not satisfy the schema, which can bypass limits the application enforces on that typed value. Object and array body schemas are not affected, they coerce their members in place.\n\n### Patches\n\nUpgrade to `fastify` 5.12.1.\n\n### Workarounds\n\nUntil you can upgrade, avoid relying on the validated type of a root primitive body. Wrap the value in an object schema (object properties are coerced in place), for example accept `{ \"value\": 10 }` and read `request.body.value`, or re-check the type in the handler.",
+  "published": "2026-09-02T15:13:23Z",
+  "modified": "2026-09-02T15:31:16.770992110Z",
+  "severity": "MODERATE",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "fastify",
+      "layer": "framework",
+      "introduced": [],
+      "fixed": [
+        "5.12.1"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/fastify"
+    }
+  ],
+  "versions": [
+    "5.12.1"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/fastify/fastify/security/advisories/GHSA-w2qp-rph6-63g4"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18504"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/fastify/fastify/commit/1ef8a60c87e94f42f666aa15ad68957772a83655"
+    },
+    {
+      "type": "WEB",
+      "url": "https://cna.openjsf.org/security-advisories.html"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/fastify/fastify"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/fastify/fastify/releases/tag/v5.12.1"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-w2qp-rph6-63g4",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "fastify vulnerable to schema validation bypass via root primitive coercion mismatch",
+    "plain": "A moderate-severity advisory affects fastify. Fixed in fastify 5.12.1. The source summary below has the details.",
+    "who": "Projects that install fastify from npm in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package fastify to version 5.12.1 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read fastify's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-w2qp-rph6-63g4."
+}

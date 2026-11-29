@@ -1,0 +1,103 @@
+{
+  "id": "GHSA-4x9p-g9wm-8q7f",
+  "osv_id": "GHSA-4x9p-g9wm-8q7f",
+  "aliases": [
+    "CVE-2026-107291",
+    "PYSEC-2026-4275",
+    "PYSEC-2026-4284"
+  ],
+  "cves": [
+    "CVE-2026-107291"
+  ],
+  "feed_summary": "Pydantic AI OpenTelemetry instrumentation: exception events on tool and agent run spans include content when `include_content=False`",
+  "feed_details": "### Summary\n\nPydantic AI's OpenTelemetry instrumentation supports `InstrumentationSettings(include_content=False)` to exclude message content — user prompts, model completions, tool call arguments and responses, and any other message content — from exported telemetry, so that agents can be monitored without sending sensitive content to the observability backend.\n\nThe message attributes honoured the setting. Several other parts of the same spans did not, and exported content regardless of it:\n\n- **Exceptions.** Recorded as OpenTelemetry exception events, with their message and stack trace, on tool, agent run, model request, embedding and image generation spans, and on realtime session spans. The message of the exception carrying a tool's `ModelRetry` or `ToolFailed` feedback is the text sent back to the model, which can quote tool arguments and results. When a tool ran out of retries, the error that ended the run was chained from the last retry, so its stack trace repeated that text on the run span. Exceptions raised by tool code were recorded with their full message, as were failures of a model request, embedding or image generation, whose messages carry the provider's error response body.\n- **The error status description.** The OpenTelemetry SDK describes a span's ERROR status with the exception's type and message, so the message reached the backend a second time even where the event itself was redacted.\n- **Instructions and the prompted-output template.** The `model_request_parameters` attribute serialized the request's instruction parts in full, exporting the agent's instructions — both static and those built from dependencies at request time — along with the template used to prompt for structured output.\n\n### Details\n\nContent reaches these places because of what they carry rather than through any single missing check, which is why the setting was applied correctly to the message attributes (`gen_ai.input.messages`, `gen_ai.tool.call.arguments`, `gen_ai.tool.call.result`, and so on) while these paths were not: the exception recording and the status description came from the OpenTelemetry SDK's defaults, and the instructions and output template were serialized as part of the request's parameters rather than treated as content.\n\n### Impact\n\nThis does not grant an attacker any new access to the agent or its data: the content is only visible to whoever can read the exported telemetry. The exposure matters when traces are exported to a destination whose audience is broader or less trusted than the agent's own data — a third-party observability vendor or a shared backend — which is the scenario `include_content=False` exists for.\n\n### Who Is Affected\n\nYou are affected if you enabled instrumentation with `include_content=False`. Instructions are exported on every successful run, so no failure is needed to be affected; the exception paths additionally require a tool to raise, or a model, embedding or image generation request to fail. Realtime sessions are affected the same way, through the errors their provider connections report. GHSA-3gh4-cghq-f8v4 stated that retries coming from tool calls were redacted correctly; that was true of the retry prompt in the message attributes but not of the exception event on the tool span. You are not affected if you don't set `include_content=False`.\n\n### Remediation\n\nUpgrade to a patched version. With `include_content=False`, exception events now record only the exception type, error statuses carry no description, and `model_request_parameters` is exported without its instruction content or output template. If you rely on this setting, consider reviewing previously exported traces for exception events, for error status descriptions, and for `model_request_parameters`.\n\n### Workaround for Unpatched Versions\n\nIf you cannot upgrade, scrub the `exception.message` and `exception.stacktrace` event attributes, the error status description, and the instruction parts and `prompted_output_template` within",
+  "published": "2026-10-08T16:48:16Z",
+  "modified": "2026-10-15T14:55:44.755725307Z",
+  "severity": "LOW",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "pydantic-ai",
+      "layer": "ai-sdk",
+      "introduced": [
+        "0.3.4"
+      ],
+      "fixed": [
+        "1.107.6"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/pydantic-ai"
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "pydantic-ai",
+      "layer": "ai-sdk",
+      "introduced": [
+        "2.0.0b1"
+      ],
+      "fixed": [
+        "2.44.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/pydantic-ai"
+    }
+  ],
+  "versions": [
+    "0.3.4",
+    "1.107.6",
+    "2.0.0b1",
+    "2.44.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-4x9p-g9wm-8q7f"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/8403"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/8404"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/8408"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/8428"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/8429"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/commit/4e013c51a50659aba2adf7853bfb22bb77f6a518"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/commit/6b14c74cb281f899a2ae4fae5327111e33f60771"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-4x9p-g9wm-8q7f",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Pydantic AI OpenTelemetry instrumentation: exception events on tool and agent run spans i…",
+    "plain": "A low-severity advisory affects pydantic-ai. Fixed in pydantic-ai 1.107.6 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install pydantic-ai from PyPI in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package pydantic-ai to the patched release for the major line this project uses: 1.107.6, 2.44.0. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pydantic-ai's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-4x9p-g9wm-8q7f."
+}

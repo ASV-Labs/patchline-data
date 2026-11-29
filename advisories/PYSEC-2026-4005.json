@@ -1,0 +1,67 @@
+{
+  "id": "PYSEC-2026-4005",
+  "osv_id": "PYSEC-2026-4005",
+  "aliases": [
+    "CVE-2026-94623"
+  ],
+  "cves": [
+    "CVE-2026-94623"
+  ],
+  "feed_summary": "",
+  "feed_details": "vLLM through 0.29.0 contains a denial of service vulnerability in the NIXL connector's prefix caching implementation that fails to properly validate block counts across multi-prompt completion requests in prefill/decode disaggregated deployments. Attackers can trigger an assertion failure in NixlBaseConnectorWorker._apply_prefix_caching by submitting completion requests with multiple prompts of varying lengths, causing the decode worker to terminate and become unavailable until restarted.",
+  "published": "2026-09-21T22:17:01.123Z",
+  "modified": "2026-09-30T09:15:02.789719832Z",
+  "severity": "UNKNOWN",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "vllm",
+      "layer": "ai-sdk",
+      "introduced": [],
+      "fixed": [
+        "0.30.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/vllm"
+    }
+  ],
+  "versions": [
+    "0.30.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/vllm-project/vllm/blob/v0.29.0/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py#L2642-L2646"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://www.vulncheck.com/advisories/vllm-through-0.29.0-denial-of-service-via-nixl-multi-prompt-assertion-failure"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/vllm-project/vllm/pull/51505"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/vllm-project/vllm"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev",
+    "url": "https://osv.dev/vulnerability/PYSEC-2026-4005",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "vllm: unrated advisory",
+    "plain": "A unrated-severity advisory affects vllm. Fixed in vllm 0.30.0. The source summary below has the details.",
+    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.30.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: PYSEC-2026-4005."
+}

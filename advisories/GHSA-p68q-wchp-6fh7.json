@@ -1,0 +1,78 @@
+{
+  "id": "GHSA-p68q-wchp-6fh7",
+  "osv_id": "GHSA-p68q-wchp-6fh7",
+  "aliases": [
+    "CVE-2026-76169"
+  ],
+  "cves": [
+    "CVE-2026-76169"
+  ],
+  "feed_summary": "fastify vulnerable to authentication bypass via malformed URLs reaching encapsulated not-found handlers",
+  "feed_details": "### Impact\n\nFastify routes a malformed URL under one plugin prefix to the custom not-found handler of a different sibling plugin, invoking the handler registered last and skipping the `preHandler` declared in its `setNotFoundHandler()`. When the request method has no route in the main router, a malformed request target reaches Fastify's internal not-found router before URL decoding and is dispatched through a single shared handler pointer, regardless of prefix and without the normal request lifecycle. An unauthenticated request to a public prefix can therefore reach an authentication-protected not-found handler registered under a different prefix and receive its full response, breaking prefix encapsulation and bypassing the authentication hook. Applications whose private or tenant fallbacks return protected data from a not-found handler are affected.\n\n### Patches\n\nPatched in fastify 5.12.2. Malformed URLs are now routed through the configured `onBadUrl` and `onMaxParamLength` handlers so they fail closed before any application not-found handler runs, and the shared not-found handler pointer has been removed.\n\n### Workarounds\n\nReject malformed request targets before they reach the application, for example at an upstream proxy or gateway, and do not rely on a not-found handler to serve protected data. A global `onRequest` authentication hook does not mitigate this, because the malformed-URL path skips it.",
+  "published": "2026-09-30T23:45:34Z",
+  "modified": "2026-10-01T00:00:05.665955465Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "fastify",
+      "layer": "framework",
+      "introduced": [
+        "4.0.0"
+      ],
+      "fixed": [
+        "5.12.2"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/fastify"
+    }
+  ],
+  "versions": [
+    "4.0.0",
+    "5.12.2"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/fastify/fastify/security/advisories/GHSA-p68q-wchp-6fh7"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76169"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/fastify/fastify/commit/93c239a380f3f2778bb7565fcdf777e91cfe1fbc"
+    },
+    {
+      "type": "WEB",
+      "url": "https://cna.openjsf.org/security-advisories.html"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/fastify/fastify"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/fastify/fastify/releases/tag/v5.12.2"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-p68q-wchp-6fh7",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "fastify vulnerable to authentication bypass via malformed URLs reaching encapsulated not-…",
+    "plain": "A high-severity advisory affects fastify. Fixed in fastify 5.12.2. The source summary below has the details.",
+    "who": "Projects that install fastify from npm in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package fastify to version 5.12.2 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read fastify's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-p68q-wchp-6fh7."
+}

@@ -1,0 +1,75 @@
+{
+  "id": "GHSA-f2g6-542v-9j58",
+  "osv_id": "GHSA-f2g6-542v-9j58",
+  "aliases": [
+    "BIT-pillow-2026-112406",
+    "CVE-2026-112406"
+  ],
+  "cves": [
+    "CVE-2026-112406"
+  ],
+  "feed_summary": "Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle",
+  "feed_details": "```\n============================================================================\nInfinite loop in PdfParser.rewrite_pages on page tree Parent cycle\nLocation: src/PIL/PdfParser.py:505  in PdfParser.rewrite_pages()\nCommit:   a707c6b21c313880d0771e54965d142dd42358b6\n============================================================================\n```\n\nA PDF file of a few hundred bytes makes Pillow hang forever, holding one processor core at 100%, when an application tries to append an image to it. Anyone who can supply the existing PDF to an application that calls `im.save(fp, \"PDF\", append=True)` (or `save_all=True, append=True`) can tie up that worker indefinitely. Memory use stays flat, so only an external timeout stops it.\n\nThe bug is in `PdfParser.rewrite_pages()` in `src/PIL/PdfParser.py` (the `while pages_tree_node_ref:` loop at line 505). For each original page, it walks the `/Parent` chain upward and stops only when it reaches a node with no `/Parent`. It keeps no record of nodes it has already visited, so a loop in that chain never ends. The simplest case is a `/Pages` root that lists itself as its own `/Parent`; a longer cycle among page-tree nodes behaves the same way. The path is `PdfImagePlugin._save()` → `write_catalog()` → `rewrite_pages()`, and it is reached whether the save target is a file path or a `BytesIO`. Plain `Image.open()` pipelines are not affected, because Pillow only parses PDFs on the append path.\n\nThis is a sibling of CVE-2026-42310 (the cyclic trailer `/Prev` loop in the same parser). The `processed_offsets` guard added to `read_prev_trailer()` for that issue does not cover this walk. The loop was introduced in 24ecfe315ab5 (2018-03-03) and has been present in every release since 5.1.0.\n\nThe attached reproducer builds two in-memory PDFs and appends a 4×4 image to each. The normal file finishes in about 45 ms. The 333-byte self-parented file is still spinning inside `rewrite_pages()` when a 5-second watchdog interrupts it. Two alternative fixes are attached: one silently tolerates the cycle, and one rejects the file with an error.\n\n## Details\n\n`PdfParser.rewrite_pages()` walks the `/Parent` chain of every pre-existing page upward and stops only when a node has no `/Parent`. It keeps no record of visited nodes, so a page-tree node whose `/Parent` points at itself, or at any node below it, makes the walk spin forever.\n\nThe following 333-byte file is a valid one-page PDF except that object 2, the page-tree root, declares `/Parent 2 0 R`:\n\n```\n%PDF-1.4\n1 0 obj\n<</Type /Catalog /Pages 2 0 R>>\nendobj\n2 0 obj\n<</Type /Pages /Kids [3 0 R] /Count 1 /Parent 2 0 R>>\nendobj\n3 0 obj\n<</Type /Page /Parent 2 0 R /MediaBox [0 0 10 10]>>\nendobj\nxref\n0 4\n0000000000 65535 f \n0000000009 00000 n \n0000000056 00000 n \n0000000125 00000 n \ntrailer\n<</Size 4 /Root 1 0 R>>\nstartxref\n192\n%%EOF\n```\n\n`Image.new(\"RGB\", (4, 4)).save(io.BytesIO(pdf), \"PDF\", append=True)` on these bytes never returns and holds one core at 100 % (the same happens when the target is a file path opened `r+b`). Interrupting it with `SIGALRM` after 5 s gives this traceback every time:\n\n```\n  File \"src/PIL/PdfImagePlugin.py\", line 263, in _save\n    existing_pdf.write_catalog()\n  File \"src/PIL/PdfParser.py\", line 473, in write_catalog\n    self.rewrite_pages()\n  File \"src/PIL/PdfParser.py\", line 505, in rewrite_pages\n    while pages_tree_node_ref:\n```\n\nThe same file without `/Parent 2 0 R` on object 2 is appended to in ~30 ms.\n\nThe loop:\n\n```python\n# src/PIL/PdfParser.py:483-510\ndef rewrite_pages(self) -> None:\n    pages_tree_nodes_to_delete = []\n    for i, page_ref in enumerate(self.orig_pages):\n        page_info = self.cached_objects[page_ref]\n        del self.xref_table[page_ref.object_id]\n        pages_tree_nodes_to_delete.append(page_info[PdfName(b\"Parent\")])\n        …\n    # delete redundant Pages tree nodes from xref table\n    for pages_tree_node_ref in pages_tree_nodes_to_delete:\n        while pages_tree_node_ref:\n            pages_tree_node = self.cache",
+  "published": "2026-10-21T21:21:07Z",
+  "modified": "2026-10-26T08:56:13.538142549Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "pillow",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "5.1.0"
+      ],
+      "fixed": [
+        "13.0.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/pillow"
+    }
+  ],
+  "versions": [
+    "13.0.0",
+    "5.1.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/python-pillow/Pillow/security/advisories/GHSA-f2g6-542v-9j58"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112406"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/python-pillow/Pillow/commit/b3ebf20c694f2f12537a629c30229a1d5a53f777"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/python-pillow/Pillow"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/python-pillow/Pillow/releases/tag/13.0.0"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-f2g6-542v-9j58",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Pillow: Infinite loop in PdfParser.rewritepages on page tree Parent cycle",
+    "plain": "A high-severity advisory affects pillow. Fixed in pillow 13.0.0. The source summary below has the details.",
+    "who": "Projects that install pillow from PyPI in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package pillow to version 13.0.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pillow's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-f2g6-542v-9j58."
+}

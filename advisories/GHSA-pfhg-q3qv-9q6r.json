@@ -1,0 +1,75 @@
+{
+  "id": "GHSA-pfhg-q3qv-9q6r",
+  "osv_id": "GHSA-pfhg-q3qv-9q6r",
+  "aliases": [
+    "CVE-2026-114060"
+  ],
+  "cves": [
+    "CVE-2026-114060"
+  ],
+  "feed_summary": "SvelteKit: URL redirection to untrusted site via enhanced form submission",
+  "feed_details": "### Impact\nApplications using enhanced form actions (`use:enhance`) on routes that accept paths beginning with `//`, such as catch-all routes, may be vulnerable to an open redirect.\n\n### Patches\nA fix has been prepared for `@sveltejs/kit` 3.0.0. Users should upgrade to 3.0.0 or later.\n\nThe fix preserves leading double slashes in action paths without generating protocol-relative URLs, restricts non-redirect action navigation to the current origin, and includes the origin when comparing action locations with the current page.\n\n### Workarounds\nReject requests whose parsed URL pathname begins with `//` before route resolution, for example in a reverse proxy or a SvelteKit `handle` hook.\n\nAlternatively, disable navigation for non-redirect enhanced form results by supplying a custom submission callback:\n\n```svelte\n<form method=\"POST\" use:enhance={() => ({ update }) => update({ navigate: false })}>\n  <!-- form fields -->\n</form>\n```\n\nThis applies non-redirect results to the current page instead of navigating to the action location.",
+  "published": "2026-10-23T20:58:24Z",
+  "modified": "2026-10-23T21:15:03.741776060Z",
+  "severity": "LOW",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "@sveltejs/kit",
+      "layer": "framework",
+      "introduced": [],
+      "fixed": [
+        "3.0.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/%40sveltejs/kit"
+    }
+  ],
+  "versions": [
+    "3.0.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/sveltejs/kit/security/advisories/GHSA-pfhg-q3qv-9q6r"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114060"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sveltejs/kit/commit/91aae3547c6cd2935d79c09a53e27c740100000a"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/sveltejs/kit"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sveltejs/kit/releases/tag/@sveltejs/kit@3.0.0"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/sveltekit-before-3.0.0-open-redirect-via-enhanced-form-actions"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-pfhg-q3qv-9q6r",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "SvelteKit: URL redirection to untrusted site via enhanced form submission",
+    "plain": "A low-severity advisory affects @sveltejs/kit. Fixed in @sveltejs/kit 3.0.0. The source summary below has the details.",
+    "who": "Projects that install @sveltejs/kit from npm in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package @sveltejs/kit to version 3.0.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @sveltejs/kit's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-pfhg-q3qv-9q6r."
+}

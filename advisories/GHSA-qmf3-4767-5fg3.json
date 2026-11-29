@@ -1,0 +1,84 @@
+{
+  "id": "GHSA-qmf3-4767-5fg3",
+  "osv_id": "PYSEC-2026-4075",
+  "aliases": [
+    "CVE-2026-12771",
+    "PYSEC-2026-4075"
+  ],
+  "cves": [
+    "CVE-2026-12771"
+  ],
+  "feed_summary": "LiteLLM: M2M JWT Handler Has Improper Authorization",
+  "feed_details": "A vulnerability was identified in BerriAI litellm up to 1.82.2. This affects an unknown function of the file litellm/proxy/auth/user_api_key_auth.py of the component M2M JWT Handler. Such manipulation leads to improper authorization. The attack can be launched remotely. A high complexity level is associated with this attack. The exploitability is reported as difficult. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure.",
+  "published": "2026-10-01T16:38:27.039832Z",
+  "modified": "2026-10-01T17:45:12.154411142Z",
+  "severity": "UNKNOWN",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:L",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "litellm",
+      "layer": "ai-sdk",
+      "introduced": [],
+      "fixed": [],
+      "last_affected": [
+        "1.82.2"
+      ],
+      "purl": "pkg:pypi/litellm"
+    }
+  ],
+  "versions": [
+    "1.82.2"
+  ],
+  "has_fix": false,
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12771"
+    },
+    {
+      "type": "WEB",
+      "url": "https://gist.github.com/YLChen-007/70e4e106527f74ddf17953ff0f6c248d"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/BerriAI/litellm"
+    },
+    {
+      "type": "WEB",
+      "url": "https://vuldb.com/cve/CVE-2026-12771"
+    },
+    {
+      "type": "WEB",
+      "url": "https://vuldb.com/submit/811280"
+    },
+    {
+      "type": "WEB",
+      "url": "https://vuldb.com/vuln/372513"
+    },
+    {
+      "type": "WEB",
+      "url": "https://vuldb.com/vuln/372513/cti"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/litellm"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/PYSEC-2026-4075",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "LiteLLM: M2M JWT Handler Has Improper Authorization",
+    "plain": "A unrated-severity advisory affects litellm. There is no fixed release yet. The source summary below has the details.",
+    "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
+    "urgency": "watch",
+    "source": "template"
+  },
+  "fix_prompt": "There is no fixed release of the PyPI package litellm yet. Do not upgrade or remove it. List every place this project uses litellm and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-qmf3-4767-5fg3."
+}

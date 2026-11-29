@@ -1,0 +1,71 @@
+{
+  "id": "PYSEC-2026-4000",
+  "osv_id": "PYSEC-2026-4000",
+  "aliases": [
+    "CVE-2026-93989"
+  ],
+  "cves": [
+    "CVE-2026-93989"
+  ],
+  "feed_summary": "",
+  "feed_details": "vLLM through 0.29.0 fails to properly validate bad_words token indices against the model's generation output width in SamplingParams.update_from_tokenizer(). Attackers can supply out-of-bounds token indices that corrupt logits memory of concurrent requests, causing different in-flight HTTP requests to return incorrect tokens.",
+  "published": "2026-09-19T23:17:10.043Z",
+  "modified": "2026-09-29T09:00:02.993282989Z",
+  "severity": "UNKNOWN",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "vllm",
+      "layer": "ai-sdk",
+      "introduced": [],
+      "fixed": [
+        "0.30.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/vllm"
+    }
+  ],
+  "versions": [
+    "0.30.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/vllm-project/vllm/blob/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/sampling_params.py#L694-L753"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vllm-project/vllm/blob/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/v1/worker/gpu/sample/bad_words.py"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://www.vulncheck.com/advisories/vllm-through-0.29.0-cross-request-logits-corruption-via-bad-words"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/vllm-project/vllm/pull/48824"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/vllm-project/vllm"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev",
+    "url": "https://osv.dev/vulnerability/PYSEC-2026-4000",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "vllm: unrated advisory",
+    "plain": "A unrated-severity advisory affects vllm. Fixed in vllm 0.30.0. The source summary below has the details.",
+    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.30.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: PYSEC-2026-4000."
+}

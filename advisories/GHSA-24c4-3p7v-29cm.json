@@ -1,0 +1,84 @@
+{
+  "id": "GHSA-24c4-3p7v-29cm",
+  "osv_id": "GHSA-24c4-3p7v-29cm",
+  "aliases": [
+    "CVE-2026-128127",
+    "PYSEC-2026-4394"
+  ],
+  "cves": [
+    "CVE-2026-128127"
+  ],
+  "feed_summary": "AIOHTTP: Base64 multipart parts bypass client_max_size",
+  "feed_details": "### Summary\n\nWhen reading a multipart part with `Content-Transfer-Encoding: base64`, `BodyPartReader.read_chunk()` kept reading until the chunk length was a multiple of 4, with no byte limit. A part with a short `Content-Length`, or a long run of whitespace, could cause the entire remaining body to be read into memory within a single call before any size check, or spin on the event loop.\n\n### Impact\n\nAn attacker could bypass `client_max_size` to cause excessive memory use, or block the event loop, with a specially crafted multipart request to any handler that reads multipart data.\n\n---\n\nPatch: https://github.com/aio-libs/aiohttp/commit/a555ab698e08e9baea7386d5b4c0761cb8956fdd",
+  "published": "2026-11-13T21:17:44.460Z",
+  "modified": "2026-11-20T10:11:08.662148714Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "aiohttp",
+      "layer": "framework",
+      "introduced": [],
+      "fixed": [
+        "3.14.4"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/aiohttp"
+    }
+  ],
+  "versions": [
+    "3.14.4"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-24c4-3p7v-29cm"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128127"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/pull/13509"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/pull/13513"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/commit/2d9c5c1062eff0034fb3ab120897a6c1b3ff7041"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/commit/a555ab698e08e9baea7386d5b4c0761cb8956fdd"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/aio-libs/aiohttp"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-24c4-3p7v-29cm",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "AIOHTTP: Base64 multipart parts bypass clientmaxsize",
+    "plain": "A high-severity advisory affects aiohttp. Fixed in aiohttp 3.14.4. The source summary below has the details.",
+    "who": "Projects that install aiohttp from PyPI in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package aiohttp to version 3.14.4 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read aiohttp's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-24c4-3p7v-29cm."
+}

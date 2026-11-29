@@ -1,0 +1,84 @@
+{
+  "id": "GHSA-8fvv-fgr5-f8ch",
+  "osv_id": "GHSA-8fvv-fgr5-f8ch",
+  "aliases": [
+    "CVE-2026-88029",
+    "PYSEC-2026-4294"
+  ],
+  "cves": [
+    "CVE-2026-88029"
+  ],
+  "feed_summary": "pymongo: PYTHON-5994 Use exact match for file ID in GridFS delete methods",
+  "feed_details": "### Impact\n\nWhen reading/writing via an ID with the GridFS API, require an exact match on the given ID. Otherwise, if a Hash is given in place of the ID, it may be interpreted as criteria, overriding the ID match.\n\n### Patches\nPatch available in pymongo >= 4.18.1\n\n### Workarounds\nEnsure your existing workflow _only_ supports exact matching on the GridFS API.",
+  "published": "2026-10-05T23:27:13Z",
+  "modified": "2026-10-15T14:55:35.220353794Z",
+  "severity": "MODERATE",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:L/VI:H/VA:H/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "pymongo",
+      "layer": "database",
+      "introduced": [],
+      "fixed": [
+        "4.18.1"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/pymongo"
+    }
+  ],
+  "versions": [
+    "4.18.1"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/mongo-python-driver/security/advisories/GHSA-8fvv-fgr5-f8ch"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-88029"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/mongo-python-driver/pull/3046"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/mongo-python-driver/commit/3ef1c607859589a0086446ad6f557791a2813681"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/mongo-python-driver/commit/fa676586ba4b399168a4d1d41c30dc2166cc44fd"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/mongodb/mongo-python-driver"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/mongo-python-driver/releases/tag/4.18.1"
+    },
+    {
+      "type": "WEB",
+      "url": "https://jira.mongodb.org/browse/PYTHON-5992"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-8fvv-fgr5-f8ch",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "pymongo: PYTHON-5994 Use exact match for file ID in GridFS delete methods",
+    "plain": "A moderate-severity advisory affects pymongo. Fixed in pymongo 4.18.1. The source summary below has the details.",
+    "who": "Projects that install pymongo from PyPI in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package pymongo to version 4.18.1 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pymongo's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-8fvv-fgr5-f8ch."
+}

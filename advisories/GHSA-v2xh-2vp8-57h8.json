@@ -1,0 +1,103 @@
+{
+  "id": "GHSA-v2xh-2vp8-57h8",
+  "osv_id": "GHSA-v2xh-2vp8-57h8",
+  "aliases": [
+    "CVE-2026-107294",
+    "PYSEC-2026-4280",
+    "PYSEC-2026-4289"
+  ],
+  "cves": [
+    "CVE-2026-107294"
+  ],
+  "feed_summary": "Pydantic AI: Unbounded memory use when downloading remote content via web_fetch or FileUrl",
+  "feed_details": "### Summary\n\nSeveral remote-content download paths in Pydantic AI buffered the entire HTTP response body into memory before enforcing any size limit. An application that exposes the local web-fetch tool (`web_fetch_tool`, or the `WebFetch` capability's local fallback) to untrusted prompts can be driven to fetch an attacker-chosen URL that streams a very large body, exhausting process memory and crashing the worker. The same unbounded buffering applied to `FileUrl` media downloads (`ImageUrl`, `DocumentUrl`, `VideoUrl`, `AudioUrl`).\n\nThis is an **availability** issue only. SSRF protections (scheme allowlist, private-IP and cloud-metadata blocking) are unaffected; there is no confidentiality or integrity impact.\n\n### Details\n\nThe download helpers read the full response body before applying content-size controls, so an existing text-length limit only truncated *after* the whole body was already in memory, and media downloads had no wire-level cap at all. A single large response could grow process memory without bound .\n\n### Who Is Affected\n\nYou are affected if your application registers the local web-fetch tool (or relies on the `WebFetch` capability's local fallback) and exposes the agent to untrusted prompts, or if it downloads large remote `FileUrl`s influenced by untrusted input. Applications that only fetch developer-controlled URLs are not exposed to the model-chosen attack path.\n\n### Remediation\n\nUpgrade to `2.24.0` or later (v2) or `1.107.2` or later (v1). Patched versions enforce a default 50 MiB cap on web-fetch and `FileUrl` downloads while streaming; pass `None` to the limit to restore the previous unbounded behavior.\n\n### Credits\n\nIdentified during internal review of media-download hardening.",
+  "published": "2026-10-08T17:16:28Z",
+  "modified": "2026-10-15T14:55:51.016328589Z",
+  "severity": "MODERATE",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "pydantic-ai",
+      "layer": "ai-sdk",
+      "introduced": [
+        "1.77.0"
+      ],
+      "fixed": [
+        "1.107.2"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/pydantic-ai"
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "pydantic-ai",
+      "layer": "ai-sdk",
+      "introduced": [
+        "2.0.0b1"
+      ],
+      "fixed": [
+        "2.24.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/pydantic-ai"
+    }
+  ],
+  "versions": [
+    "1.107.2",
+    "1.77.0",
+    "2.0.0b1",
+    "2.24.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-v2xh-2vp8-57h8"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/7141"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/7308"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/commit/7a64d049c3f5271a975cd1d64b2fa876d83ede1d"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/commit/e3824a58c82864ed26afb2887619834a4eb86cc8"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/pydantic/pydantic-ai"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v1.107.2"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.24.0"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-v2xh-2vp8-57h8",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Pydantic AI: Unbounded memory use when downloading remote content via webfetch or FileUrl",
+    "plain": "A moderate-severity advisory affects pydantic-ai. Fixed in pydantic-ai 1.107.2 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install pydantic-ai from PyPI in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package pydantic-ai to the patched release for the major line this project uses: 1.107.2, 2.24.0. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pydantic-ai's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-v2xh-2vp8-57h8."
+}

@@ -1,0 +1,75 @@
+{
+  "id": "GHSA-5xm2-6676-qcp9",
+  "osv_id": "GHSA-5xm2-6676-qcp9",
+  "aliases": [
+    "BIT-pillow-2026-112399",
+    "CVE-2026-112399"
+  ],
+  "cves": [
+    "CVE-2026-112399"
+  ],
+  "feed_summary": "Pillow: APNG background disposal allocates full canvas before decompression bomb check",
+  "feed_details": "```\n============================================================================\nAPNG background disposal allocates full canvas before decompression bomb check\nLocation: src/PIL/PngImagePlugin.py:1000  in PngImageFile._seek()\nCommit:   a707c6b21c313880d0771e54965d142dd42358b6\n============================================================================\n```\n\nA 126-byte animated PNG file makes Pillow's `Image.open()` allocate and fill memory sized by the image dimensions the file claims, before Pillow's built-in check for oversized images runs. A file claiming 22000×22000 pixels costs about 1.9 GB. Anyone who can get an application to open an image they supply, with default settings and no further calls such as `load()`, can cause a multi-gigabyte memory spike per file. If the claimed size exceeds the machine's free memory, the operating system kills the process outright.\n\nThe bug is in `PngImageFile._seek()` in `src/PIL/PngImagePlugin.py` (around line 1000). For any APNG, `_open()` calls `self._seek(0)`. When the first `fcTL` chunk requests `OP_BACKGROUND` disposal, `_seek()` calls `Image.core.fill(self.mode, self.size)` with the full IHDR size, which allocates and zero-fills width×height×4 bytes. `OP_PREVIOUS` takes the same path, because frame 0 rewrites it to `OP_BACKGROUND`. This all happens inside the plugin factory, so `Image.open()`'s `_decompression_bomb_check(im.size)` only runs after the memory has been touched. A 1×1 frame rectangle passes the only checks on the way.\n\nBelow available memory, the allocation is freed when `DecompressionBombError` propagates, so sustained pressure needs repeated or concurrent uploads. A 45000×45000 header gets the process killed by the out-of-memory killer on an 8 GB host. The attached reproducer opens two such files that differ in one byte (`dispose_op` 0 vs 1). Both end in `DecompressionBombError`, but peak resident memory is 17 MB for the first and 1864 MB for the second. The eager fill was introduced in 5e4e0fa6ee67 (\"Use disposal settings from previous frame\", December 2020) and first shipped in 8.1.0. Two candidate patches with a regression test are attached.\n\n## Details\n\nFor an APNG whose first `fcTL` chunk requests `OP_BACKGROUND` disposal, `PngImageFile._open()` creates and zero-fills a core image of the full IHDR-declared size. This happens inside the plugin factory, i.e. before `Image.open()` gets to `_decompression_bomb_check(im.size)`, so the check that is meant to reject oversized headers without allocating anything runs only after the allocation has been made and touched.\n\nThe following 126-byte file (all chunk lengths and CRCs valid) makes `Image.open(io.BytesIO(data))`, with default `MAX_IMAGE_PIXELS` and no `load()`, reach 1.86 GB resident (`ru_maxrss`) and then raise `DecompressionBombError`. The byte-identical file with `dispose_op=0` raises the same error at 17 MB.\n\n```\nIHDR  width=22000 height=22000 bit_depth=8 colour_type=6 (RGBA)\nacTL  num_frames=2 num_plays=0\nfcTL  seq=0 w=1 h=1 x=0 y=0 delay=1/10 dispose_op=1 (OP_BACKGROUND) blend_op=0\nIDAT  zlib(00 00 00 00 00)                      # one 1x1 RGBA scanline\nIEND\n```\n\nWith `width=height=45000` (8.1 GB canvas) the same call attempts the full allocation: under a 4 GiB `RLIMIT_AS` it fails with `MemoryError` from the allocator instead of `DecompressionBombError`; without a cap, on an 8 GB host with no swap, the process is OOM-killed.\n\n### Code path\n\n`Image.open()` runs the bomb check only after the plugin's constructor (and therefore `_open()`) has returned:\n\n```python\n# src/PIL/Image.py:3699-3701\n                    im = factory(fp, filename)\n                    _decompression_bomb_check(im.size)\n                    return im\n```\n\nFor a plain PNG that ordering is fine: `PngImageFile._open()` only parses chunks up to the first `IDAT` and records `self._size` from `IHDR`; nothing is allocated from it. For an APNG (`acTL` seen, so `im_n_frames` is set) `_open()` additionally positions on frame 0:\n\n```python\n# src/PIL/P",
+  "published": "2026-10-21T21:17:56Z",
+  "modified": "2026-10-26T08:56:16.789537980Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "pillow",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "8.1.0"
+      ],
+      "fixed": [
+        "13.0.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/pillow"
+    }
+  ],
+  "versions": [
+    "13.0.0",
+    "8.1.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/python-pillow/Pillow/security/advisories/GHSA-5xm2-6676-qcp9"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112399"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/python-pillow/Pillow/commit/f1acfc54c53502948d0d14121872061df931db48"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/python-pillow/Pillow"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/python-pillow/Pillow/releases/tag/13.0.0"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-5xm2-6676-qcp9",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Pillow: APNG background disposal allocates full canvas before decompression bomb check",
+    "plain": "A high-severity advisory affects pillow. Fixed in pillow 13.0.0. The source summary below has the details.",
+    "who": "Projects that install pillow from PyPI in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package pillow to version 13.0.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pillow's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-5xm2-6676-qcp9."
+}

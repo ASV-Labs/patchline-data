@@ -1,0 +1,84 @@
+{
+  "id": "GHSA-h4cc-hm5h-fmm9",
+  "osv_id": "GHSA-h4cc-hm5h-fmm9",
+  "aliases": [
+    "CVE-2026-128131",
+    "PYSEC-2026-4399"
+  ],
+  "cves": [
+    "CVE-2026-128131"
+  ],
+  "feed_summary": "AIOHTTP: Concatenated compressed streams cause excessive CPU use",
+  "feed_details": "### Summary\n\nWhen decompressing a payload made up of many concatenated compressed members (gzip, deflate or zstd), each member was decoded by passing the entire remaining input to a new decompressor, resulting in quadratic CPU time. Empty members produce no output, so `client_max_size` and output backpressure did not limit the work.\n\n### Impact\n\nAn attacker could block the event loop of a server with a specially crafted compressed request body or WebSocket message. A malicious server could do the same to a client.\n\n---\n\nPatch: https://github.com/aio-libs/aiohttp/commit/d925a80539ffd227da1d93ab4a5bff123cc777db",
+  "published": "2026-11-13T21:17:45.087Z",
+  "modified": "2026-11-24T10:11:05.272614658Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "aiohttp",
+      "layer": "framework",
+      "introduced": [],
+      "fixed": [
+        "3.14.4"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/aiohttp"
+    }
+  ],
+  "versions": [
+    "3.14.4"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-h4cc-hm5h-fmm9"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128131"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/pull/13362"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/pull/13391"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/commit/d041d4d0fd48c3f0832084d33be16cf1c4835f85"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/commit/d925a80539ffd227da1d93ab4a5bff123cc777db"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/aio-libs/aiohttp"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-h4cc-hm5h-fmm9",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "AIOHTTP: Concatenated compressed streams cause excessive CPU use",
+    "plain": "A high-severity advisory affects aiohttp. Fixed in aiohttp 3.14.4. The source summary below has the details.",
+    "who": "Projects that install aiohttp from PyPI in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package aiohttp to version 3.14.4 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read aiohttp's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-h4cc-hm5h-fmm9."
+}

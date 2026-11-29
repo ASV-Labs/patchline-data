@@ -1,0 +1,76 @@
+{
+  "id": "GHSA-5r4p-p66f-jhc7",
+  "osv_id": "GHSA-5r4p-p66f-jhc7",
+  "aliases": [
+    "CVE-2026-109955",
+    "CVE-2026-111757"
+  ],
+  "cves": [
+    "CVE-2026-109955",
+    "CVE-2026-111757"
+  ],
+  "feed_summary": "Hono: `serveStatic` decodes the request path a second time, leading to bypass of middleware on static paths",
+  "feed_details": "### Summary\n\n`serveStatic` decodes the request path a second time after Hono has already decoded it for routing. A crafted request can be routed as one path and served as another, so middleware mounted on a static prefix does not run for a file under that prefix.\n\n### Details\n\nHono decodes the request path once before routing. `serveStatic` decoded it again before resolving the file. With a malformed percent-encoded sequence, the first decode leaves part of the path encoded, the router matches the encoded form, and the second decode resolves the real directory. The file is still resolved inside the configured root; this is not a traversal outside it.\n\n### Impact\n\nAn unauthenticated attacker may reach static files without the middleware on their prefix running, for example an authentication check. This affects applications that mount middleware on part of the directory served by `serveStatic`. Applications that serve only public files are not affected.",
+  "published": "2026-10-20T14:36:11Z",
+  "modified": "2026-10-20T14:45:03.780823695Z",
+  "severity": "MODERATE",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "hono",
+      "layer": "framework",
+      "introduced": [
+        "4.12.4"
+      ],
+      "fixed": [
+        "4.13.11"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/hono"
+    }
+  ],
+  "versions": [
+    "4.12.4",
+    "4.13.11"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/honojs/hono/security/advisories/GHSA-5r4p-p66f-jhc7"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111757"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/honojs/hono/commit/8b05c774ef1555c70f5ba5e2991b7e77cc3635cc"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/honojs/hono"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/honojs/hono/releases/tag/v4.13.11"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-5r4p-p66f-jhc7",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Hono: serveStatic decodes the request path a second time, leading to bypass of middleware…",
+    "plain": "A moderate-severity advisory affects hono. Fixed in hono 4.13.11. The source summary below has the details.",
+    "who": "Projects that install hono from npm in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package hono to version 4.13.11 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read hono's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-5r4p-p66f-jhc7."
+}

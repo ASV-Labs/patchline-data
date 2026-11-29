@@ -1,0 +1,78 @@
+{
+  "id": "GHSA-qfvm-cv95-jqjf",
+  "osv_id": "GHSA-qfvm-cv95-jqjf",
+  "aliases": [
+    "CVE-2026-77037"
+  ],
+  "cves": [
+    "CVE-2026-77037"
+  ],
+  "feed_summary": "multer vulnerable to Denial of Service via file descriptor leak on aborted uploads",
+  "feed_details": "### Impact\n\nA vulnerability in multer `2.2.0` allows an attacker to trigger a Denial of Service (DoS) by aborting or truncating multipart uploads. When using `diskStorage`, the destination write stream is not closed if the upload is aborted before it finishes, so each failed request leaks an open file descriptor and retains its disk blocks until the process exits. Repeated failed uploads can exhaust the available file descriptors. All applications using multer's disk storage are affected.\n\n### Patches\n\nUsers should upgrade to `2.3.0`.\n\n### Workarounds\n\nNone.",
+  "published": "2026-09-08T21:29:51Z",
+  "modified": "2026-09-08T21:45:04.619155871Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "multer",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "2.2.0"
+      ],
+      "fixed": [
+        "2.3.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/multer"
+    }
+  ],
+  "versions": [
+    "2.2.0",
+    "2.3.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/expressjs/multer/security/advisories/GHSA-qfvm-cv95-jqjf"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77037"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/expressjs/multer/commit/eef74440b491ef0f976f3d25895e8089ae495df0"
+    },
+    {
+      "type": "WEB",
+      "url": "https://cna.openjsf.org/security-advisories.html"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/expressjs/multer"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/expressjs/multer/releases/tag/v2.3.0"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-qfvm-cv95-jqjf",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "multer vulnerable to Denial of Service via file descriptor leak on aborted uploads",
+    "plain": "A high-severity advisory affects multer. Fixed in multer 2.3.0. The source summary below has the details.",
+    "who": "Projects that install multer from npm in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package multer to version 2.3.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read multer's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-qfvm-cv95-jqjf."
+}

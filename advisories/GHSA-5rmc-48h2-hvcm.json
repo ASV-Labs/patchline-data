@@ -1,0 +1,84 @@
+{
+  "id": "GHSA-5rmc-48h2-hvcm",
+  "osv_id": "GHSA-5rmc-48h2-hvcm",
+  "aliases": [
+    "CVE-2026-128132",
+    "PYSEC-2026-4400"
+  ],
+  "cves": [
+    "CVE-2026-128132"
+  ],
+  "feed_summary": "AIOHTTP: WebSocket receive queue limits bypassed by small or compressed messages",
+  "feed_details": "### Summary\n\nThe WebSocket reader continued parsing frames already received after the receive queue had paused the transport, and empty messages were not counted towards the queue size. With permessage-deflate, a single read of compressed frames could add many megabytes of decompressed messages to the queue.\n\n### Impact\n\nAn attacker could cause excessive memory use in a WebSocket server, or a malicious server against a client, by sending many small or compressed messages faster than the application consumes them.\n\n---\n\nPatch: https://github.com/aio-libs/aiohttp/commit/0ae507423f681161efa77d20052b4054397c7fb6",
+  "published": "2026-11-13T21:17:45.600Z",
+  "modified": "2026-11-24T10:10:35.703988118Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "aiohttp",
+      "layer": "framework",
+      "introduced": [],
+      "fixed": [
+        "3.14.4"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/aiohttp"
+    }
+  ],
+  "versions": [
+    "3.14.4"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5rmc-48h2-hvcm"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128132"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/pull/13393"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/pull/13545"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/pull/13546"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/commit/0ae507423f681161efa77d20052b4054397c7fb6"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/commit/5e54037933fa8422be5fa8a2002d118ed2d4e5e0"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/aio-libs/aiohttp/commit/b62321b6fa264a89f4aca084ad60fc38a59ffa51"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-5rmc-48h2-hvcm",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "AIOHTTP: WebSocket receive queue limits bypassed by small or compressed messages",
+    "plain": "A high-severity advisory affects aiohttp. Fixed in aiohttp 3.14.4. The source summary below has the details.",
+    "who": "Projects that install aiohttp from PyPI in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package aiohttp to version 3.14.4 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read aiohttp's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-5rmc-48h2-hvcm."
+}

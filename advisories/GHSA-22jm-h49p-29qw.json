@@ -1,0 +1,70 @@
+{
+  "id": "GHSA-22jm-h49p-29qw",
+  "osv_id": "GHSA-22jm-h49p-29qw",
+  "aliases": [
+    "CVE-2026-111767"
+  ],
+  "cves": [
+    "CVE-2026-111767"
+  ],
+  "feed_summary": "MCP TypeScript SDK: Experimental tasks were not tied to the session that created them",
+  "feed_details": "### Summary\nIn affected versions, the experimental tasks feature (`taskStore`) did not check which session created a task. Clients sharing one `InMemoryTaskStore` could list, read and cancel each other's tasks.\n\nExperimental tasks are deprecated. The 2026-07-28 specification replaced them with a redesigned extension. The best course of action is to stop using them.\n\n### Am I affected?\nOnly if your HTTP server passes `taskStore` to `McpServer` or `Server`. If `grep -ri taskstore --exclude-dir=node_modules .` finds nothing, you are not affected.\n\nAffected versions: `@modelcontextprotocol/sdk` 1.24.0 through 1.31.0. The 2.x packages are not affected.\n\n### Fix\nUpgrade to `@modelcontextprotocol/sdk` 1.32.0 or later. Each task is now tied to the session that created it, so a client that starts a new session can no longer reach its earlier tasks.\n\nIf you cannot upgrade yet, remove `taskStore`, or create one `InMemoryTaskStore` per session.",
+  "published": "2026-10-20T18:26:54Z",
+  "modified": "2026-10-20T18:45:09.486849334Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "@modelcontextprotocol/sdk",
+      "layer": "mcp",
+      "introduced": [
+        "1.24.0"
+      ],
+      "fixed": [
+        "1.32.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+    }
+  ],
+  "versions": [
+    "1.24.0",
+    "1.32.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-22jm-h49p-29qw"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/2925"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/727075b5bbeb77fbea22041b36b72a73042160fa"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-22jm-h49p-29qw",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "MCP TypeScript SDK: Experimental tasks were not tied to the session that created them",
+    "plain": "A high-severity advisory affects @modelcontextprotocol/sdk. Fixed in @modelcontextprotocol/sdk 1.32.0. The source summary below has the details.",
+    "who": "Projects that install @modelcontextprotocol/sdk from npm in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package @modelcontextprotocol/sdk to version 1.32.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @modelcontextprotocol/sdk's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-22jm-h49p-29qw."
+}

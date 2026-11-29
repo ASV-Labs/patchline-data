@@ -1,0 +1,100 @@
+{
+  "id": "GHSA-pc58-hwjq-p385",
+  "osv_id": "GHSA-pc58-hwjq-p385",
+  "aliases": [
+    "CVE-2026-119348"
+  ],
+  "cves": [
+    "CVE-2026-119348"
+  ],
+  "feed_summary": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses",
+  "feed_details": "Self-hosted Next.js applications (App Router route handlers and the fetch cache) that return a fetched upstream response unchanged can emit a response whose declared framing does not match the body actually sent. When such an application sits behind an HTTP/1.1 reverse proxy that permits pipelined response queueing, a crafted upstream response can desynchronize responses between clients, enabling response injection and disclosure of other clients' responses.",
+  "published": "2026-11-19T22:20:34Z",
+  "modified": "2026-11-19T22:45:06.189800429Z",
+  "severity": "MODERATE",
+  "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "next",
+      "layer": "framework",
+      "introduced": [
+        "16.0.0"
+      ],
+      "fixed": [
+        "16.4.5"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/next"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "next",
+      "layer": "framework",
+      "introduced": [],
+      "fixed": [
+        "15.5.29"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/next"
+    }
+  ],
+  "versions": [
+    "15.5.29",
+    "16.0.0",
+    "16.4.5"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-pc58-hwjq-p385"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119348"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/commit/2842833be3a5a1e5fef0c5fb8c96df74742eef2a"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/commit/848ec29a3fbe68c02edb022efe19b04356997c32"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/vercel/next.js"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/releases/tag/v15.5.29"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.4.5"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nextjs.org/blog/november-2026-security-release"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-pc58-hwjq-p385",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Next.js: proxied responses can leak data between users behind some proxies",
+    "plain": "Self-hosted Next.js route handlers that pass a fetched upstream response through unchanged can send a response whose framing doesn't match its body. Behind certain HTTP/1.1 reverse proxies, a crafted upstream response can mix up replies so one user sees another user's response.",
+    "who": "If you self-host next behind a reverse proxy and have route handlers that return fetched responses as-is.",
+    "urgency": "when-convenient",
+    "source": "agent",
+    "written_at": "2026-11-29T03:45:39.642736+00:00",
+    "writer": "Claude (pre-launch hand run)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package next to the patched release for the major line this project uses: 15.5.29, 16.4.5. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read next's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-pc58-hwjq-p385."
+}

@@ -1,0 +1,116 @@
+{
+  "id": "GHSA-9fm3-97px-rjf6",
+  "osv_id": "GHSA-9fm3-97px-rjf6",
+  "aliases": [
+    "CVE-2026-109932"
+  ],
+  "cves": [
+    "CVE-2026-109932"
+  ],
+  "feed_summary": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering",
+  "feed_details": "### Impact\n\nundici's WebSocket client (including Node.js's bundled `globalThis.WebSocket`) can be driven to exhaust process memory by a malicious or compromised WebSocket server. For every PING frame received, the receiver automatically writes a PONG response to the socket and ignores the `false` return value from `socket.write()`, which is a backpressure signal, so a server that streams small PING frames while never reading the client's PONGs makes the outbound write queue and heap grow without bound until the Node.js process runs out of memory and terminates. The attack is remote and unauthenticated, needs only a normal WebSocket connection, and is asymmetric: small inbound PINGs produce a much larger retained outbound queue. Availability is the only impact. undici 5.x, 6.x, 7.x, and 8.x are affected; the WebSocket client was introduced in 5.15.0.\n\n### Patches\n\nUpgrade to `6.29.1`, `7.30.1`, or `8.12.2`, which pause WebSocket frame parsing when the automatic PONG response hits socket backpressure and resume on drain, bounding the outbound queue.\n\n### Workarounds\n\nNone.",
+  "published": "2026-10-27T19:02:15Z",
+  "modified": "2026-10-27T19:15:22.400702743Z",
+  "severity": "MODERATE",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "undici",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "5.15.0"
+      ],
+      "fixed": [
+        "6.29.1"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/undici"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "undici",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "7.0.0"
+      ],
+      "fixed": [
+        "7.30.1"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/undici"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "undici",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "8.0.0"
+      ],
+      "fixed": [
+        "8.12.2"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/undici"
+    }
+  ],
+  "versions": [
+    "5.15.0",
+    "6.29.1",
+    "7.0.0",
+    "7.30.1",
+    "8.0.0",
+    "8.12.2"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/nodejs/undici/security/advisories/GHSA-9fm3-97px-rjf6"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109932"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/nodejs/undici/commit/39f93e142df03e559fe7c3d1fc7fba9beee2c185"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/nodejs/undici/commit/53944624462b6797560288c55dbd8c66857bb495"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/nodejs/undici/commit/b217373bb024cd93f85eb5b3ffd25684855f60f8"
+    },
+    {
+      "type": "WEB",
+      "url": "https://cna.openjsf.org/security-advisories.html"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/nodejs/undici"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/nodejs/undici/releases/tag/v6.29.1"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-9fm3-97px-rjf6",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buff…",
+    "plain": "A moderate-severity advisory affects undici. Fixed in undici 6.29.1 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install undici from npm in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package undici to the patched release for the major line this project uses: 6.29.1, 7.30.1, 8.12.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read undici's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-9fm3-97px-rjf6."
+}

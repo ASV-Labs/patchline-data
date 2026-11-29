@@ -1,0 +1,98 @@
+{
+  "id": "GHSA-rqp5-r3wg-vg35",
+  "osv_id": "GHSA-rqp5-r3wg-vg35",
+  "aliases": [
+    "CVE-2026-128116"
+  ],
+  "cves": [
+    "CVE-2026-128116"
+  ],
+  "feed_summary": "SvelteKit: Protocol-relative module import during server-side route resolution allows cross-origin script execution",
+  "feed_details": "If an attacker could, using some form of social engineering or other exploit, get a user to use client-side navigation to navigate to a specially-crafted link, the attacker could cause code from another domain to be imported and run on the user's machine. This only affected apps with `router.resolution: 'server'`.",
+  "published": "2026-11-16T14:48:54Z",
+  "modified": "2026-11-16T15:00:10.447165173Z",
+  "severity": "MODERATE",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "@sveltejs/kit",
+      "layer": "framework",
+      "introduced": [
+        "3.0.0"
+      ],
+      "fixed": [
+        "3.1.1"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/%40sveltejs/kit"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@sveltejs/kit",
+      "layer": "framework",
+      "introduced": [],
+      "fixed": [
+        "2.70.4"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/%40sveltejs/kit"
+    }
+  ],
+  "versions": [
+    "2.70.4",
+    "3.0.0",
+    "3.1.1"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/sveltejs/kit/security/advisories/GHSA-rqp5-r3wg-vg35"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128116"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sveltejs/kit/pull/17620"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sveltejs/kit/commit/0a2e58cbccdd46cac20aa5af4e2edf17e0da11dd"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sveltejs/kit/commit/a8f7c1e09f13524d3b71d814bad9c15c9f33ef49"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/sveltejs/kit"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sveltejs/kit/releases/tag/@sveltejs/kit@2.70.4"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sveltejs/kit/releases/tag/@sveltejs/kit@3.1.1"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-rqp5-r3wg-vg35",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "SvelteKit: Protocol-relative module import during server-side route resolution allows cro…",
+    "plain": "A moderate-severity advisory affects @sveltejs/kit. Fixed in @sveltejs/kit 2.70.4 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install @sveltejs/kit from npm in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package @sveltejs/kit to the patched release for the major line this project uses: 2.70.4, 3.1.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @sveltejs/kit's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-rqp5-r3wg-vg35."
+}

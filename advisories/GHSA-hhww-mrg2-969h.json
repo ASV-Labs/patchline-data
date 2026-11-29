@@ -1,0 +1,70 @@
+{
+  "id": "GHSA-hhww-mrg2-969h",
+  "osv_id": "GHSA-hhww-mrg2-969h",
+  "aliases": [],
+  "cves": [],
+  "feed_summary": "LiteLLM vulnerable to reflected XSS in /sso/debug/callback",
+  "feed_details": "### Summary\n\nThe `/sso/debug/callback` endpoint reflected identity-provider-controlled fields into an inline `<script>` block via `json.dumps`, which escapes JSON string syntax but not HTML context characters such as `</script>`. An IdP-returned string field containing `</script>` (for example a user-editable display name) closed the script block and executed attacker JavaScript in the proxy's origin.\n\n### Impact\n\nReflected XSS on the LiteLLM proxy origin. The route required no authentication, so an attacker with an account on the configured IdP whose claims pass such strings through verbatim could complete the SSO flow themselves and deliver the resulting callback URL to a logged-in proxy admin. Scripts executing in the proxy origin can read the dashboard session cookie and act with the victim's privileges, up to full admin account takeover.",
+  "published": "2026-10-27T15:31:56Z",
+  "modified": "2026-10-27T15:47:24.395753522Z",
+  "severity": "MODERATE",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "litellm",
+      "layer": "ai-sdk",
+      "introduced": [
+        "1.65.5"
+      ],
+      "fixed": [
+        "1.85.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/litellm"
+    }
+  ],
+  "versions": [
+    "1.65.5",
+    "1.85.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-hhww-mrg2-969h"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/BerriAI/litellm/pull/27498"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/BerriAI/litellm/commit/13a193367f0ae2e7e8b29913e0d23a32d3bb0457"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/BerriAI/litellm"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.85.0"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-hhww-mrg2-969h",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "LiteLLM vulnerable to reflected XSS in /sso/debug/callback",
+    "plain": "A moderate-severity advisory affects litellm. Fixed in litellm 1.85.0. The source summary below has the details.",
+    "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package litellm to version 1.85.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read litellm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-hhww-mrg2-969h."
+}

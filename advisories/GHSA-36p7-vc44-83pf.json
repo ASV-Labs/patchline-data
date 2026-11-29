@@ -1,0 +1,87 @@
+{
+  "id": "GHSA-36p7-vc44-83pf",
+  "osv_id": "PYSEC-2026-3814",
+  "aliases": [
+    "CVE-2026-45833",
+    "PYSEC-2026-3814"
+  ],
+  "cves": [
+    "CVE-2026-45833"
+  ],
+  "feed_summary": "ChromaDB has a code injection vulnerability",
+  "feed_details": "A code injection vulnerability in version 0.4.17 or later of the ChromaDB Python project allows an authenticated attacker to run arbitrary code on the server by sending a malicious model repository and trust_remote_code set to true in the /api/v2/tenants/default_tenant/databases/default_database/collections/{collection_id} if they have the UPDATE_COLLECTION permission.",
+  "published": "2026-09-10T09:44:49.796549Z",
+  "modified": "2026-09-10T12:15:04.042216507Z",
+  "severity": "UNKNOWN",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "chromadb",
+      "layer": "ai-sdk",
+      "introduced": [
+        "0.4.17"
+      ],
+      "fixed": [],
+      "last_affected": [
+        "1.5.9"
+      ],
+      "purl": "pkg:pypi/chromadb"
+    }
+  ],
+  "versions": [
+    "0.4.17",
+    "1.5.9"
+  ],
+  "has_fix": false,
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-45833"
+    },
+    {
+      "type": "WEB",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-45833"
+    },
+    {
+      "type": "WEB",
+      "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2488430"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/chroma-core/chroma"
+    },
+    {
+      "type": "WEB",
+      "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-45833.json"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.hiddenlayer.com/sai-security-advisory/2026-06-chromadb-5"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/chromadb"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/advisories/GHSA-36p7-vc44-83pf"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/PYSEC-2026-3814",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "ChromaDB has a code injection vulnerability",
+    "plain": "A unrated-severity advisory affects chromadb. There is no fixed release yet. The source summary below has the details.",
+    "who": "Projects that install chromadb from PyPI in an affected version range, directly or through another package.",
+    "urgency": "watch",
+    "source": "template"
+  },
+  "fix_prompt": "There is no fixed release of the PyPI package chromadb yet. Do not upgrade or remove it. List every place this project uses chromadb and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-36p7-vc44-83pf."
+}

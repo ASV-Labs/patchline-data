@@ -1,0 +1,64 @@
+{
+  "id": "GHSA-p6g9-7v3x-m8mv",
+  "osv_id": "PYSEC-2026-4184",
+  "aliases": [
+    "CVE-2026-100650",
+    "PYSEC-2026-4184"
+  ],
+  "cves": [
+    "CVE-2026-100650"
+  ],
+  "feed_summary": "",
+  "feed_details": "vLLM through 0.29.0 fetches and fully materializes remote or inline media before enforcing its documented media controls (the VLLM_MAX_AUDIO_CLIP_FILESIZE_MB compressed-audio size cap, default 25 MB, and the per-modality --limit-mm-per-prompt item limits). Across four ingress paths — the shared media-acquisition layer (HTTPConnection.get_bytes()/async_get_bytes()), the chat completions audio_url/base64 path, the batch speech runner, and the Rust frontend POST /tokenize route — the server reads the entire HTTP response body, base64-decodes the inline payload, or spawns one fetch/decode task per media part, and only then applies the limit (or, on some paths, never applies it). A remote attacker can therefore cause the API server or batch-runner process to allocate memory and consume outbound bandwidth proportional to an attacker-chosen body size or media item count before the request is rejected, resulting in pre-inference memory and bandwidth exhaustion (denial of service). The chat and batch surfaces require an API key when one is configured; the Rust frontend /tokenize route is unauthenticated by design. There is no code execution or data disclosure impact.",
+  "published": "2026-09-26T14:16:47.523Z",
+  "modified": "2026-10-07T10:00:03.384020476Z",
+  "severity": "UNKNOWN",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "vllm",
+      "layer": "ai-sdk",
+      "introduced": [],
+      "fixed": [
+        "0.30.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/vllm"
+    }
+  ],
+  "versions": [
+    "0.30.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://www.vulncheck.com/advisories/vllm-before-0.29.0-resource-exhaustion-via-unbounded-media-materialization"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/vllm-project/vllm/commit/752a3a504485790a2e8491cacbb35c137339ad34"
+    },
+    {
+      "type": "EVIDENCE",
+      "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-p6g9-7v3x-m8mv"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/PYSEC-2026-4184",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "vllm: unrated advisory",
+    "plain": "A unrated-severity advisory affects vllm. Fixed in vllm 0.30.0. The source summary below has the details.",
+    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.30.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-p6g9-7v3x-m8mv."
+}

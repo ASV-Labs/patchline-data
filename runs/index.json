@@ -1,0 +1,16 @@
+{
+ "runs": [
+  {
+   "run_id": "20261129T034539Z",
+   "label": "hand run (pre-launch)",
+   "started": "2026-11-29T03:45:39.626595+00:00",
+   "finished": "2026-11-29T03:45:39.727677+00:00",
+   "date_pt": "2026-11-28",
+   "new": 327,
+   "written": 12,
+   "rejected": 0,
+   "model": "read",
+   "brief": true
+  }
+ ]
+}

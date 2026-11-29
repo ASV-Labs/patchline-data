@@ -1,0 +1,63 @@
+{
+  "id": "GHSA-vfp2-c8pq-v6h6",
+  "osv_id": "PYSEC-2026-4351",
+  "aliases": [
+    "CVE-2026-116176",
+    "PYSEC-2026-4351"
+  ],
+  "cves": [
+    "CVE-2026-116176"
+  ],
+  "feed_summary": "",
+  "feed_details": "vLLM from 0.9.2 before 0.24.0 contains a server-side request forgery vulnerability that allows API callers to force outbound connections by embedding a decode address in the X-Request-Id header. Attackers can make a P2pNcclConnector prefill worker ZMQ-connect to an attacker host, leaking the NCCL unique_id and KV-cache tensors or blocking the worker.",
+  "published": "2026-10-25T14:16:57.160Z",
+  "modified": "2026-10-29T11:00:02.792757334Z",
+  "severity": "UNKNOWN",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:L",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "vllm",
+      "layer": "ai-sdk",
+      "introduced": [
+        "0.9.2"
+      ],
+      "fixed": [
+        "0.24.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/vllm"
+    }
+  ],
+  "versions": [
+    "0.24.0",
+    "0.9.2"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-vfp2-c8pq-v6h6"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://www.vulncheck.com/advisories/vllm-0.9.2-before-0.24.0-ssrf-via-x-request-id-in-p2pncclconnector"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/PYSEC-2026-4351",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "vllm: unrated advisory",
+    "plain": "A unrated-severity advisory affects vllm. Fixed in vllm 0.24.0. The source summary below has the details.",
+    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.24.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-vfp2-c8pq-v6h6."
+}

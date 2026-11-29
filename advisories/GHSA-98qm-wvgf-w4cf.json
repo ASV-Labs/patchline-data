@@ -1,0 +1,82 @@
+{
+  "id": "GHSA-98qm-wvgf-w4cf",
+  "osv_id": "GHSA-98qm-wvgf-w4cf",
+  "aliases": [
+    "CVE-2026-106435"
+  ],
+  "cves": [
+    "CVE-2026-106435"
+  ],
+  "feed_summary": "MongoDB Python Driver: Out-of-bounds read in BSON decoding via a malformed Regex element",
+  "feed_details": "### Impact\nThe C extension's BSON decoder scans a Regex element's pattern and flags strings with strlen before checking the document's remaining length, so a crafted truncated Regex element can read past the end of the caller's buffer. bson.decode and bson.decode_all accept mmap and array buffers, which carry no NUL sentinel; the read can cross into unmapped memory and kill the process with an uncatchable SIGSEGV. Any application decoding untrusted BSON from such buffers is affected — impact is availability only, since the out-of-bounds bytes are never returned as content. NUL-terminated buffers (bytes, bytearray) raise `InvalidBSON` at worst; the driver's own transport and pure-Python installs are not affected. All releases through 4.18.2 are affected when the C extension is loaded.\n\n### Patches\nFixed in PyMongo 4.18.3. Malformed Regex elements now raise InvalidBSON on every accepted buffer type; valid documents decode unchanged.\n\n###  Workarounds\nDecode untrusted BSON only from NUL-terminated buffers — bytes or bytearray — and copy mmap input first, e.g. bytes(mm[:size]).",
+  "published": "2026-10-27T15:36:35Z",
+  "modified": "2026-10-27T15:47:24.276730806Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "pymongo",
+      "layer": "database",
+      "introduced": [
+        "3.9.0"
+      ],
+      "fixed": [
+        "4.18.3"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/pymongo"
+    }
+  ],
+  "versions": [
+    "3.9.0",
+    "4.18.3"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/mongo-python-driver/security/advisories/GHSA-98qm-wvgf-w4cf"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-106435"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/mongo-python-driver/pull/3109"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/mongo-python-driver/commit/bb8d4e195275e75bd94ebeffb53cc747d357fcf4"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/mongodb/mongo-python-driver"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/mongo-python-driver/releases/tag/4.18.3"
+    },
+    {
+      "type": "WEB",
+      "url": "https://jira.mongodb.org/browse/PYTHON-6110"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-98qm-wvgf-w4cf",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "MongoDB Python Driver: Out-of-bounds read in BSON decoding via a malformed Regex element",
+    "plain": "A high-severity advisory affects pymongo. Fixed in pymongo 4.18.3. The source summary below has the details.",
+    "who": "Projects that install pymongo from PyPI in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package pymongo to version 4.18.3 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pymongo's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-98qm-wvgf-w4cf."
+}

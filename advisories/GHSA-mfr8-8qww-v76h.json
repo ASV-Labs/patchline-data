@@ -1,0 +1,76 @@
+{
+  "id": "GHSA-mfr8-8qww-v76h",
+  "osv_id": "GHSA-mfr8-8qww-v76h",
+  "aliases": [
+    "CVE-2026-119790"
+  ],
+  "cves": [
+    "CVE-2026-119790"
+  ],
+  "feed_summary": "Next.js: Information disclosure across root params when a 'use cache' function is called through unstable_cache()",
+  "feed_details": "Next.js applications with `'use cache'` can disclose cached data across root params when the same `'use cache'` function is called both directly during rendering and through `unstable_cache()`, and that function reads a root param. Root params are route parameters of the root layout, and applications commonly use them to scope data, for example per locale.\n\nDuring a cold process start, a cross-request deduplication race allowed an `unstable_cache()` call to join the in-flight fill of a concurrent direct call and receive its result, bypassing the root param check that would normally reject it. `unstable_cache()` then stored that result under a cache key without root params, so subsequent requests for other root param values received the same entry until it is revalidated or evicted. Cached data produced for one root param value is returned to requests for other values.\n\nExploitation requires the `unstable_cache()` request to arrive while the function's first fill after a process start is still in flight. Outside this race, the nesting already throws an error: `'use cache' inside unstable_cache() is unsupported`, and avoiding it is a complete workaround.",
+  "published": "2026-11-16T18:51:22Z",
+  "modified": "2026-11-16T19:15:07.264710675Z",
+  "severity": "MODERATE",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "next",
+      "layer": "framework",
+      "introduced": [
+        "16.3.0"
+      ],
+      "fixed": [
+        "16.4.5"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/next"
+    }
+  ],
+  "versions": [
+    "16.3.0",
+    "16.4.5"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-mfr8-8qww-v76h"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/commit/d605874e5a4b8b6b7dca1b6e07bcabb44d0e2e5b"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/vercel/next.js"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.4.5"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nextjs.org/blog/november-2026-security-release"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-mfr8-8qww-v76h",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Next.js: use cache plus unstable_cache can leak data across root params",
+    "plain": "If the same Next.js use cache function is called both directly and through unstable_cache and it reads a root param, a race on a cold start can return data cached for a different root param value.",
+    "who": "If your next app scopes data by root params, such as locale or tenant, and calls a use cache function through unstable_cache.",
+    "urgency": "when-convenient",
+    "source": "agent",
+    "written_at": "2026-11-29T03:45:39.644146+00:00",
+    "writer": "Claude (pre-launch hand run)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package next to version 16.4.5 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read next's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-mfr8-8qww-v76h."
+}

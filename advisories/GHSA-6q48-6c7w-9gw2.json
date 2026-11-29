@@ -1,0 +1,76 @@
+{
+  "id": "GHSA-6q48-6c7w-9gw2",
+  "osv_id": "GHSA-6q48-6c7w-9gw2",
+  "aliases": [
+    "PYSEC-2026-4320"
+  ],
+  "cves": [],
+  "feed_summary": "certifi bundles emSign root CAs with compromised intermediate CA keys",
+  "feed_details": "Certifi versions before 2026.10.18 include the `emSign ECC Root CA - G3` root certificate in their bundled CA store. Eight eMudhra intermediate CA certificates that chain to this root have compromised private keys and the CA has revoked them. \n\nAn attacker with one of the compromised keys can issue valid-looking certificates for any hostname. If the attacker is also on-path, they can intercept or modify TLS traffic from clients that trust the certifi bundle. Examples include `requests`, `urllib3` and `pip`, and the Python.org macOS installer.\n\nCertifi 2026.10.18 removed all emSign roots from the bundle. Certifi 2026.10.19 restored the emSign roots that are not affected. Upgrade to 2026.10.19 or later, and rebuild container images that vendor certifi.",
+  "published": "2026-10-20T19:35:05Z",
+  "modified": "2026-10-30T14:00:02.590922333Z",
+  "severity": "CRITICAL",
+  "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "certifi",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "2019.03.09"
+      ],
+      "fixed": [
+        "2026.10.18"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/certifi"
+    }
+  ],
+  "versions": [
+    "2019.03.09",
+    "2026.10.18"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/certifi/python-certifi/security/advisories/GHSA-6q48-6c7w-9gw2"
+    },
+    {
+      "type": "WEB",
+      "url": "https://discuss.python.org/t/information-for-python-users-regarding-emudhra-emsign-ca-certificate-security-incident/109576"
+    },
+    {
+      "type": "WEB",
+      "url": "https://emudhra.we-have-a-problem.com"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/certifi/python-certifi"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/certifi"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/advisories/GHSA-6q48-6c7w-9gw2"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-6q48-6c7w-9gw2",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "certifi bundles emSign root CAs with compromised intermediate CA keys",
+    "plain": "A critical-severity advisory affects certifi. Fixed in certifi 2026.10.18. The source summary below has the details.",
+    "who": "Projects that install certifi from PyPI in an affected version range, directly or through another package.",
+    "urgency": "patch-now",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package certifi to version 2026.10.18 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read certifi's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-6q48-6c7w-9gw2."
+}

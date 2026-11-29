@@ -1,0 +1,103 @@
+{
+  "id": "GHSA-h4xc-3qfq-jf93",
+  "osv_id": "GHSA-h4xc-3qfq-jf93",
+  "aliases": [
+    "CVE-2026-107295",
+    "PYSEC-2026-4278",
+    "PYSEC-2026-4287"
+  ],
+  "cves": [
+    "CVE-2026-107295"
+  ],
+  "feed_summary": "Pydantic AI Web chat UI (`Agent.to_web()`, `clai web`): a website visited by the developer can trigger agent runs and server-side tool execution on the local chat endpoint",
+  "feed_details": "### Summary\n\nThe Pydantic AI development web chat UI (`Agent.to_web()`, `clai web`) did not check the content type of requests to its chat endpoint. This allowed a website visited by a developer to submit a request to a chat UI running on that developer's machine, causing the served agent to run and to execute its tools with the privileges and credentials of the local process.\n\nBinding the web UI to localhost — the default — does not prevent this, because a page open in the developer's browser can reach the loopback address.\n\n### Impact\n\nApplications and developers serving an agent through `Agent.to_web()` or `clai web`. The consequences depend on the tools the served agent exposes, and can include data disclosure as well as unwanted tool side effects. Tools marked `requires_approval=True` were not protected either, because the endpoint trusts approval decisions relayed by the client.\n\n### Mitigation\n\nUpgrade to a patched version. The chat endpoint now requires `Content-Type: application/json` and rejects other requests before the request body is parsed and before the agent runs. The bundled chat UI already sends this header; scripts and other non-browser clients that call the endpoint directly may need to be updated to send it.\n\nIf you cannot upgrade, don't run the web UI while browsing untrusted sites, stop it when you aren't using it, and don't serve an agent with side-effecting tools through it.\n\n### Credits\n- Thai Son Dinh from VinSOC Labs (R&D)",
+  "published": "2026-10-08T17:16:36Z",
+  "modified": "2026-10-15T14:55:44.151809973Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:H/A:L",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "pydantic-ai",
+      "layer": "ai-sdk",
+      "introduced": [
+        "1.34.0"
+      ],
+      "fixed": [
+        "1.107.4"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/pydantic-ai"
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "pydantic-ai",
+      "layer": "ai-sdk",
+      "introduced": [
+        "2.0.0b1"
+      ],
+      "fixed": [
+        "2.28.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/pydantic-ai"
+    }
+  ],
+  "versions": [
+    "1.107.4",
+    "1.34.0",
+    "2.0.0b1",
+    "2.28.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-h4xc-3qfq-jf93"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/7382"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/7383"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/commit/d2690201a1834005d382dbf5c47e0ed94ef8bf46"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/commit/dd2abbdfa029c9ad138e7cc0edd2eaeaf9ed69c0"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/pydantic/pydantic-ai"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v1.107.4"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.28.0"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-h4xc-3qfq-jf93",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Pydantic AI Web chat UI (Agent.toweb(), clai web): a website visited by the developer can…",
+    "plain": "A high-severity advisory affects pydantic-ai. Fixed in pydantic-ai 1.107.4 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install pydantic-ai from PyPI in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package pydantic-ai to the patched release for the major line this project uses: 1.107.4, 2.28.0. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pydantic-ai's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-h4xc-3qfq-jf93."
+}

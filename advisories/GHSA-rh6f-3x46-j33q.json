@@ -1,0 +1,60 @@
+{
+  "id": "GHSA-rh6f-3x46-j33q",
+  "osv_id": "PYSEC-2026-4362",
+  "aliases": [
+    "CVE-2026-114054",
+    "PYSEC-2026-4362"
+  ],
+  "cves": [
+    "CVE-2026-114054"
+  ],
+  "feed_summary": "",
+  "feed_details": "vLLM before 0.31.0 contains a cache aliasing vulnerability that allows authenticated attackers to collide shared cache keys by supplying caller-controlled values such as EXIF ImageID or cache_salt. Attackers can set a UUID EXIF ImageID to receive another request's cached processed media, or match cache_salt to a LoRA name to reuse first-block KV state.",
+  "published": "2026-10-21T01:17:28.223Z",
+  "modified": "2026-11-04T11:00:04.171438724Z",
+  "severity": "UNKNOWN",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "vllm",
+      "layer": "ai-sdk",
+      "introduced": [],
+      "fixed": [
+        "0.31.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/vllm"
+    }
+  ],
+  "versions": [
+    "0.31.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-rh6f-3x46-j33q"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://www.vulncheck.com/advisories/vllm-before-0.31.0-cross-request-cache-aliasing-via-exif-imageid-and-prefix-cache-keys"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/PYSEC-2026-4362",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "vllm: unrated advisory",
+    "plain": "A unrated-severity advisory affects vllm. Fixed in vllm 0.31.0. The source summary below has the details.",
+    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.31.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-rh6f-3x46-j33q."
+}

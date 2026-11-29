@@ -1,0 +1,131 @@
+{
+  "id": "GHSA-587h-7wmj-h5pm",
+  "osv_id": "GHSA-587h-7wmj-h5pm",
+  "aliases": [
+    "CVE-2026-112942"
+  ],
+  "cves": [
+    "CVE-2026-112942"
+  ],
+  "feed_summary": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+  "feed_details": "### Summary\n\n`launch-editor` checked `fs.existsSync(fileName)` before passing a supplied path to an editor command. On Windows, an attacker can bypass this check with a crafted path ending in `\\\\..:line:column`. This removes the requirement that the attacker be able to place a file with a malicious filename.\n\nCombined with the `%` escaping issue described in [GHSA-698v-4r3x-3vcv](https://github.com/vitejs/launch-editor/security/advisories/GHSA-698v-4r3x-3vcv), this bypass can lead to OS command injection when an attacker controls the file argument.\n\n### Impact\n\nOnly apps that runs on Windows is affected.\n\n### Details\n\nThe earlier advisory assumed that `fs.existsSync()` required an attacker-controlled filename to exist. This advisory covers a bypass of that requirement.\n\nA crafted value ending in `\\\\..:1:1` is interpreted differently by `launch-editor-middleware`, `launch-editor`, and Windows:\n\n1. `launch-editor-middleware` calls `path.resolve()` while the final path component is `..:1:1`, so it is not treated as a parent-directory component.\n2. `launch-editor` treats `:1:1` as a line-and-column suffix and removes it, leaving a path ending in `\\\\..`.\n3. On Windows, `fs.existsSync()` accepts the resulting path as the existing parent directory even though the attacker-controlled preceding component does not exist.\n4. Because the existence check passes, the crafted filename reaches the Windows shell command.",
+  "published": "2026-10-20T19:48:25Z",
+  "modified": "2026-10-20T20:00:04.608979840Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "layer": "framework",
+      "introduced": [
+        "8.3.0"
+      ],
+      "fixed": [
+        "8.3.3"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/vite"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "layer": "framework",
+      "introduced": [
+        "8.2.0"
+      ],
+      "fixed": [
+        "8.2.4"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/vite"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "layer": "framework",
+      "introduced": [
+        "8.0.0"
+      ],
+      "fixed": [
+        "8.1.6"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/vite"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "layer": "framework",
+      "introduced": [
+        "7.0.0"
+      ],
+      "fixed": [
+        "7.3.7"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/vite"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "layer": "framework",
+      "introduced": [],
+      "fixed": [
+        "6.4.4"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/vite"
+    }
+  ],
+  "versions": [
+    "6.4.4",
+    "7.0.0",
+    "7.3.7",
+    "8.0.0",
+    "8.1.6",
+    "8.2.0",
+    "8.2.4",
+    "8.3.0",
+    "8.3.3"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/vitejs/launch-editor/security/advisories/GHSA-587h-7wmj-h5pm"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112942"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vitejs/launch-editor/commit/f13cd835d4b8e860b1d4d080ad8a490cc2463679"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/vitejs/launch-editor"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vitejs/launch-editor/releases/tag/v2.14.2"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-587h-7wmj-h5pm",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "launch-editor: fs.existsSync() existence check can be bypassed on Windows",
+    "plain": "A high-severity advisory affects vite. Fixed in vite 6.4.4 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install vite from npm in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package vite to the patched release for the major line this project uses: 6.4.4, 7.3.7, 8.1.6, 8.2.4, 8.3.3. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read vite's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-587h-7wmj-h5pm."
+}

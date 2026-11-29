@@ -1,0 +1,103 @@
+{
+  "id": "GHSA-vmxc-h2x2-jmf3",
+  "osv_id": "GHSA-vmxc-h2x2-jmf3",
+  "aliases": [
+    "CVE-2026-107289",
+    "PYSEC-2026-4282",
+    "PYSEC-2026-4291"
+  ],
+  "cves": [
+    "CVE-2026-107289"
+  ],
+  "feed_summary": "Pydantic AI: SSRF cloud-metadata blocklist bypass via IPv6 zone identifiers",
+  "feed_details": "### Summary\n\nWhen an application using Pydantic AI opts a URL into local network access — either a `FileUrl` with `force_download='allow-local'`, or `web_fetch_tool(allow_local_urls=True)` — the cloud-metadata blocklist could be bypassed by appending an IPv6 zone identifier to a metadata address (for example `fd00:ec2::254%251`). The host ignores the zone identifier on a destination that is not link-local and delivers the request to the metadata endpoint anyway, exposing cloud IAM short-term credentials.\n\nThis is an incomplete fix of [GHSA-cqp8-fcvh-x7r3](https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-cqp8-fcvh-x7r3) / [CVE-2026-46678](https://nvd.nist.gov/vuln/detail/CVE-2026-46678) and [GHSA-cg7w-rg45-pc59](https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-cg7w-rg45-pc59) / [CVE-2026-48782](https://nvd.nist.gov/vuln/detail/CVE-2026-48782), themselves follow-ups to [CVE-2026-25580](https://nvd.nist.gov/vuln/detail/CVE-2026-25580). The parent advisory's remediation guaranteed that cloud metadata endpoints are always blocked, even with local access allowed. That guarantee did not hold for zone-scoped spellings of the IPv6 metadata endpoints.\n\n\n### Details\n\nThe cloud-metadata guard compared IPv6 addresses against its blocklist by set membership. Python includes the zone identifier in `IPv6Address` equality and hashing, so a zone-scoped spelling of a blocked address did not match, while the network stack ignores the zone identifier for a destination that is not link-local. The private-range checks, and the IPv4 and transition-form metadata checks, were already unaffected, because they compare by network containment and by packed bytes respectively.\n\nOnly the IPv6 cloud metadata endpoints were reachable this way, so the issue requires an IPv6-enabled environment — for example AWS EC2 or EKS with IPv6, GCP IPv6-only instances, or Scaleway.\n\n### Who Is Affected\n\nYou are affected **only if** your application opts a URL that is, or could be, influenced by untrusted input into local network access, through either:\n\n- a `FileUrl` (`ImageUrl`, `AudioUrl`, `VideoUrl`, `DocumentUrl`) with `force_download='allow-local'`; or\n- `web_fetch_tool(allow_local_urls=True)`, where the model chooses the URL.\n\nBoth are off by default.\n\nYou are **not** affected through the `FileUrl` path if you use any of the bundled integrations to ingest user input, because they do not propagate `force_download` from external data:\n\n- `Agent.to_web` / `clai web`\n- `VercelAIAdapter`\n- `AGUIAdapter` / `Agent.to_ag_ui`\n\n`web_fetch_tool` is configured by your own application, so a client cannot turn on `allow_local_urls`.\n\nApplications that only download from developer-controlled URLs are not affected.\n\n### Remediation\n\nUpgrade to a patched version. The cloud-metadata and private-IP checks now drop an IPv6 zone identifier before evaluating the address, so every blocklist comparison is made on the address itself. A zone identifier is still carried on the connection, so legitimate link-local fetches under local network access continue to work.\n\n### Workaround for Unpatched Versions\n\nAvoid opting into local network access — `force_download='allow-local'` or `web_fetch_tool(allow_local_urls=True)` — on any URL that could be influenced by untrusted input. If you must, reject URL hosts containing `%` before constructing the `FileUrl` or configuring the tool.\n\n### Credits\n\nReported by [@euriconicacio](https://github.com/euriconicacio).",
+  "published": "2026-10-08T16:48:06Z",
+  "modified": "2026-10-15T14:56:18.251254037Z",
+  "severity": "MODERATE",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:N/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "pydantic-ai",
+      "layer": "ai-sdk",
+      "introduced": [
+        "1.56.0"
+      ],
+      "fixed": [
+        "1.107.6"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/pydantic-ai"
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "pydantic-ai",
+      "layer": "ai-sdk",
+      "introduced": [
+        "2.0.0b1"
+      ],
+      "fixed": [
+        "2.44.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/pydantic-ai"
+    }
+  ],
+  "versions": [
+    "1.107.6",
+    "1.56.0",
+    "2.0.0b1",
+    "2.44.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-vmxc-h2x2-jmf3"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/8401"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/8402"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/commit/02157e1b87bd45d3f2e111ce07afdf89f9fb0e5b"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/commit/4da70591460f51a8c4f128eaeef70a33340dbd55"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/pydantic/pydantic-ai"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v1.107.6"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.44.0"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-vmxc-h2x2-jmf3",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Pydantic AI: SSRF cloud-metadata blocklist bypass via IPv6 zone identifiers",
+    "plain": "A moderate-severity advisory affects pydantic-ai. Fixed in pydantic-ai 1.107.6 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install pydantic-ai from PyPI in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package pydantic-ai to the patched release for the major line this project uses: 1.107.6, 2.44.0. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pydantic-ai's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-vmxc-h2x2-jmf3."
+}

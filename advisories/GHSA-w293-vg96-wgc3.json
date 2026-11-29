@@ -1,0 +1,101 @@
+{
+  "id": "GHSA-w293-vg96-wgc3",
+  "osv_id": "GHSA-w293-vg96-wgc3",
+  "aliases": [
+    "CVE-2026-84961"
+  ],
+  "cves": [
+    "CVE-2026-84961"
+  ],
+  "feed_summary": "undici vulnerable to TLS certificate validation bypass via dropped connect options in BalancedPool",
+  "feed_details": "### Impact\n\nundici's `BalancedPool` passes its constructor options through a JSON-based deep clone (`JSON.parse(JSON.stringify(...))`) before forwarding them to each per-upstream `Pool`. JSON cannot represent functions, so a caller-supplied `connect` or `tls` option containing a `checkServerIdentity` callback (or a custom connector function) is silently dropped before it reaches the TLS layer. As a result, a TLS peer whose certificate a custom `checkServerIdentity` was written to reject, but which passes Node's default hostname and chain checks, is silently accepted when the request is made through `BalancedPool`. `Client`, `Pool`, `Agent`, and `RoundRobinPool` destructure `connect`/`tls` before the clone and are not affected. Only applications that use `BalancedPool` with a function-valued `connect`/`tls` option (such as a custom `checkServerIdentity` or connector) are affected.\n\n### Patches\n\nUpgrade to `7.29.1` or `8.10.2`. `BalancedPool` now preserves the `connect` and `tls` options outside the JSON clone, so custom TLS verification callbacks are forwarded to each upstream unchanged.\n\n### Workarounds\n\nUse `Client`, `Pool`, or `Agent` instead of `BalancedPool` for connections that rely on a custom `checkServerIdentity` or connector, until upgraded.",
+  "published": "2026-09-29T18:17:15Z",
+  "modified": "2026-09-29T18:28:14.915098573Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "undici",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "7.24.1"
+      ],
+      "fixed": [
+        "7.29.1"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/undici"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "undici",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "8.0.0"
+      ],
+      "fixed": [
+        "8.10.2"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/undici"
+    }
+  ],
+  "versions": [
+    "7.24.1",
+    "7.29.1",
+    "8.0.0",
+    "8.10.2"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/nodejs/undici/security/advisories/GHSA-w293-vg96-wgc3"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84961"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/nodejs/undici/commit/8f5868fbdbc8f1146dfc1bcd1f2d117790141390"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/nodejs/undici/commit/f690157d728508652fef14673630c71515123e96"
+    },
+    {
+      "type": "WEB",
+      "url": "https://cna.openjsf.org/security-advisories.html"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/nodejs/undici"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/nodejs/undici/releases/tag/v7.29.1"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/nodejs/undici/releases/tag/v8.10.2"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-w293-vg96-wgc3",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "undici vulnerable to TLS certificate validation bypass via dropped connect options in Bal…",
+    "plain": "A high-severity advisory affects undici. Fixed in undici 7.29.1 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install undici from npm in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package undici to the patched release for the major line this project uses: 7.29.1, 8.10.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read undici's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-w293-vg96-wgc3."
+}

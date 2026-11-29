@@ -1,0 +1,103 @@
+{
+  "id": "GHSA-f3mh-rxg3-f5g2",
+  "osv_id": "GHSA-f3mh-rxg3-f5g2",
+  "aliases": [
+    "CVE-2026-119346"
+  ],
+  "cves": [
+    "CVE-2026-119346"
+  ],
+  "feed_summary": "Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes",
+  "feed_details": "Next.js applications that set cookies through `NextResponse` on Edge runtime routes — App Router route handlers and Pages Router Edge API routes — send an internal `x-middleware-set-cookie` header in the public response, duplicating the cookie value and its attributes. This makes HttpOnly cookies, such as session tokens, readable by JavaScript running on the same origin when an application sets a sensitive cookie on an affected response.",
+  "published": "2026-11-19T22:23:21Z",
+  "modified": "2026-11-19T22:45:06.180078081Z",
+  "severity": "MODERATE",
+  "cvss": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "next",
+      "layer": "framework",
+      "introduced": [
+        "15.0.0"
+      ],
+      "fixed": [
+        "15.5.29"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/next"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "next",
+      "layer": "framework",
+      "introduced": [
+        "16.0.0"
+      ],
+      "fixed": [
+        "16.4.5"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/next"
+    }
+  ],
+  "versions": [
+    "15.0.0",
+    "15.5.29",
+    "16.0.0",
+    "16.4.5"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-f3mh-rxg3-f5g2"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119346"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/commit/809be725f033ec7aa4c658ba2b7a084cb039d1f2"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/commit/9fc04bd869ded4900bed7d069832aa2c5f56fa29"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/vercel/next.js"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/releases/tag/v15.5.29"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.4.5"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nextjs.org/blog/november-2026-security-release"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-f3mh-rxg3-f5g2",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Next.js Edge routes leak HttpOnly cookies in a response header",
+    "plain": "When a Next.js Edge runtime route sets a cookie through NextResponse, an internal header repeats the cookie in the public response. That makes HttpOnly cookies such as session tokens readable by JavaScript on the same site, which turns any XSS bug into session theft.",
+    "who": "If you use next with Edge runtime route handlers or Edge API routes that set session or auth cookies.",
+    "urgency": "when-convenient",
+    "source": "agent",
+    "written_at": "2026-11-29T03:45:39.641644+00:00",
+    "writer": "Claude (pre-launch hand run)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package next to the patched release for the major line this project uses: 15.5.29, 16.4.5. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read next's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-f3mh-rxg3-f5g2."
+}

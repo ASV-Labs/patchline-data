@@ -1,0 +1,76 @@
+{
+  "id": "GHSA-r9jc-w898-3fv6",
+  "osv_id": "GHSA-r9jc-w898-3fv6",
+  "aliases": [
+    "CVE-2026-128074"
+  ],
+  "cves": [
+    "CVE-2026-128074"
+  ],
+  "feed_summary": "Nuxt payload URL generation has quadratic cost for repeated slashes in the request path",
+  "feed_details": "### Summary\n\nNuxt strips trailing slashes from the request path with a regular expression whose cost grows quadratically with the length of a run of consecutive slashes. A single unauthenticated request with a long run of slashes can occupy the server's event loop for a noticeable time, delaying every other request handled by the same process.\n\n### Impact\n\nWhen a page is rendered with payload extraction (any route covered by an `isr`, `swr` or `cache` route rule), Nuxt builds the `_payload.json` URL from the raw request path. A path such as `/blog/a` followed by 16,000 slashes and `x`, which fits within Node's default header size limit, takes roughly 0.1 to 0.4 seconds of synchronous CPU time per request, depending on hardware. Concurrent requests to the same process wait for it to finish, so a modest request rate can keep a process saturated.\n\nAn app is affected if it uses Nuxt 4.6.0 or later with server-side rendering and has a route rule like:\n\n```ts\nexport default defineNuxtConfig({\n  routeRules: {\n    '/blog/**': { swr: true },\n  },\n})\n```\n\nThe same pattern is also reachable through the opt-in `experimental.early404` option, for any request path.\n\nApps without `isr`, `swr` or `cache` route rules and without `experimental.early404` are not affected, nor are fully prerendered or client-only apps. The cost is bounded by the maximum request path length, so a reverse proxy with a smaller header limit reduces it further. There is no confidentiality or integrity impact.\n\n### Patches\n\nFixed in `nuxt` 4.6.4. Trailing slashes are now removed with a linear scan instead of a regular expression.\n\n### Workarounds\n\nReject request paths containing repeated slashes before they reach the renderer, for example at the reverse proxy or with a server middleware:\n\n```ts\n// server/middleware/reject-repeated-slashes.ts\nexport default defineEventHandler((event) => {\n  if (event.path.split('?')[0]!.includes('//')) {\n    throw createError({ statusCode: 404 })\n  }\n})\n```\n\nIf you use `experimental.early404`, you can also disable it until you upgrade.\n\n### Credits\n\nThanks to cryptofox9 for reporting this issue.",
+  "published": "2026-11-16T15:00:41Z",
+  "modified": "2026-11-16T15:15:04.037888892Z",
+  "severity": "MODERATE",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "nuxt",
+      "layer": "framework",
+      "introduced": [
+        "4.6.0"
+      ],
+      "fixed": [
+        "4.6.4"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/nuxt"
+    }
+  ],
+  "versions": [
+    "4.6.0",
+    "4.6.4"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/nuxt/nuxt/security/advisories/GHSA-r9jc-w898-3fv6"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128074"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/nuxt/nuxt/commit/97424dd21c59b60cc7ece28576e15069ca0fdbc4"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/nuxt/nuxt"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/nuxt/nuxt/releases/tag/v4.6.4"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-r9jc-w898-3fv6",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Nuxt: one request with many slashes can stall the server",
+    "plain": "Nuxt trims trailing slashes with a pattern whose cost grows quadratically. A single unauthenticated request with a long run of slashes can tie up the server and delay every other request on that process.",
+    "who": "If you run nuxt pages with payload extraction, for example routes using isr, swr or cache route rules.",
+    "urgency": "when-convenient",
+    "source": "agent",
+    "written_at": "2026-11-29T03:45:39.645465+00:00",
+    "writer": "Claude (pre-launch hand run)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package nuxt to version 4.6.4 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read nuxt's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-r9jc-w898-3fv6."
+}

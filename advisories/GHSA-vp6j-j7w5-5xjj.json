@@ -1,0 +1,87 @@
+{
+  "id": "GHSA-vp6j-j7w5-5xjj",
+  "osv_id": "GHSA-vp6j-j7w5-5xjj",
+  "aliases": [
+    "CVE-2026-96748",
+    "PYSEC-2026-4297"
+  ],
+  "cves": [
+    "CVE-2026-96748"
+  ],
+  "feed_summary": "PyMongo: PYTHON-5986 Host injection in PyMongo connection string parsing via percent-encoded delimiters",
+  "feed_details": "### Summary\n\nPyMongo percent-decoded the entire host section of a connection string before splitting it into individual `host:port` entries. A percent-encoded `,` or `:` in a hostname therefore decoded into a real delimiter, injecting an additional attacker-chosen host and port into the client's seed list.\n\n### Impact\n\nAn application that interpolates untrusted input into a MongoDB connection string -- for example, a tenant name or hostname fragment taken from a request -- could be made to add an attacker-controlled server to the seed list. Because `%2C` and `%3A` survive most URL-safety checks and only become delimiters inside PyMongo's parser, input that looks like a single hostname to the application becomes two hosts to the driver. The client may then perform topology discovery and authentication against the attacker's host, exposing credentials, or route operations to it.\n\nUnix domain socket paths, the only host identifiers that legitimately require percent-encoding, are not affected.\n\n### Patches\n\nFixed in PyMongo 4.18.2. Percent-decoding was moved into `split_hosts` and now applies only to Unix domain socket paths, identified by an unescaped `.sock` suffix before decoding, and only after splitting on `,`.\n\n### Workarounds\n\nDo not interpolate untrusted input into the host portion of a connection string. If unavoidable, reject or percent-decode-and-validate the value before building the URI.\n\n### Details\n\nThe decoding was introduced in PyMongo 3.5.0 (PYTHON-1282), where `unquote_plus` was applied to the whole host section in `_validate_uri` and, later, `_parse_srv`, before the string was split on `,` and `:`.",
+  "published": "2026-10-05T23:47:07Z",
+  "modified": "2026-10-15T14:56:13.301997054Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "pymongo",
+      "layer": "database",
+      "introduced": [
+        "3.5.0"
+      ],
+      "fixed": [
+        "4.18.2"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/pymongo"
+    }
+  ],
+  "versions": [
+    "3.5.0",
+    "4.18.2"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/mongo-python-driver/security/advisories/GHSA-vp6j-j7w5-5xjj"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-96748"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/mongo-python-driver/pull/3066"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/mongo-python-driver/commit/1e7a56db4649b14c4c9a6ac20aa4a8d0d1bb238a"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/mongo-python-driver/commit/640dd2383a1a2fb1a10e5222d50ebc0b22a61bd7"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/mongodb/mongo-python-driver"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/mongo-python-driver/blob/4.18.2/doc/changelog.rst"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/mongo-python-driver/releases/tag/4.18.2"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-vp6j-j7w5-5xjj",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "PyMongo: PYTHON-5986 Host injection in PyMongo connection string parsing via percent-enco…",
+    "plain": "A high-severity advisory affects pymongo. Fixed in pymongo 4.18.2. The source summary below has the details.",
+    "who": "Projects that install pymongo from PyPI in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package pymongo to version 4.18.2 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pymongo's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-vp6j-j7w5-5xjj."
+}

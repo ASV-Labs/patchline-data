@@ -1,0 +1,97 @@
+{
+  "id": "GHSA-p293-qw3h-jr36",
+  "osv_id": "GHSA-p293-qw3h-jr36",
+  "aliases": [
+    "CVE-2026-75604"
+  ],
+  "cves": [
+    "CVE-2026-75604"
+  ],
+  "feed_summary": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers",
+  "feed_details": "## Impact\n\nA vulnerability in applications using Pages and App router without Cache Component can lead to remote code execution when the server is hosted on machines using a Windows filesystem.\n\n## Workaround\n\nThere is no known workaround for affected windows-hosted applications. You should upgrade immediately if your server is hosted on Windows.",
+  "published": "2026-09-08T20:51:40Z",
+  "modified": "2026-09-08T21:00:06.133833950Z",
+  "severity": "CRITICAL",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "next",
+      "layer": "framework",
+      "introduced": [
+        "13.4.0"
+      ],
+      "fixed": [
+        "15.5.24"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/next"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "next",
+      "layer": "framework",
+      "introduced": [
+        "16.0.0"
+      ],
+      "fixed": [
+        "16.3.3"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/next"
+    }
+  ],
+  "versions": [
+    "13.4.0",
+    "15.5.24",
+    "16.0.0",
+    "16.3.3"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-p293-qw3h-jr36"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-75604"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/commit/968b9fcb26bdeb8e0a861a9df05361474666d51b"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/commit/b0f3460a92b955d3ca41fccff9a525a2b910fbf3"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/vercel/next.js"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/releases/tag/v15.5.24"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.3.3"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-p293-qw3h-jr36",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers",
+    "plain": "A critical-severity advisory affects next. Fixed in next 15.5.24 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install next from npm in an affected version range, directly or through another package.",
+    "urgency": "patch-now",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package next to the patched release for the major line this project uses: 15.5.24, 16.3.3. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read next's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-p293-qw3h-jr36."
+}

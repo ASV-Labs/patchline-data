@@ -1,0 +1,84 @@
+{
+  "id": "GHSA-g6x2-hccm-hh4m",
+  "osv_id": "GHSA-g6x2-hccm-hh4m",
+  "aliases": [
+    "CVE-2026-102598",
+    "PYSEC-2026-4312"
+  ],
+  "cves": [
+    "CVE-2026-102598"
+  ],
+  "feed_summary": "Werkzeug safe_join() allows Windows special device names",
+  "feed_details": "Werkzeug's `safe_join` function allows Windows device names as filenames when they have an empty ADS marker on NTFS.\n\nThis was previously reported as https://github.com/pallets/werkzeug/security/advisories/GHSA-hgf8-39gv-g3f2, but the added filtering failed to account for the fact Windows allows special device names with an empty ADS marker, such as `NUL:`.\n\n`send_from_directory` uses `safe_join` to safely serve files at user-specified paths under a directory. If the application is running on Windows and NTFS, and the requested path ends with a special device name, the file will be opened successfully, but reading will hang indefinitely.",
+  "published": "2026-10-05T23:48:39Z",
+  "modified": "2026-10-15T14:56:11.020811348Z",
+  "severity": "MODERATE",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "werkzeug",
+      "layer": "framework",
+      "introduced": [],
+      "fixed": [
+        "3.1.9"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/werkzeug"
+    }
+  ],
+  "versions": [
+    "3.1.9"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-g6x2-hccm-hh4m"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102598"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pallets/werkzeug/pull/3309"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pallets/werkzeug/commit/8d77320bcdf3a34941ec06dcf16b03c065cd21b6"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/pallets/werkzeug"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pallets/werkzeug/releases/tag/3.1.9"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/werkzeug"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/advisories/GHSA-g6x2-hccm-hh4m"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-g6x2-hccm-hh4m",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Werkzeug safejoin() allows Windows special device names",
+    "plain": "A moderate-severity advisory affects werkzeug. Fixed in werkzeug 3.1.9. The source summary below has the details.",
+    "who": "Projects that install werkzeug from PyPI in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package werkzeug to version 3.1.9 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read werkzeug's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-g6x2-hccm-hh4m."
+}

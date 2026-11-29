@@ -1,0 +1,51 @@
+{
+  "run_id": "20261129T034539Z",
+  "label": "hand run (pre-launch)",
+  "started": "2026-11-29T03:45:39.626595+00:00",
+  "date_pt": "2026-11-28",
+  "written": [
+    "GHSA-qx49-fqc8-xw99",
+    "GHSA-f3mh-rxg3-f5g2",
+    "GHSA-7qx7-33qx-rqx2",
+    "GHSA-pc58-hwjq-p385",
+    "GHSA-rhh4-g77r-r9qj",
+    "GHSA-vvgp-ww4w-46vf",
+    "GHSA-vc7v-qv4w-wrv8",
+    "GHSA-mfr8-8qww-v76h",
+    "GHSA-hf59-9xwc-2g4p",
+    "GHSA-96x6-fvhx-49hg",
+    "GHSA-r9jc-w898-3fv6",
+    "GHSA-f3x9-2chm-73c8"
+  ],
+  "rejected": [],
+  "notes": [],
+  "model": {
+    "status": "read",
+    "output_file": "handrun-reply.md"
+  },
+  "collect": {
+    "feeds": {
+      "cisa_kev": {
+        "ok": true,
+        "count": 1808
+      },
+      "osv": {
+        "ok": true,
+        "ids": 2595
+      }
+    },
+    "new": 327,
+    "updated": 0,
+    "errors": 0,
+    "finished": "2026-11-29T03:45:39.476377+00:00"
+  },
+  "asked": 12,
+  "writer": "Claude (pre-launch hand run)",
+  "brief": {
+    "date": "2026-11-28",
+    "quiet": true,
+    "new": 0
+  },
+  "finished": "2026-11-29T03:45:39.727677+00:00",
+  "library": 327
+}

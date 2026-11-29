@@ -1,0 +1,84 @@
+{
+  "id": "GHSA-m2v5-74w2-qhcj",
+  "osv_id": "PYSEC-2026-4072",
+  "aliases": [
+    "CVE-2026-12799",
+    "PYSEC-2026-4072"
+  ],
+  "cves": [
+    "CVE-2026-12799"
+  ],
+  "feed_summary": "BerriAI litellm: UI User Enumeration leads to System-Wide Information Disclosure",
+  "feed_details": "A security vulnerability has been detected in BerriAI litellm up to 1.82.2. Affected by this issue is the function ui_view_users of the file litellm/proxy/management_endpoints/internal_user_endpoints.py of the component Incomplete Fix CVE-2025-0628. Such manipulation leads to improper authorization. It is possible to launch the attack remotely. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this disclosure.",
+  "published": "2026-10-01T16:38:27.758579Z",
+  "modified": "2026-10-01T17:45:06.218523454Z",
+  "severity": "UNKNOWN",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "litellm",
+      "layer": "ai-sdk",
+      "introduced": [],
+      "fixed": [],
+      "last_affected": [
+        "1.82.2"
+      ],
+      "purl": "pkg:pypi/litellm"
+    }
+  ],
+  "versions": [
+    "1.82.2"
+  ],
+  "has_fix": false,
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12799"
+    },
+    {
+      "type": "WEB",
+      "url": "https://gist.github.com/YLChen-007/3ace22e33e468d0166fe609c9fdf4184"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/BerriAI/litellm"
+    },
+    {
+      "type": "WEB",
+      "url": "https://vuldb.com/cve/CVE-2026-12799"
+    },
+    {
+      "type": "WEB",
+      "url": "https://vuldb.com/submit/811291"
+    },
+    {
+      "type": "WEB",
+      "url": "https://vuldb.com/vuln/372561"
+    },
+    {
+      "type": "WEB",
+      "url": "https://vuldb.com/vuln/372561/cti"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/litellm"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/PYSEC-2026-4072",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "BerriAI litellm: UI User Enumeration leads to System-Wide Information Disclosure",
+    "plain": "A unrated-severity advisory affects litellm. There is no fixed release yet. The source summary below has the details.",
+    "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
+    "urgency": "watch",
+    "source": "template"
+  },
+  "fix_prompt": "There is no fixed release of the PyPI package litellm yet. Do not upgrade or remove it. List every place this project uses litellm and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-m2v5-74w2-qhcj."
+}

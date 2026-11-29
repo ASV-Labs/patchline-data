@@ -1,0 +1,74 @@
+{
+  "id": "GHSA-m9j8-jcmv-hp69",
+  "osv_id": "GHSA-m9j8-jcmv-hp69",
+  "aliases": [
+    "CVE-2026-128118"
+  ],
+  "cves": [
+    "CVE-2026-128118"
+  ],
+  "feed_summary": "SvelteKit: Build-time server-only module import guard could fail, resulting in server secrets being statically replaced in client bundle",
+  "feed_details": "Under certain circumstances, server-only imports, which typically cannot be included in the client bundle, could make their way into it, potentially exposing secrets. This could only occur when those server-only imports were made through `src/params.js`.",
+  "published": "2026-11-16T14:59:00Z",
+  "modified": "2026-11-16T15:15:04.088326867Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "@sveltejs/kit",
+      "layer": "framework",
+      "introduced": [
+        "3.0.0"
+      ],
+      "fixed": [
+        "3.1.1"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/%40sveltejs/kit"
+    }
+  ],
+  "versions": [
+    "3.0.0",
+    "3.1.1"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/sveltejs/kit/security/advisories/GHSA-m9j8-jcmv-hp69"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128118"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sveltejs/kit/commit/ae07803806f75b8b5662ae4ab92934ca1356fd84"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/sveltejs/kit"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sveltejs/kit/releases/tag/@sveltejs/kit@3.1.1"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-m9j8-jcmv-hp69",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "SvelteKit: Build-time server-only module import guard could fail, resulting in server sec…",
+    "plain": "A high-severity advisory affects @sveltejs/kit. Fixed in @sveltejs/kit 3.1.1. The source summary below has the details.",
+    "who": "Projects that install @sveltejs/kit from npm in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package @sveltejs/kit to version 3.1.1 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @sveltejs/kit's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-m9j8-jcmv-hp69."
+}

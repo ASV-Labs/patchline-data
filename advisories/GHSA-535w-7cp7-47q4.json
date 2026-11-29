@@ -1,0 +1,79 @@
+{
+  "id": "GHSA-535w-7cp7-47q4",
+  "osv_id": "GHSA-535w-7cp7-47q4",
+  "aliases": [
+    "CVE-2026-82333"
+  ],
+  "cves": [
+    "CVE-2026-82333"
+  ],
+  "feed_summary": "multer vulnerable to Denial of Service via oversized array index in field names",
+  "feed_details": "### Impact\n\nmulter is vulnerable to a Denial of Service (DoS) via a crafted array index in multipart field names. The `append-field` dependency parses bracket notation in field names, and a large numeric index such as `items[4294967294]` forces allocation of a maximum-length sparse array. A following field with a non-numeric key on the same base then converts that array to an object by iterating its full length, which consumes CPU synchronously and leaves the process unable to handle other requests. A single HTTP request with a crafted multipart body is sufficient to exploit this, and it affects multer 1.x and 2.x.\n\n### Patches\n\nUsers should upgrade to `2.3.0` and configure `limits.fieldArrayIndexLimit` to the minimum array index their application requires.\n\n### Workarounds\n\nNone.",
+  "published": "2026-09-08T21:28:43Z",
+  "modified": "2026-09-08T21:45:04.619334872Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "multer",
+      "layer": "build-and-tooling",
+      "introduced": [],
+      "fixed": [
+        "2.3.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/multer"
+    }
+  ],
+  "versions": [
+    "2.3.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/expressjs/multer/security/advisories/GHSA-535w-7cp7-47q4"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-82333"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/expressjs/multer/pull/1438"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/expressjs/multer/commit/73c1759fa93b87366bc6dbd7abe1b80ddff7d27c"
+    },
+    {
+      "type": "WEB",
+      "url": "https://cna.openjsf.org/security-advisories.html"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/expressjs/multer"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/expressjs/multer/releases/tag/v2.3.0"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-535w-7cp7-47q4",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "multer vulnerable to Denial of Service via oversized array index in field names",
+    "plain": "A high-severity advisory affects multer. Fixed in multer 2.3.0. The source summary below has the details.",
+    "who": "Projects that install multer from npm in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package multer to version 2.3.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read multer's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-535w-7cp7-47q4."
+}

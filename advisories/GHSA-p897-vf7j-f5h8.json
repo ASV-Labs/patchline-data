@@ -1,0 +1,84 @@
+{
+  "id": "GHSA-p897-vf7j-f5h8",
+  "osv_id": "PYSEC-2026-4074",
+  "aliases": [
+    "CVE-2026-12797",
+    "PYSEC-2026-4074"
+  ],
+  "cves": [
+    "CVE-2026-12797"
+  ],
+  "feed_summary": "BerriAI litellm has Security Feature Bypass in BannedKeywords and AzureContentSafety Guardrails via call_type Mismatch on Async Endpoints",
+  "feed_details": "A security flaw has been discovered in BerriAI litellm up to 1.82.5. Affected is the function async_pre_call_hook of the file enterprise/enterprise_hooks/banned_keywords.py of the component Completions Interface. The manipulation of the argument prompt results in incorrect authorization. The attack may be performed from remote. The exploit has been released to the public and may be used for attacks. The vendor was contacted early about this disclosure.",
+  "published": "2026-10-01T16:38:27.585513Z",
+  "modified": "2026-10-01T17:45:12.788897601Z",
+  "severity": "UNKNOWN",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "litellm",
+      "layer": "ai-sdk",
+      "introduced": [],
+      "fixed": [],
+      "last_affected": [
+        "1.82.5"
+      ],
+      "purl": "pkg:pypi/litellm"
+    }
+  ],
+  "versions": [
+    "1.82.5"
+  ],
+  "has_fix": false,
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12797"
+    },
+    {
+      "type": "WEB",
+      "url": "https://gist.github.com/YLChen-007/078179224f07cc4e39e4f141a18c817a"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/BerriAI/litellm"
+    },
+    {
+      "type": "WEB",
+      "url": "https://vuldb.com/cve/CVE-2026-12797"
+    },
+    {
+      "type": "WEB",
+      "url": "https://vuldb.com/submit/811288"
+    },
+    {
+      "type": "WEB",
+      "url": "https://vuldb.com/vuln/372559"
+    },
+    {
+      "type": "WEB",
+      "url": "https://vuldb.com/vuln/372559/cti"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/litellm"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/PYSEC-2026-4074",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "BerriAI litellm has Security Feature Bypass in BannedKeywords and AzureContentSafety Guar…",
+    "plain": "A unrated-severity advisory affects litellm. There is no fixed release yet. The source summary below has the details.",
+    "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
+    "urgency": "watch",
+    "source": "template"
+  },
+  "fix_prompt": "There is no fixed release of the PyPI package litellm yet. Do not upgrade or remove it. List every place this project uses litellm and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-p897-vf7j-f5h8."
+}

@@ -1,0 +1,135 @@
+{
+  "id": "GHSA-698v-4r3x-3vcv",
+  "osv_id": "GHSA-698v-4r3x-3vcv",
+  "aliases": [
+    "CVE-2026-112943"
+  ],
+  "cves": [
+    "CVE-2026-112943"
+  ],
+  "feed_summary": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
+  "feed_details": "### Summary\n\n`launch-editor` did not escape `%` on Windows when passing an argument to `cmd`. When an environment variable contained a malicious value, it was possible that that content to be executed.\n\n### Impact\n\nOnly apps that match all of the following conditions are affected:\n\n- The user uses Windows\n- An attacker can place a file with the malicious filename containing `&` or `%`\n- Either of\n  - An attacker can inject an environment variable with a malicious value\n  - An attacker can add a NTFS alternate data stream to the file placed\n\n### Details\n\nUnlike `.sh` files, `.bat` / `.cmd` files on Windows cannot be called directly using [`child_process.spawn`](https://nodejs.org/docs/latest-v24.x/api/child_process.html#child_processspawncommand-args-options) and requires passing them as an argument of `cmd.exe`. To do so, launch-editor escapes the arguments passed to `cmd.exe`. But `launch-editor` did not escape `%` which is used for environment variables.\n\nBecause `launch-editor` checks if the argument matches an existing filename, the attack requires the attacker to be able to place a file.\n\n- If the attacker can inject an environment variable as well, they can include the subcommand in the env variable (e.g. set ` &calc.exe ` to `%ENV%`) and call `launchEditor` with `something%ENV%`.\n- If the attacker can place a NTFS alternate data stream to the file (e.g. a NTFS alternate data stream named `~-38%calc.exe`), they can call `launchEditor` with `something %CMDCMDLINE:~-38%calc.exe`.\n- If the attacker can create a filename containing the `%CD%` and the subcommand (e.g. `&calc.exe `), they can call `launchEditor` with `./%CD%`",
+  "published": "2026-10-20T18:30:24Z",
+  "modified": "2026-10-20T18:45:09.467993691Z",
+  "severity": "MODERATE",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "layer": "framework",
+      "introduced": [
+        "8.3.0"
+      ],
+      "fixed": [
+        "8.3.3"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/vite"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "layer": "framework",
+      "introduced": [
+        "8.2.0"
+      ],
+      "fixed": [
+        "8.2.4"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/vite"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "layer": "framework",
+      "introduced": [
+        "8.0.0"
+      ],
+      "fixed": [
+        "8.1.6"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/vite"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "layer": "framework",
+      "introduced": [
+        "7.0.0"
+      ],
+      "fixed": [
+        "7.3.7"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/vite"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "layer": "framework",
+      "introduced": [],
+      "fixed": [
+        "6.4.4"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/vite"
+    }
+  ],
+  "versions": [
+    "6.4.4",
+    "7.0.0",
+    "7.3.7",
+    "8.0.0",
+    "8.1.6",
+    "8.2.0",
+    "8.2.4",
+    "8.3.0",
+    "8.3.3"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/vitejs/launch-editor/security/advisories/GHSA-698v-4r3x-3vcv"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112943"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vitejs/launch-editor/pull/155"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vitejs/launch-editor/commit/3c2f9bf2ff8fe63d056a8f9cc52d825b66ca79fc"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/vitejs/launch-editor"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vitejs/launch-editor/releases/tag/v2.14.2"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-698v-4r3x-3vcv",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
+    "plain": "A moderate-severity advisory affects vite. Fixed in vite 6.4.4 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install vite from npm in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package vite to the patched release for the major line this project uses: 6.4.4, 7.3.7, 8.1.6, 8.2.4, 8.3.3. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read vite's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-698v-4r3x-3vcv."
+}

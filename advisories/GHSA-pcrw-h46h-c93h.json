@@ -1,0 +1,129 @@
+{
+  "id": "GHSA-pcrw-h46h-c93h",
+  "osv_id": "GHSA-pcrw-h46h-c93h",
+  "aliases": [
+    "BIT-mongoose-2026-125120",
+    "CVE-2026-125120"
+  ],
+  "cves": [
+    "CVE-2026-125120"
+  ],
+  "feed_summary": "Mongoose: sanitizeFilter not applied on countDocuments",
+  "feed_details": "### Impact\n\n`sanitizeFilter` is Mongoose's mechanism for protecting against query selector injection attacks. In older versions of Mongoose, `sanitizeFilter` was not applied for `countDocuments()` queries.\n\n### Patches\n\nPatches have been released for all supported Mongoose major release lines. Please upgrade to the following versions depending on which major version of Mongoose applications are using.\n\n1. `^9.9.2`\n2. `^8.24.3`\n3. `^7.8.12`\n4. `^6.13.11`\n\n### Workarounds\n\nMiddleware:\n\n```javascript\nmongoose.plugin(function() {\n  schema.pre('countDocuments', function() {\n    // This will always apply `sanitizeFilter` on `countDocuments`\n    mongoose.sanitizeFilter(this.getFilter());\n  });\n});\n```",
+  "published": "2026-11-10T19:37:32Z",
+  "modified": "2026-11-27T06:55:45.157080893Z",
+  "severity": "CRITICAL",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "mongoose",
+      "layer": "database",
+      "introduced": [],
+      "fixed": [
+        "6.13.11"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/mongoose"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "mongoose",
+      "layer": "database",
+      "introduced": [
+        "7.0.0"
+      ],
+      "fixed": [
+        "7.8.12"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/mongoose"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "mongoose",
+      "layer": "database",
+      "introduced": [
+        "8.0.0"
+      ],
+      "fixed": [
+        "8.24.3"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/mongoose"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "mongoose",
+      "layer": "database",
+      "introduced": [
+        "9.0.0"
+      ],
+      "fixed": [
+        "9.9.2"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/mongoose"
+    }
+  ],
+  "versions": [
+    "6.13.11",
+    "7.0.0",
+    "7.8.12",
+    "8.0.0",
+    "8.24.3",
+    "9.0.0",
+    "9.9.2"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/Automattic/mongoose/security/advisories/GHSA-pcrw-h46h-c93h"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125120"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Automattic/mongoose/commit/7e912af3fac52cb0eea4cd71e24d65318916831a"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Automattic/mongoose/commit/8b10d5760bb181f5bf5d01495cde161c8aed0557"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Automattic/mongoose/commit/b1df045aab076b740fdaec14a15a44c694b85b7d"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Automattic/mongoose/commit/b5003d3915db1cf9209c38a4b93cf3a92cddd710"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/Automattic/mongoose"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Automattic/mongoose/releases/tag/6.13.11"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-pcrw-h46h-c93h",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Mongoose: sanitizeFilter not applied on countDocuments",
+    "plain": "A critical-severity advisory affects mongoose. Fixed in mongoose 6.13.11 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install mongoose from npm in an affected version range, directly or through another package.",
+    "urgency": "patch-now",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package mongoose to the patched release for the major line this project uses: 6.13.11, 7.8.12, 8.24.3, 9.9.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read mongoose's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-pcrw-h46h-c93h."
+}

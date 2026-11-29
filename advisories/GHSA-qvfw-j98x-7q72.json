@@ -1,0 +1,75 @@
+{
+  "id": "GHSA-qvfw-j98x-7q72",
+  "osv_id": "GHSA-qvfw-j98x-7q72",
+  "aliases": [
+    "CVE-2026-77063"
+  ],
+  "cves": [
+    "CVE-2026-77063"
+  ],
+  "feed_summary": "multer vulnerable to file size limit bypass via async fileFilter race condition",
+  "feed_details": "### Impact\n\nWhen `multer` is configured with an asynchronous `fileFilter`, the `limits.fileSize` limit can be bypassed. The `'limit'` event is registered inside the async `fileFilter` callback, so if a file exceeds `limits.fileSize` before that callback runs, the event is missed and the oversized upload is accepted instead of being rejected with a `LIMIT_FILE_SIZE` error. Applications that rely on `limits.fileSize` to reject oversized uploads are affected on all upload methods (`.single()`, `.array()`, `.fields()`, `.any()`). Uploads using a synchronous `fileFilter` are not affected.\n\n### Patches\n\nUsers should upgrade to `2.3.0`.\n\n### Workarounds\n\nUse a synchronous `fileFilter`, or validate the uploaded file size after the upload completes.",
+  "published": "2026-09-08T21:29:42Z",
+  "modified": "2026-09-08T21:45:04.622654725Z",
+  "severity": "LOW",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "multer",
+      "layer": "build-and-tooling",
+      "introduced": [],
+      "fixed": [
+        "2.3.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/multer"
+    }
+  ],
+  "versions": [
+    "2.3.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/expressjs/multer/security/advisories/GHSA-qvfw-j98x-7q72"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77063"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/expressjs/multer/commit/ab6aeae650328cf31799dcfa4c3e116ba8faaacc"
+    },
+    {
+      "type": "WEB",
+      "url": "https://cna.openjsf.org/security-advisories.html"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/expressjs/multer"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/expressjs/multer/releases/tag/v2.3.0"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-qvfw-j98x-7q72",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "multer vulnerable to file size limit bypass via async fileFilter race condition",
+    "plain": "A low-severity advisory affects multer. Fixed in multer 2.3.0. The source summary below has the details.",
+    "who": "Projects that install multer from npm in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package multer to version 2.3.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read multer's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-qvfw-j98x-7q72."
+}

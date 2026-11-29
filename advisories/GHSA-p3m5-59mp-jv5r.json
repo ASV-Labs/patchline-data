@@ -1,0 +1,85 @@
+{
+  "id": "GHSA-p3m5-59mp-jv5r",
+  "osv_id": "GHSA-p3m5-59mp-jv5r",
+  "aliases": [
+    "CVE-2026-94482"
+  ],
+  "cves": [
+    "CVE-2026-94482"
+  ],
+  "feed_summary": "Next.js: Denial of Service in App Router using Server Actions",
+  "feed_details": "## Impact\n\nCrafted requests targeting Next.js applications using App Router with at least one Server Action can lead to excessive CPU usage blocking processing of further requests in the same process.\n\n## Workarounds\n\nNo workaround exists besides upgrading. Applications using Pages Router or not using Server Actions are not vulnerable.",
+  "published": "2026-10-22T15:50:34Z",
+  "modified": "2026-10-22T16:00:09.130954454Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "next",
+      "layer": "framework",
+      "introduced": [
+        "13.0.0"
+      ],
+      "fixed": [
+        "15.5.28"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/next"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "next",
+      "layer": "framework",
+      "introduced": [
+        "16.0.0"
+      ],
+      "fixed": [
+        "16.4.1"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/next"
+    }
+  ],
+  "versions": [
+    "13.0.0",
+    "15.5.28",
+    "16.0.0",
+    "16.4.1"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-p3m5-59mp-jv5r"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/vercel/next.js"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/releases/tag/v15.5.28"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.4.1"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-p3m5-59mp-jv5r",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Next.js: Denial of Service in App Router using Server Actions",
+    "plain": "A high-severity advisory affects next. Fixed in next 15.5.28 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install next from npm in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package next to the patched release for the major line this project uses: 15.5.28, 16.4.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read next's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-p3m5-59mp-jv5r."
+}

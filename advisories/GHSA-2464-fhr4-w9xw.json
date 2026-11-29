@@ -1,0 +1,93 @@
+{
+  "id": "GHSA-2464-fhr4-w9xw",
+  "osv_id": "GHSA-2464-fhr4-w9xw",
+  "aliases": [],
+  "cves": [],
+  "feed_summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used",
+  "feed_details": "## Impact\n\nA memory-related vulnerability has been discovered in an upstream library used for Image Optimization can lead to possible remote code execution (RCE) when Next.js runs on glibc-based Linux.\n\n## Workaround\n\nEnsure the version of `sharp` used by Next.js is greater than or equal to `0.35.5`. Fresh installs automatically get a fixed version of `sharp`.\nUpgrading Next.js to the patched versions will ensure package managers automatically provide a fixed version of `sharp` to Next.js.",
+  "published": "2026-10-22T15:52:53Z",
+  "modified": "2026-10-22T16:00:09.125335909Z",
+  "severity": "CRITICAL",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "next",
+      "layer": "framework",
+      "introduced": [
+        "10.0.0"
+      ],
+      "fixed": [
+        "15.5.28"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/next"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "next",
+      "layer": "framework",
+      "introduced": [
+        "16.0.0"
+      ],
+      "fixed": [
+        "16.4.1"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/next"
+    }
+  ],
+  "versions": [
+    "10.0.0",
+    "15.5.28",
+    "16.0.0",
+    "16.4.1"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-2464-fhr4-w9xw"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-96889"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/commit/5e3b687b5edb868b064bdc058d768a7021e7f6ad"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/commit/9571ec899f063df6533351bec390ccb2cc0af6a3"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/vercel/next.js"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/releases/tag/v15.5.28"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.4.1"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-2464-fhr4-w9xw",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files a…",
+    "plain": "A critical-severity advisory affects next. Fixed in next 15.5.28 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install next from npm in an affected version range, directly or through another package.",
+    "urgency": "patch-now",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package next to the patched release for the major line this project uses: 15.5.28, 16.4.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read next's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-2464-fhr4-w9xw."
+}

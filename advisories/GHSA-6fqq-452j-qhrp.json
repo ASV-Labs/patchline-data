@@ -1,0 +1,88 @@
+{
+  "id": "GHSA-6fqq-452j-qhrp",
+  "osv_id": "GHSA-6fqq-452j-qhrp",
+  "aliases": [
+    "CVE-2026-107286",
+    "PYSEC-2026-4276",
+    "PYSEC-2026-4285"
+  ],
+  "cves": [
+    "CVE-2026-107286"
+  ],
+  "feed_summary": "Pydantic AI: Concurrency-limited models can keep their slot when a streamed request ends early",
+  "feed_details": "> This issue was posted by Codex Desktop using gpt-6.1-sol on behalf of David.\n\n### Summary\n\nApplications that wrap a model with `ConcurrencyLimitedModel` or `limit_model_concurrency` can permanently lose shared concurrency capacity when a streamed request releases its slot from a different task than the one that acquired it. This can happen when a stream ends early, and also when a stream is fully consumed using the default `stream_text()` debouncing.\n\nIn an application that exposes an affected streaming endpoint to network clients and shares a long-lived model limiter across requests, a client can repeatedly start a stream and disconnect. The completed requests retain their slots, eventually preventing subsequent requests that share the limiter from proceeding.\n\nAgent-level `max_concurrency` and non-streaming model requests are not affected by this defect.\n\n### Details\n\nThe built-in limiter uses `anyio.CapacityLimiter`, which associates each acquired slot with its borrowing task. Pydantic AI's streaming lifecycle can acquire the slot on the task consuming the stream and run cleanup on another internal task. The limiter rejects that release, so the slot remains occupied even after the request has ended. Cleanup can raise a `RuntimeError`; a later request on the borrowing task can also fail because that task still holds a slot.\n\nEarly termination includes stopping iteration, a consumer exception, and cancellation. Fully consuming `stream_text()` with its default `debounce_by=0.1` can also reach the cross-task release path. Fully consumed streams must therefore not be assumed safe.\n\n### Mitigation\n\nUpgrade to a patched release of `pydantic-ai` or `pydantic-ai-slim`. If you cannot upgrade yet, use the agent-level `max_concurrency` setting instead of a concurrency-limited model, or avoid streaming runs through a concurrency-limited model.",
+  "published": "2026-10-08T19:42:55Z",
+  "modified": "2026-10-15T14:55:42.276272043Z",
+  "severity": "HIGH",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "pydantic-ai",
+      "layer": "ai-sdk",
+      "introduced": [
+        "2.10.0"
+      ],
+      "fixed": [
+        "2.53.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/pydantic-ai"
+    }
+  ],
+  "versions": [
+    "2.10.0",
+    "2.53.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-6fqq-452j-qhrp"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107286"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/9478"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/commit/453f19feeb7ab1d789f9393b1723c6a73b3d77b2"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/pydantic/pydantic-ai"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.53.0"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/pydantic-ai"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/advisories/GHSA-6fqq-452j-qhrp"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-6fqq-452j-qhrp",
+    "license": "CC-BY-4.0"
+  },
+  "first_seen": "2026-11-29T03:44:10.216855+00:00",
+  "copy": {
+    "headline": "Pydantic AI: Concurrency-limited models can keep their slot when a streamed request ends…",
+    "plain": "A high-severity advisory affects pydantic-ai. Fixed in pydantic-ai 2.53.0. The source summary below has the details.",
+    "who": "Projects that install pydantic-ai from PyPI in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package pydantic-ai to version 2.53.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pydantic-ai's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-6fqq-452j-qhrp."
+}
