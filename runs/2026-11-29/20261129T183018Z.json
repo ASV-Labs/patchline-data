@@ -1,0 +1,22 @@
+{
+  "run_id": "20261129T183018Z",
+  "label": "scheduled",
+  "started": "2026-11-29T18:30:18.629283+00:00",
+  "date_pt": "2026-11-29",
+  "written": [],
+  "rejected": [],
+  "notes": [],
+  "model": {
+    "status": "rejected-whole-reply",
+    "output_file": "2026-11-29_10-29-47.md",
+    "reason": "invalid JSON: Extra data"
+  },
+  "collect": {
+    "new": 0,
+    "note": "no collect since the previous publish"
+  },
+  "asked": 12,
+  "writer": "patchline-agent (Hermes)",
+  "finished": "2026-11-29T18:30:18.650605+00:00",
+  "library": 327
+}
