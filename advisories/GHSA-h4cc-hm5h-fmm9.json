@@ -74,11 +74,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "AIOHTTP: Concatenated compressed streams cause excessive CPU use",
-    "plain": "A high-severity advisory affects aiohttp. Fixed in aiohttp 3.14.4. The source summary below has the details.",
-    "who": "Projects that install aiohttp from PyPI in an affected version range, directly or through another package.",
+    "headline": "Attacker can stall aiohttp with concatenated compressed data",
+    "plain": "When aiohttp decompresses a payload made of many concatenated compressed pieces, each piece is decoded by passing the entire remaining input to a new decompressor, which can take quadratic CPU time. Empty pieces produce no output, so size limits do not stop the work. An attacker can block the event loop with a crafted compressed request or WebSocket message. A malicious server can do the same to a client.",
+    "who": "If you use aiohttp and handle compressed request bodies or WebSocket messages.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-29T19:50:12.272594+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package aiohttp to version 3.14.4 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read aiohttp's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-h4cc-hm5h-fmm9."
 }

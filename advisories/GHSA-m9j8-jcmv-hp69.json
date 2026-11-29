@@ -64,11 +64,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "SvelteKit: Build-time server-only module import guard could fail, resulting in server sec…",
-    "plain": "A high-severity advisory affects @sveltejs/kit. Fixed in @sveltejs/kit 3.1.1. The source summary below has the details.",
-    "who": "Projects that install @sveltejs/kit from npm in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "SvelteKit can place server secrets in the client bundle",
+    "plain": "@sveltejs/kit is supposed to keep server-only imports out of the browser bundle. Under some conditions that guard fails, and those imports can end up in the client bundle, which can expose server secrets. This only happens when the server-only imports come through a params file under src.",
+    "who": "If you use @sveltejs/kit and import server-only modules through a params file under src.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-11-29T19:50:12.271054+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package @sveltejs/kit to version 3.1.1 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @sveltejs/kit's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-m9j8-jcmv-hp69."
 }

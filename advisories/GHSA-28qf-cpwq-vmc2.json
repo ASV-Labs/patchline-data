@@ -74,11 +74,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "AIOHTTP: Pure-Python parser request replay and buffer growth behind a declined upgrade",
-    "plain": "A high-severity advisory affects aiohttp. Fixed in aiohttp 3.14.4. The source summary below has the details.",
-    "who": "Projects that install aiohttp from PyPI in an affected version range, directly or through another package.",
+    "headline": "Attacker can replay aiohttp requests and grow memory",
+    "plain": "When the pipelined request queue is full, the aiohttp pure-Python parser stores the unparsed remainder and also returns it. After a handler declines an upgrade, that data is fed back in, so the buffer grows and already-handled requests run again. An attacker can exhaust memory and cause pipelined requests to be processed more than once. This only applies when the pure-Python parser is in use.",
+    "who": "If you use aiohttp with the pure-Python parser rather than the default C parser.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-29T19:50:12.272868+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package aiohttp to version 3.14.4 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read aiohttp's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-28qf-cpwq-vmc2."
 }

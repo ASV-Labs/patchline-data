@@ -88,11 +88,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "SvelteKit: Protocol-relative module import during server-side route resolution allows cro…",
-    "plain": "A moderate-severity advisory affects @sveltejs/kit. Fixed in @sveltejs/kit 2.70.4 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install @sveltejs/kit from npm in an affected version range, directly or through another package.",
+    "headline": "Attacker can make SvelteKit run code from another site",
+    "plain": "If a user follows a crafted link with client-side navigation, @sveltejs/kit can import code from another site and run it on that user's machine. This only affects apps that resolve routes on the server. The attacker has to get the user to open that link.",
+    "who": "If you use @sveltejs/kit with router resolution set to server.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-29T19:50:12.272066+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package @sveltejs/kit to the patched release for the major line this project uses: 2.70.4, 3.1.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @sveltejs/kit's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-rqp5-r3wg-vg35."
 }

@@ -64,11 +64,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "SvelteKit: DoS while parsing form data from a remote functions form",
-    "plain": "A high-severity advisory affects @sveltejs/kit. Fixed in @sveltejs/kit 3.1.1. The source summary below has the details.",
-    "who": "Projects that install @sveltejs/kit from npm in an affected version range, directly or through another package.",
+    "headline": "Attacker can freeze SvelteKit while it parses form data",
+    "plain": "This affects @sveltejs/kit apps that enable the experimental remote functions flag and use form, query, or command remote functions. A crafted request can block the event loop for a long time while that form data is parsed, so the app stops responding. Apps that do not use that flag are not affected.",
+    "who": "If you use @sveltejs/kit with the experimental remote functions flag and form, query, or command remote functions.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-29T19:50:12.271550+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package @sveltejs/kit to version 3.1.1 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @sveltejs/kit's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-3r8g-jcqq-3p5j."
 }

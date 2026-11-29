@@ -74,11 +74,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "AIOHTTP: Unbounded cookie storage in client CookieJar",
-    "plain": "A moderate-severity advisory affects aiohttp. Fixed in aiohttp 3.14.4. The source summary below has the details.",
-    "who": "Projects that install aiohttp from PyPI in an affected version range, directly or through another package.",
+    "headline": "A malicious server can overload aiohttp clients with cookies",
+    "plain": "The aiohttp client can create extra cookies from unrecognized cookie attributes, and its cookie jar has no limit on how many cookies it stores or sends. A malicious server can make the client use a lot of memory and CPU, including on every redirect. Later requests to the same site can then build an excessively large cookie header.",
+    "who": "If you use the aiohttp client against servers you do not control.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-29T19:50:12.273743+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package aiohttp to version 3.14.4 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read aiohttp's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-5pv8-vvhc-h7jv."
 }
