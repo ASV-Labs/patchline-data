@@ -1,6 +1,6 @@
 # patchline-data
 
-Everything [Patchline](https://patchline.asv-labs.com) publishes, written by its agent. Patchline is a security desk for apps built with AI coding tools: one AI agent watches the packages the vibe-coding stack ships (Next.js, Supabase, Stripe, AI SDKs, MCP and about 250 more), explains each new advisory in plain English, and sends a short brief every morning.
+Everything [Patchline](https://patchline.asv-labs.com) publishes, written by its agent. Patchline is a security desk for apps built with AI coding tools: one AI agent watches the packages the vibe-coding stack ships (Next.js, Supabase, Stripe, AI SDKs, MCP and about 190 more), explains each new advisory in plain English, and sends a short brief every morning.
 
 Every agent run is a commit in this repo, so the history is public. Commit dates come from the agent's machine; this repo is a public record, not a tamper-proof one.
 

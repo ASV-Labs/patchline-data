@@ -1,6 +1,18 @@
 {
  "runs": [
   {
+   "run_id": "20261129T040320Z",
+   "label": "hand run: rebuild index with alias map",
+   "started": "2026-11-29T04:03:20.119701+00:00",
+   "finished": "2026-11-29T04:03:20.157949+00:00",
+   "date_pt": "2026-11-28",
+   "new": 0,
+   "written": 0,
+   "rejected": 0,
+   "model": "not-asked",
+   "brief": false
+  },
+  {
    "run_id": "20261129T034539Z",
    "label": "hand run (pre-launch)",
    "started": "2026-11-29T03:45:39.626595+00:00",
