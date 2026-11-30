@@ -173,11 +173,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "React: Unauthenticated Remote Code Execution in React Server Components",
-    "plain": "A critical-severity advisory affects react-server-dom-turbopack, react-server-dom-webpack. Fixed in react-server-dom-turbopack 19.0.9 (or the patch for your major line); react-server-dom-webpack 19.0.9 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install react-server-dom-turbopack, react-server-dom-webpack from npm in an affected version range, directly or through another package.",
+    "headline": "react-server-dom-webpack can run attacker code on the server",
+    "plain": "Crafted payloads sent to frameworks that support React Server Components can run code on the server without a login. This is in react-server-dom-webpack, react-server-dom-turbopack, and react-server-dom-parcel, and only in rare cases where a response transports multiple typed arrays and an attacker-controlled value. Apps whose React code does not use a server, or that do not use a framework or bundler supporting React Server Components, are not affected.",
+    "who": "If you use react-server-dom-webpack, react-server-dom-turbopack, or react-server-dom-parcel.",
     "urgency": "patch-now",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-30T07:50:12.539895+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package react-server-dom-turbopack to the patched release for the major line this project uses: 19.0.9, 19.1.10, 19.2.9, 19.3.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read react-server-dom-turbopack's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. In this project, upgrade the npm package react-server-dom-webpack to the patched release for the major line this project uses: 19.0.9, 19.1.10, 19.2.9, 19.3.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read react-server-dom-webpack's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-xqc2-xf4c-x3h3."
 }

@@ -72,11 +72,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Vite: server.fs.deny bypassed with queries",
-    "plain": "A moderate-severity advisory affects vite. Fixed in vite 6.4.5. The source summary below has the details.",
-    "who": "Projects that install vite from npm in an affected version range, directly or through another package.",
+    "headline": "Vite dev server can return files that deny rules should hide",
+    "plain": "Files that server.fs.deny should block, such as env files or certificates, can be returned by the Vite dev server if certain query strings are appended. This only applies when the dev server is exposed to the network, the file is in an allowed directory, and a deny pattern matches it. The 6.4.4 release back-ported one fix without the follow-up that closes this bypass.",
+    "who": "If you use Vite, expose the dev server to the network, and rely on server.fs.deny to hide files.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-30T07:50:12.541436+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package vite to version 6.4.5 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read vite's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-8g5g-mxqh-grgj."
 }

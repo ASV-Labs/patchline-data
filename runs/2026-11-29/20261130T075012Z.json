@@ -1,0 +1,53 @@
+{
+  "run_id": "20261130T075012Z",
+  "label": "scheduled",
+  "started": "2026-11-30T07:50:12.528446+00:00",
+  "date_pt": "2026-11-29",
+  "written": [
+    "GHSA-xqc2-xf4c-x3h3",
+    "GHSA-wr5m-5jph-8m96",
+    "GHSA-8332-j7wj-wjw4",
+    "GHSA-6972-9mcm-vhwj",
+    "GHSA-gg4r-jv3p-qx3c",
+    "GHSA-pcrw-h46h-c93h",
+    "GHSA-c73q-w75p-j82v",
+    "GHSA-9v7c-q64q-vv33",
+    "GHSA-8g5g-mxqh-grgj",
+    "GHSA-8397-8qf6-f2gm"
+  ],
+  "rejected": [
+    {
+      "id": "GHSA-24c4-3p7v-29cm",
+      "reason": "plain: contains a command"
+    },
+    {
+      "id": "GHSA-wqgw-9xfh-qf2g",
+      "reason": "plain: version 1.6 is not in the advisory data"
+    }
+  ],
+  "notes": [],
+  "model": {
+    "status": "read",
+    "output_file": "2026-11-29_23-39-33.md"
+  },
+  "collect": {
+    "feeds": {
+      "cisa_kev": {
+        "ok": true,
+        "count": 1808
+      },
+      "osv": {
+        "ok": true,
+        "ids": 2595
+      }
+    },
+    "new": 0,
+    "updated": 0,
+    "errors": 0,
+    "finished": "2026-11-30T07:30:18.748714+00:00"
+  },
+  "asked": 12,
+  "writer": "patchline-agent (Hermes)",
+  "finished": "2026-11-30T07:50:12.551823+00:00",
+  "library": 327
+}

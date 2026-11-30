@@ -64,11 +64,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Authlib RFC 7592 examples omit registration-access-token client binding",
-    "plain": "A high-severity advisory affects authlib. Fixed in authlib 1.9.1. The source summary below has the details.",
-    "who": "Projects that install authlib from PyPI in an affected version range, directly or through another package.",
+    "headline": "Authlib registration examples can allow a client-management bypass",
+    "plain": "The client registration management protocol depends on checking that a registration access token belongs to the specific client being read, updated, or deleted. Authlib calls the right steps, but the documented example code for those steps never binds the token to that client. A developer who implements the endpoint by following those examples gets a complete authorization bypass on it.",
+    "who": "If you use Authlib and built the client configuration endpoint from the documented examples.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-30T07:50:12.541052+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package authlib to version 1.9.1 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read authlib's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-c73q-w75p-j82v."
 }

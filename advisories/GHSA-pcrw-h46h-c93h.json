@@ -119,11 +119,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Mongoose: sanitizeFilter not applied on countDocuments",
-    "plain": "A critical-severity advisory affects mongoose. Fixed in mongoose 6.13.11 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install mongoose from npm in an affected version range, directly or through another package.",
+    "headline": "Mongoose countDocuments skips sanitizeFilter on query filters",
+    "plain": "sanitizeFilter is Mongoose protection against query selector injection. It was not applied on countDocuments, so operator objects in those filters were not forced to match literally. An app that enables sanitizeFilter and passes attacker-controlled data into a count query remains open to that injection.",
+    "who": "If you use Mongoose, rely on sanitizeFilter, and pass outside data into countDocuments filters.",
     "urgency": "patch-now",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-30T07:50:12.540878+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package mongoose to the patched release for the major line this project uses: 6.13.11, 7.8.12, 8.24.3, 9.9.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read mongoose's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-pcrw-h46h-c93h."
 }
