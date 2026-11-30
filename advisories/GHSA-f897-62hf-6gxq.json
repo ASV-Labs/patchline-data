@@ -72,11 +72,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "MCP TypeScript SDK: HTTP server transports and handlers did not limit request body size o…",
-    "plain": "A high-severity advisory affects @modelcontextprotocol/sdk. Fixed in @modelcontextprotocol/sdk 1.30.1. The source summary below has the details.",
-    "who": "Projects that install @modelcontextprotocol/sdk from npm in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "@modelcontextprotocol/sdk lets a huge request exhaust or stall the server",
+    "plain": "HTTP transports in @modelcontextprotocol/sdk put no limit on POST body size or on how many messages a batch can contain. Large requests can exhaust the server's memory, and one long batch can block it from serving anyone else. No credentials are needed unless your app authenticates requests before they reach the SDK. Servers that only use stdio are not affected.",
+    "who": "If untrusted clients can reach your server over streamable HTTP and you use @modelcontextprotocol/sdk, @modelcontextprotocol/server, @modelcontextprotocol/node, or @modelcontextprotocol/hono. Stdio-only servers are not affected.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-11-30T13:50:12.542228+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package @modelcontextprotocol/sdk to version 1.30.1 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @modelcontextprotocol/sdk's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-f897-62hf-6gxq."
 }

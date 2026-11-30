@@ -91,11 +91,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Model Context Protocol Python SDK: HTTP client transports followed cross-origin redirects…",
-    "plain": "A moderate-severity advisory affects mcp. Fixed in mcp 1.30.0 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install mcp from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "mcp clients can send custom headers and bodies on a cross-origin redirect",
+    "plain": "The mcp HTTP and SSE clients followed redirects to any host. Custom headers, such as an API key, were sent to that other origin, and on a 307 or 308 redirect the body was sent again too. A lone Authorization bearer header was not sent. Anyone who can make a trusted endpoint redirect elsewhere could capture that material.",
+    "who": "If you use the mcp package as an HTTP client, including streamable HTTP, SSE, a client group, or its OAuth client. Servers and stdio clients are not affected.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-11-30T13:50:12.540863+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package mcp to the patched release for the major line this project uses: 1.30.0, 2.2.0. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read mcp's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-5h93-6whr-6q8j."
 }

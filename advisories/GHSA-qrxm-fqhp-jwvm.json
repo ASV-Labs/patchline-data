@@ -106,11 +106,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation",
-    "plain": "A high-severity advisory affects undici. Fixed in undici 6.29.1 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install undici from npm in an affected version range, directly or through another package.",
+    "headline": "A TLS 1.2 server can crash the whole process through undici",
+    "plain": "If a TLS 1.2 server renegotiates after connect and presents a different trusted certificate whose hostname does not match, Node.js rejects the socket. undici treated that error as impossible, so it became an uncaught assertion that terminates the process. One renegotiation from a malicious or compromised endpoint, reached through undici or fetch, can take down all in-flight work. Only TLS 1.2 is affected, and two ordinary valid certificates are enough.",
+    "who": "If your app makes HTTPS requests through undici or the built-in fetch, including to endpoints you do not fully trust.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-30T13:50:12.541675+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package undici to the patched release for the major line this project uses: 6.29.1, 7.30.1, 8.12.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read undici's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-qrxm-fqhp-jwvm."
 }

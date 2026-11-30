@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T13:50:12.552570+00:00",
+  "quiet": true,
+  "new": [],
+  "top": "GHSA-qx49-fqc8-xw99",
+  "hardening": "dependency-pruning",
+  "counts": {
+    "new_24h": 0,
+    "last_7d": 0,
+    "library": 327
+  }
+}
