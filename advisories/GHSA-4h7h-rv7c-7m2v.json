@@ -60,11 +60,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Hono: validator('form') skips validation for multipart/form-data requests with extra para…",
-    "plain": "A moderate-severity advisory affects hono. Fixed in hono 4.13.16. The source summary below has the details.",
-    "who": "Projects that install hono from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "Hono form validator misses multipart fields if Content-Type has extras",
+    "plain": "The hono form validator only treats multipart content as a form when the content type has a single boundary parameter and nothing else. A legal extra parameter, such as charset, or extra whitespace after the semicolon, makes that check fail. The validation callback then gets an empty object, while the handler can still read every submitted field. If the callback accepts an empty object, allow-list and required-field checks are skipped and rejected fields reach the handler.",
+    "who": "If you use hono form validation to reject or restrict multipart fields, and an empty object is treated as valid.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-11-30T01:50:12.259857+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package hono to version 4.13.16 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read hono's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-4h7h-rv7c-7m2v."
 }

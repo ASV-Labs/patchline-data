@@ -65,11 +65,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Astro: XSS via attribute injection in dynamic tag names",
-    "plain": "A low-severity advisory affects astro. Fixed in astro 7.4.5. The source summary below has the details.",
-    "who": "Projects that install astro from npm in an affected version range, directly or through another package.",
+    "headline": "Astro can inject an attribute when a dynamic tag name is untrusted",
+    "plain": "When a dynamic tag in astro resolves to a string, it is rendered as a raw HTML element name. The name filter dropped characters that could inject attributes, but not a slash, and parsers treat a slash in a tag as an attribute separator, so a crafted name was rendered as an element with an event-handler attribute. The JSX renderer used for MDX did not filter string tag names at all. Script can run in the page only if the app uses untrusted input, such as a request parameter or CMS field, as all or part of an element name.",
+    "who": "If you use astro and let untrusted input, such as a request parameter or CMS field, choose an element name.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-30T01:50:12.258623+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package astro to version 7.4.5 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read astro's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-mh32-jxcr-mh9f."
 }

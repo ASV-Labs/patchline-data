@@ -84,11 +84,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "SvelteKit: adapter-node crashes with an unhandled URIError when reroute rewrites malforme…",
-    "plain": "A moderate-severity advisory affects @sveltejs/kit. Fixed in @sveltejs/kit 2.70.4 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install @sveltejs/kit from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "@sveltejs/kit adapter-node can crash when reroute rewrites a bad path",
+    "plain": "When reroute turned an invalid percent-encoded path into a valid path, a comparison could throw an unhandled URIError and crash the server. Apps on the node adapter that rewrite paths this way can be taken down by that crash.",
+    "who": "If you use @sveltejs/kit with adapter-node and reroute.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-11-30T01:50:12.258428+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package @sveltejs/kit to the patched release for the major line this project uses: 2.70.4, 3.1.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @sveltejs/kit's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-mw6w-2fmv-pvw3."
 }

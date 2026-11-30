@@ -60,11 +60,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Hono: RegExpRouter skips wildcard middleware for some route sets and for paths with an en…",
-    "plain": "A moderate-severity advisory affects hono. Fixed in hono 4.13.16. The source summary below has the details.",
-    "who": "Projects that install hono from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "Hono RegExpRouter can skip wildcard middleware on matching routes",
+    "plain": "RegExpRouter, which hono SmartRouter selects for most apps, skipped wildcard middleware in three cases, so a handler ran without the middleware registered for it. Middleware that writes a parameter with the explicit default pattern was not applied to a route using the short form of that parameter. Middleware on a trailing-wildcard path was not applied to a route registered without the slash before the wildcard, for paths under that prefix. A path with an encoded line terminator matched no wildcard, so it reached not-found with no wildcard middleware.",
+    "who": "If you use hono and depend on wildcard middleware, such as auth, under the default router.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-11-30T01:50:12.260253+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package hono to version 4.13.16 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read hono's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-h7mg-cq63-vhpq."
 }

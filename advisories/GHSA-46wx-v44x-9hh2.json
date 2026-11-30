@@ -57,11 +57,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Hono: csrf() does not check requests sent by hyperlink auditing (text/ping)",
-    "plain": "A moderate-severity advisory affects hono. Fixed in hono 4.13.16. The source summary below has the details.",
-    "who": "Projects that install hono from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "Hono csrf skips checks on Chrome and Edge hyperlink audit pings",
+    "plain": "Hono csrf middleware checks a request only when its content type is one an HTML form can send. Chrome and Edge hyperlink auditing sends a credentialed cross-origin POST with content type text/ping, which is not in that list, and Origin and Sec-Fetch-Site are not checked. A page on another origin can make a logged-in Chrome or Edge user POST to the app; Firefox does not send these pings by default. The body is fixed, so only actions that ignore the body can run, and the cookie must be sent, which with default SameSite Lax means a same-site origin or a cookie set to None.",
+    "who": "If you use hono csrf middleware to guard state-changing routes, especially where cookies are sent cross-site.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-11-30T01:50:12.259661+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package hono to version 4.13.16 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read hono's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-46wx-v44x-9hh2."
 }

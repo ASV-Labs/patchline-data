@@ -76,11 +76,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Astro: Image endpoint in @astrojs/node can read files from a case-variant sibling of the…",
-    "plain": "A moderate-severity advisory affects @astrojs/node, astro. Fixed in astro 7.4.7. The source summary below has the details.",
-    "who": "Projects that install @astrojs/node, astro from npm in an affected version range, directly or through another package.",
+    "headline": "@astrojs/node can serve images from a case-variant sibling directory",
+    "plain": "The image endpoint used by the node adapter checks that a requested local image is inside the build output directory, but compared paths without regard to letter case. On a case-sensitive filesystem, a directory that differs only by letter case is a different directory, yet it passed the check. An unauthenticated attacker can read image files from that sibling only when on-demand rendering is in use, that directory already exists, and the image service accepts the file. The attacker cannot create that layout, and ordinary path traversal was already rejected.",
+    "who": "If you use astro with @astrojs/node for on-demand rendering on a case-sensitive filesystem, and a case-variant of the output directory already exists.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-30T01:50:12.258990+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "There is no fixed release of the npm package @astrojs/node yet. Do not upgrade or remove it. List every place this project uses @astrojs/node and which version is installed, and report back so I can decide on a workaround. In this project, upgrade the npm package astro to version 7.4.7 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read astro's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-r3h5-4585-7x3w."
 }

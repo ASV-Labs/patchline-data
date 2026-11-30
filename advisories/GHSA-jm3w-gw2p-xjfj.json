@@ -74,11 +74,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "AIOHTTP: Event loop stall in adddomain() wildcard matching",
-    "plain": "A high-severity advisory affects aiohttp. Fixed in aiohttp 3.14.4. The source summary below has the details.",
-    "who": "Projects that install aiohttp from PyPI in an affected version range, directly or through another package.",
+    "headline": "aiohttp can stall the event loop on a long Host header",
+    "plain": "add_domain compiled each wildcard in a host mask so that two or more wildcards make a non-matching long Host header take polynomial time on the event loop. An attacker can stall a server that registers a domain mask with more than one wildcard by sending requests with a long Host header.",
+    "who": "If you use aiohttp and register a domain mask with more than one wildcard.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-30T01:50:12.258258+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package aiohttp to version 3.14.4 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read aiohttp's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-jm3w-gw2p-xjfj."
 }

@@ -60,11 +60,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Hono: css helper does not escape a closing tag split between the template and an interpol…",
-    "plain": "A low-severity advisory affects hono. Fixed in hono 4.13.16. The source summary below has the details.",
-    "who": "Projects that install hono from npm in an affected version range, directly or through another package.",
+    "headline": "Hono css helper can inject HTML if a closing tag is split across values",
+    "plain": "The hono css helper escapes a slash after a less-than sign inside one interpolated value so that value cannot close the style element. It does not see a less-than sign that ends the template text, or an earlier value, right before the next interpolation. If that next value starts with a slash, the joined output can contain a raw closing tag, the style element ends early, and the rest is treated as HTML. A client that controls the value can inject HTML, including script, into the server-rendered page.",
+    "who": "If you use the hono css helper and interpolate an untrusted string right after a less-than sign.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-30T01:50:12.260443+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package hono to version 4.13.16 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read hono's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-3gg2-335m-rxc6."
 }
