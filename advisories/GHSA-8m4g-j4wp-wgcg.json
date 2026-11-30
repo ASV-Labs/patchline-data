@@ -13,6 +13,7 @@
   "published": "2026-10-22T22:18:04.420Z",
   "modified": "2026-10-30T10:10:45.009932958Z",
   "severity": "HIGH",
+  "severity_source": "feed (GHSA-8m4g-j4wp-wgcg)",
   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
   "kev": false,
   "kev_date_added": null,
@@ -59,6 +60,98 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-8m4g-j4wp-wgcg",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-8m4g-j4wp-wgcg": {
+      "osv_id": "GHSA-8m4g-j4wp-wgcg",
+      "aliases": [
+        "CVE-2026-114616",
+        "PYSEC-2026-4356"
+      ],
+      "summary": "Authlib accepts an empty HMAC key, allowing JWS/JWT signature forgery (HS256/HS384/HS512)",
+      "details": "Reporter: Cavan Loughran, Celvex Group Inc.\n\nSummary\n\nAuthlib's symmetric (oct) key handling accepts an empty key (empty bytes b'' / empty string '') as a valid HMAC signing and verification key. An empty HMAC key produces a deterministic digest that any party can reproduce, so an attacker who knows (or can cause) the application to verify a token with an empty key can forge arbitrary tokens that pass HS256/HS384/HS512 signature verification. This is the Authlib member of the cross-language empty-HMAC-key family already assigned CVE-2026-44351 (fast-jwt, npm) and CVE-2026-45363 (ruby-jwt, RubyGems).\n\nThis is DISTINCT from Authlib's existing recent JWT-verification advisories. It is not closed by CVE-2026-27962 / GHSA-wvwj-cvrp-7pv5 (JWS JWK header injection, the key=None case), nor by CVE-2026-28802 / GHSA-7wc2-qxgw-g8gg (alg:none blank-signature bypass), nor by GHSA-5357-c2jx-v7qh (algorithm confusion with asymmetric public keys). Those address header-driven key injection, the none algorithm, and asymmetric-vs-symmetric confusion respectively; none of them rejects a zero-length oct key.\n\nAffected versions\n\nAuthlib <= 1.7.2 (latest release 1.7.2, 2026-05-06). Confirmed present at the v1.7.2 release tag and on the current main HEAD. The affected code is in authlib/jose/rfc7518/oct_key.py and authlib/jose/rfc7518/jws_algs.py.\n\nRoot cause (exact code location, release tag v1.7.2)\n\n- authlib/jose/rfc7518/oct_key.py, class OctKey:\n  - validate_raw_key is a type-only check: `return isinstance(key, bytes)`. An empty bytes object passes.\n  - import_key rejects only keys whose material starts with known unsafe prefixes (`if raw_key.startswith(POSSIBLE_UNSAFE_KEYS): raise ValueError(...)`, i.e. PEM/SSH prefixes). Empty bytes do not match any unsafe prefix, so b'' is accepted.\n  - get_op_key loads the raw key without validating its length.\n  - No check anywhere rejects a zero-length key, so an empty key b'' passes every gate.\n- authlib/jose/rfc7518/jws_algs.py, class HMACAlgorithm:\n  - prepare_key: `return OctKey.import_key(raw_data)`.\n  - sign / verify call key.get_op_key(...) then `hmac.new(op_key, msg, self.hash_alg)` / `hmac.compare_digest(...)`. With an empty op key this becomes hmac.new(b'', ...): a deterministic, publicly reproducible digest. There is no empty-key or minimum-length check.\n\nWhy this is a real signature bypass\n\nAn empty HMAC key makes the signature a public, deterministic function of the header and payload, so anyone can compute a valid signature and forge tokens. The realistic trigger matches the sibling CVEs: the deploying application sources the verification key from a place that can be empty at runtime, for example os.environ.get('JWT_SECRET', ''), a database/config column whose default is '', or a key-resolver that returns '' on a miss. Authlib is widely used to BUILD token verifiers (OAuth 2.0 resource servers, OIDC relying parties), and Authlib's own recent advisory history shows the JWS/JWT verify path is the live attack surface, so a key-resolution path that can yield '' is a realistic exposure.\n\nReproduction (prose, no weaponized exploit)\n\n1. In an application that uses Authlib to verify JWS/JWT, arrange for the verification key to be an empty value (e.g. an unset environment variable defaulted to '').\n2. An attacker constructs a token with header {alg: HS256} and an arbitrary payload, and computes the HS256 signature using an empty key (a value any party can reproduce because the key is empty).\n3. Authlib's HMAC verification accepts the token as validly signed, because OctKey.import_key did not reject the empty key and hmac.compare_digest matches the attacker-computable digest. The forged token is treated as authentic.\n\nNo live system was probed; the above describes the class. The vulnerable code path and the absent guard are confirmed by direct reading of the public source at the v1.7.2 tag and on current main.\n\nProof the fix is known-good (no novelty risk)\n\nThe same maintainer's newer JOSE library, jose",
+      "published": "2026-10-27T16:09:22Z",
+      "modified": "2026-10-30T10:10:45.009932958Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "authlib",
+          "layer": "auth",
+          "introduced": [],
+          "fixed": [
+            "1.9.1"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/authlib"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/authlib/authlib/security/advisories/GHSA-8m4g-j4wp-wgcg"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114616"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/authlib/authlib/commit/4ff30db442c70e29486e1982cb0ad37c037f5f4b"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/authlib/authlib"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/authlib/authlib/releases/tag/v1.9.1"
+        }
+      ]
+    },
+    "PYSEC-2026-4356": {
+      "osv_id": "PYSEC-2026-4356",
+      "aliases": [
+        "CVE-2026-114616",
+        "GHSA-8m4g-j4wp-wgcg"
+      ],
+      "summary": "",
+      "details": "Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.1, Authlib's OctKey.import_key() and HMAC signing and verification path accept zero-length key material. If an application's secret lookup can return an empty string or empty bytes, a remote attacker can compute the deterministic HS256, HS384, or HS512 signature for arbitrary token claims and have Authlib treat the token as authentic. This issue is fixed in version 1.9.1.",
+      "published": "2026-10-22T22:18:04.420Z",
+      "modified": "2026-10-30T10:00:02.213836409Z",
+      "severity": "CRITICAL",
+      "severity_source": "CVSS 3.1 vector, base score 9.1",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "authlib",
+          "layer": "auth",
+          "introduced": [],
+          "fixed": [
+            "1.9.1"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/authlib"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/authlib/authlib/releases/tag/v1.9.1"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/authlib/authlib/commit/4ff30db442c70e29486e1982cb0ad37c037f5f4b"
+        },
+        {
+          "type": "EVIDENCE",
+          "url": "https://github.com/authlib/authlib/security/advisories/GHSA-8m4g-j4wp-wgcg"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

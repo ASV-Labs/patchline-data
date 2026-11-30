@@ -13,6 +13,7 @@
   "published": "2026-10-05T23:48:39Z",
   "modified": "2026-10-15T14:56:11.020811348Z",
   "severity": "MODERATE",
+  "severity_source": "feed (GHSA-g6x2-hccm-hh4m)",
   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
   "kev": false,
   "kev_date_added": null,
@@ -71,6 +72,122 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-g6x2-hccm-hh4m",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-g6x2-hccm-hh4m": {
+      "osv_id": "GHSA-g6x2-hccm-hh4m",
+      "aliases": [
+        "CVE-2026-102598",
+        "PYSEC-2026-4312"
+      ],
+      "summary": "Werkzeug safe_join() allows Windows special device names",
+      "details": "Werkzeug's `safe_join` function allows Windows device names as filenames when they have an empty ADS marker on NTFS.\n\nThis was previously reported as https://github.com/pallets/werkzeug/security/advisories/GHSA-hgf8-39gv-g3f2, but the added filtering failed to account for the fact Windows allows special device names with an empty ADS marker, such as `NUL:`.\n\n`send_from_directory` uses `safe_join` to safely serve files at user-specified paths under a directory. If the application is running on Windows and NTFS, and the requested path ends with a special device name, the file will be opened successfully, but reading will hang indefinitely.",
+      "published": "2026-10-05T23:48:39Z",
+      "modified": "2026-10-15T14:56:11.020811348Z",
+      "severity": "MODERATE",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "werkzeug",
+          "layer": "framework",
+          "introduced": [],
+          "fixed": [
+            "3.1.9"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/werkzeug"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-g6x2-hccm-hh4m"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102598"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pallets/werkzeug/pull/3309"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pallets/werkzeug/commit/8d77320bcdf3a34941ec06dcf16b03c065cd21b6"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/pallets/werkzeug"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pallets/werkzeug/releases/tag/3.1.9"
+        }
+      ]
+    },
+    "PYSEC-2026-4312": {
+      "osv_id": "PYSEC-2026-4312",
+      "aliases": [
+        "CVE-2026-102598",
+        "GHSA-g6x2-hccm-hh4m"
+      ],
+      "summary": "Werkzeug safe_join() allows Windows special device names",
+      "details": "Werkzeug's `safe_join` function allows Windows device names as filenames when they have an empty ADS marker on NTFS.\n\nThis was previously reported as https://github.com/pallets/werkzeug/security/advisories/GHSA-hgf8-39gv-g3f2, but the added filtering failed to account for the fact Windows allows special device names with an empty ADS marker, such as `NUL:`.\n\n`send_from_directory` uses `safe_join` to safely serve files at user-specified paths under a directory. If the application is running on Windows and NTFS, and the requested path ends with a special device name, the file will be opened successfully, but reading will hang indefinitely.",
+      "published": "2026-10-15T10:22:46.332690Z",
+      "modified": "2026-10-15T14:45:14.716393013Z",
+      "severity": "MODERATE",
+      "severity_source": "CVSS 4.0 vector, base score 6.3",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "werkzeug",
+          "layer": "framework",
+          "introduced": [],
+          "fixed": [
+            "3.1.9"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/werkzeug"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-g6x2-hccm-hh4m"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102598"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pallets/werkzeug/pull/3309"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pallets/werkzeug/commit/8d77320bcdf3a34941ec06dcf16b03c065cd21b6"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/pallets/werkzeug"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pallets/werkzeug/releases/tag/3.1.9"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://pypi.org/project/werkzeug"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/advisories/GHSA-g6x2-hccm-hh4m"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

@@ -1,6 +1,6 @@
 {
   "id": "GHSA-xph7-9rjv-w5fr",
-  "osv_id": "PYSEC-2026-3815",
+  "osv_id": "GHSA-xph7-9rjv-w5fr",
   "aliases": [
     "CVE-2026-45831",
     "PYSEC-2026-3815"
@@ -10,9 +10,10 @@
   ],
   "feed_summary": "ChromaDB's SimpleRBACAuthorizationProvider doesn't check which tenant, database, or collection a permission applies to",
   "feed_details": "The SimpleRBACAuthorizationProvider authorization provider in versions 0.5.0 or later of the ChromaDB Python project evaluates whether a user holds a given permission but never checks which tenant, database, or collection that permission applies to allowing users to perform cross tenant actions.",
-  "published": "2026-09-10T09:44:49.853001Z",
-  "modified": "2026-09-10T12:15:06.245023955Z",
-  "severity": "UNKNOWN",
+  "published": "2026-06-12T18:31:56Z",
+  "modified": "2026-09-10T12:25:45.510140945Z",
+  "severity": "HIGH",
+  "severity_source": "feed (GHSA-xph7-9rjv-w5fr)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "kev": false,
   "kev_date_added": null,
@@ -68,13 +69,125 @@
   ],
   "source": {
     "name": "OSV.dev / GitHub Advisory Database",
-    "url": "https://osv.dev/vulnerability/PYSEC-2026-3815",
+    "url": "https://osv.dev/vulnerability/GHSA-xph7-9rjv-w5fr",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "PYSEC-2026-3815": {
+      "osv_id": "PYSEC-2026-3815",
+      "aliases": [
+        "CVE-2026-45831",
+        "GHSA-xph7-9rjv-w5fr"
+      ],
+      "summary": "ChromaDB's SimpleRBACAuthorizationProvider doesn't check which tenant, database, or collection a permission applies to",
+      "details": "The SimpleRBACAuthorizationProvider authorization provider in versions 0.5.0 or later of the ChromaDB Python project evaluates whether a user holds a given permission but never checks which tenant, database, or collection that permission applies to allowing users to perform cross tenant actions.",
+      "published": "2026-09-10T09:44:49.853001Z",
+      "modified": "2026-09-10T12:15:06.245023955Z",
+      "severity": "HIGH",
+      "severity_source": "CVSS 3.1 vector, base score 8.8",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "chromadb",
+          "layer": "ai-sdk",
+          "introduced": [
+            "0.5.0"
+          ],
+          "fixed": [],
+          "last_affected": [
+            "1.5.9"
+          ],
+          "purl": "pkg:pypi/chromadb"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-45831"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/chroma-core/chroma/issues/7588"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/chroma-core/chroma/pull/7602"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/chroma-core/chroma"
+        },
+        {
+          "type": "WEB",
+          "url": "https://www.hiddenlayer.com/sai-security-advisory/2026-06-chromadb-3"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://pypi.org/project/chromadb"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/advisories/GHSA-xph7-9rjv-w5fr"
+        }
+      ]
+    },
+    "GHSA-xph7-9rjv-w5fr": {
+      "osv_id": "GHSA-xph7-9rjv-w5fr",
+      "aliases": [
+        "CVE-2026-45831",
+        "PYSEC-2026-3815"
+      ],
+      "summary": "ChromaDB's SimpleRBACAuthorizationProvider doesn't check which tenant, database, or collection a permission applies to",
+      "details": "The SimpleRBACAuthorizationProvider authorization provider in versions 0.5.0 or later of the ChromaDB Python project evaluates whether a user holds a given permission but never checks which tenant, database, or collection that permission applies to allowing users to perform cross tenant actions.",
+      "published": "2026-06-12T18:31:56Z",
+      "modified": "2026-09-10T12:25:45.510140945Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "chromadb",
+          "layer": "ai-sdk",
+          "introduced": [
+            "0.5.0"
+          ],
+          "fixed": [],
+          "last_affected": [
+            "1.5.9"
+          ],
+          "purl": "pkg:pypi/chromadb"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-45831"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/chroma-core/chroma/issues/7588"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/chroma-core/chroma/pull/7602"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/chroma-core/chroma"
+        },
+        {
+          "type": "WEB",
+          "url": "https://www.hiddenlayer.com/sai-security-advisory/2026-06-chromadb-3"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
     "headline": "ChromaDB's SimpleRBACAuthorizationProvider doesn't check which tenant, database, or colle…",
-    "plain": "A unrated-severity advisory affects chromadb. There is no fixed release yet. The source summary below has the details.",
+    "plain": "A high-severity advisory affects chromadb. There is no fixed release yet. The source summary below has the details.",
     "who": "Projects that install chromadb from PyPI in an affected version range, directly or through another package.",
     "urgency": "watch",
     "source": "template"

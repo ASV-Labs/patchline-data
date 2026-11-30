@@ -13,6 +13,7 @@
   "published": "2026-10-05T23:17:02.467Z",
   "modified": "2026-10-08T10:10:59.490277068Z",
   "severity": "MODERATE",
+  "severity_source": "feed (GHSA-85xf-c7hm-whqw)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
   "kev": false,
   "kev_date_added": null,
@@ -59,6 +60,102 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-85xf-c7hm-whqw",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-85xf-c7hm-whqw": {
+      "osv_id": "GHSA-85xf-c7hm-whqw",
+      "aliases": [
+        "CVE-2026-105757",
+        "PYSEC-2026-4199"
+      ],
+      "summary": "vLLM: Structured-output request errors escape the request boundary and terminate the shared EngineCore — engine-fatal denial of service (3 sites)",
+      "details": "## Affected\n\n- **Ecosystem / package:** pip / `vllm`\n- **Affected versions:** vLLM ≤ 0.25.1 (confirmed on 0.25.1, commit [`752a3a504485`](https://github.com/vllm-project/vllm/tree/752a3a504485790a2e8491cacbb35c137339ad34)). The lower bound predates 0.25.1; maintainers can confirm how far back each path reaches.\n\n## Summary\n\nThree structured-output request paths let an ordinary request reach a condition that raises an **uncaught, engine-fatal** exception instead of a per-request validation error. The failure is not confined to the request that caused it: it escapes into `EngineCore`'s busy loop and triggers a fatal `_send_engine_dead()`, so one malformed structured-output request denies service to all concurrent and subsequent tenants of that engine. The requests are ordinary API calls; the client does not need any privileged configuration beyond the (often default) structured-output feature.\n\nThe shared root cause is the absence of a per-request exception boundary around structured-output grammar/token handling: a value that should fail as a request-scoped validation error instead propagates as an uncaught exception (or bypasses frontend validation entirely) and reaches the scheduler/engine loop, which treats the failure as fatal.\n\nThese sites are distinct from the published fixes for [GHSA-6qc9-v4r8-22xg](https://github.com/vllm-project/vllm/security/advisories/GHSA-6qc9-v4r8-22xg) and [GHSA-8wr5-jm2h-8r4f](https://github.com/vllm-project/vllm/security/advisories/GHSA-8wr5-jm2h-8r4f): GHSA-6qc9 (PR #17623) added frontend json-schema/regex/type validation but the completion check on v0.25.1 still catches only `TimeoutError`, so Site 1's valid duplicate-root EBNF via the latched xgrammar backend still re-raises and kills EngineCore; GHSA-8wr5 (PR #44744) fixes recovered-token state in the eagle spec-decode path and explicitly does not treat trailing `-1` padding as the fault, so Site 2's `-1` reaching `backend_guidance.validate_tokens()` via `ngram_gpu` survives it.\n\n## Affected code\n\nLinks pinned to the confirmed commit [`752a3a504485`](https://github.com/vllm-project/vllm/tree/752a3a504485790a2e8491cacbb35c137339ad34) (v0.25.1). The three sites are:\n\n**Site 1 — latched-backend compile exception escapes.** `StructuredOutputManager` permanently latches one backend on the first structured-output request and always compiles through it, ignoring the per-request `auto` backend selection. A grammar that `auto` accepts only via a fallback backend (e.g. a duplicate-root EBNF) then makes the latched xgrammar compiler raise; the exception is stored in the grammar `Future`, and the completion check catches only `TimeoutError`, so `Future.result()` re-raises during scheduler promotion and kills EngineCore.\n\n- Backend defaults to `\"auto\"`: [`vllm/config/structured_outputs.py#L21`](https://github.com/vllm-project/vllm/blob/752a3a504485790a2e8491cacbb35c137339ad34/vllm/config/structured_outputs.py#L21).\n- The `auto` validator tries xgrammar and silently falls back, recording the resolved backend on the request: [`vllm/sampling_params.py#L1004-L1035`](https://github.com/vllm-project/vllm/blob/752a3a504485790a2e8491cacbb35c137339ad34/vllm/sampling_params.py#L1004-L1035) (fields at [`#L85-L88`](https://github.com/vllm-project/vllm/blob/752a3a504485790a2e8491cacbb35c137339ad34/vllm/sampling_params.py#L85-L88)).\n- The manager latches one backend and always compiles through it: [`vllm/v1/structured_output/__init__.py#L127-L159`](https://github.com/vllm-project/vllm/blob/752a3a504485790a2e8491cacbb35c137339ad34/vllm/v1/structured_output/__init__.py#L127-L159) and `_create_grammar()` at [`#L173-L184`](https://github.com/vllm-project/vllm/blob/752a3a504485790a2e8491cacbb35c137339ad34/vllm/v1/structured_output/__init__.py#L173-L184).\n- The xgrammar sink calls the native compiler unguarded: [`vllm/v1/structured_output/backend_xgrammar.py#L78-L110`](https://github.com/vllm-project/vllm/blob/752a3a504485790a2e8491cacbb35c137339ad34/vllm/v1/structured_out",
+      "published": "2026-10-05T23:42:44Z",
+      "modified": "2026-10-08T10:10:59.490277068Z",
+      "severity": "MODERATE",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "vllm",
+          "layer": "ai-sdk",
+          "introduced": [],
+          "fixed": [
+            "0.30.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/vllm"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-85xf-c7hm-whqw"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/pull/51450"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/commit/c55e15a44ec4127832d4a86928a356fdd9e68dbd"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/vllm-project/vllm"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.30.0"
+        }
+      ]
+    },
+    "PYSEC-2026-4199": {
+      "osv_id": "PYSEC-2026-4199",
+      "aliases": [
+        "CVE-2026-105757",
+        "GHSA-85xf-c7hm-whqw"
+      ],
+      "summary": "",
+      "details": "vLLM is an inference and serving engine for large language models. Prior to 0.30.0, structured-output request failures can escape request-scoped validation and reach the EngineCore fatal-error path. A per-request backend mismatch can re-raise a grammar compilation exception, padding produced by the ngram_gpu speculative-decoding mode can pass a negative token to guidance validation, and the Rust frontend can admit empty structured-output values that the Python frontend rejects, allowing ordinary constrained-generation requests to terminate the shared engine. This issue is fixed in version 0.30.0.",
+      "published": "2026-10-05T23:17:02.467Z",
+      "modified": "2026-10-08T10:00:02.850478893Z",
+      "severity": "MODERATE",
+      "severity_source": "CVSS 3.1 vector, base score 6.5",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "vllm",
+          "layer": "ai-sdk",
+          "introduced": [],
+          "fixed": [
+            "0.30.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/vllm"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.30.0"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-85xf-c7hm-whqw"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/vllm-project/vllm/commit/c55e15a44ec4127832d4a86928a356fdd9e68dbd"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/vllm-project/vllm/pull/51450"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

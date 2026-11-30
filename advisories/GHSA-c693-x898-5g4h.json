@@ -1,6 +1,6 @@
 {
   "id": "GHSA-c693-x898-5g4h",
-  "osv_id": "PYSEC-2026-4069",
+  "osv_id": "GHSA-c693-x898-5g4h",
   "aliases": [
     "CVE-2026-12798",
     "PYSEC-2026-4069"
@@ -10,9 +10,10 @@
   ],
   "feed_summary": "BerriAI litellm has SSRF via Unvalidated spec_path URL in MCP OpenAPI Spec Loader",
   "feed_details": "A weakness has been identified in BerriAI litellm up to 1.82.2. Affected by this vulnerability is the function load_openapi_spec_async of the file litellm/proxy/_experimental/mcp_server/openapi_to_mcp_generator.py of the component MCP OpenAPI Spec Loader. This manipulation of the argument spec_path causes server-side request forgery. It is possible to initiate the attack remotely. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure.",
-  "published": "2026-10-01T16:38:27.940190Z",
-  "modified": "2026-10-01T17:45:03.814303345Z",
-  "severity": "UNKNOWN",
+  "published": "2026-06-21T12:30:52Z",
+  "modified": "2026-10-01T17:56:07.699173407Z",
+  "severity": "LOW",
+  "severity_source": "feed (GHSA-c693-x898-5g4h)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
   "kev": false,
   "kev_date_added": null,
@@ -69,13 +70,133 @@
   ],
   "source": {
     "name": "OSV.dev / GitHub Advisory Database",
-    "url": "https://osv.dev/vulnerability/PYSEC-2026-4069",
+    "url": "https://osv.dev/vulnerability/GHSA-c693-x898-5g4h",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "PYSEC-2026-4069": {
+      "osv_id": "PYSEC-2026-4069",
+      "aliases": [
+        "CVE-2026-12798",
+        "GHSA-c693-x898-5g4h"
+      ],
+      "summary": "BerriAI litellm has SSRF via Unvalidated spec_path URL in MCP OpenAPI Spec Loader",
+      "details": "A weakness has been identified in BerriAI litellm up to 1.82.2. Affected by this vulnerability is the function load_openapi_spec_async of the file litellm/proxy/_experimental/mcp_server/openapi_to_mcp_generator.py of the component MCP OpenAPI Spec Loader. This manipulation of the argument spec_path causes server-side request forgery. It is possible to initiate the attack remotely. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure.",
+      "published": "2026-10-01T16:38:27.940190Z",
+      "modified": "2026-10-01T17:45:03.814303345Z",
+      "severity": "MODERATE",
+      "severity_source": "CVSS 3.1 vector, base score 6.3",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "litellm",
+          "layer": "ai-sdk",
+          "introduced": [],
+          "fixed": [],
+          "last_affected": [
+            "1.82.2"
+          ],
+          "purl": "pkg:pypi/litellm"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12798"
+        },
+        {
+          "type": "WEB",
+          "url": "https://gist.github.com/YLChen-007/c1104c529975699ba347feedfbe02c5a"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/BerriAI/litellm"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/cve/CVE-2026-12798"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/submit/811290"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/vuln/372560"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/vuln/372560/cti"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://pypi.org/project/litellm"
+        }
+      ]
+    },
+    "GHSA-c693-x898-5g4h": {
+      "osv_id": "GHSA-c693-x898-5g4h",
+      "aliases": [
+        "CVE-2026-12798",
+        "PYSEC-2026-4069"
+      ],
+      "summary": "BerriAI litellm has SSRF via Unvalidated spec_path URL in MCP OpenAPI Spec Loader",
+      "details": "A weakness has been identified in BerriAI litellm up to 1.82.2. Affected by this vulnerability is the function load_openapi_spec_async of the file litellm/proxy/_experimental/mcp_server/openapi_to_mcp_generator.py of the component MCP OpenAPI Spec Loader. This manipulation of the argument spec_path causes server-side request forgery. It is possible to initiate the attack remotely. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure.",
+      "published": "2026-06-21T12:30:52Z",
+      "modified": "2026-10-01T17:56:07.699173407Z",
+      "severity": "LOW",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "litellm",
+          "layer": "ai-sdk",
+          "introduced": [],
+          "fixed": [],
+          "last_affected": [
+            "1.82.2"
+          ],
+          "purl": "pkg:pypi/litellm"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12798"
+        },
+        {
+          "type": "WEB",
+          "url": "https://gist.github.com/YLChen-007/c1104c529975699ba347feedfbe02c5a"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/BerriAI/litellm"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/cve/CVE-2026-12798"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/submit/811290"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/vuln/372560"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/vuln/372560/cti"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "BerriAI litellm has SSRF via Unvalidated specpath URL in MCP OpenAPI Spec Loader",
-    "plain": "A unrated-severity advisory affects litellm. There is no fixed release yet. The source summary below has the details.",
+    "headline": "BerriAI litellm has SSRF via Unvalidated spec_path URL in MCP OpenAPI Spec Loader",
+    "plain": "A low-severity advisory affects litellm. There is no fixed release yet. The source summary below has the details.",
     "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
     "urgency": "watch",
     "source": "template"

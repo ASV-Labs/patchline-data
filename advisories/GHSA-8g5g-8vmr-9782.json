@@ -14,6 +14,7 @@
   "published": "2026-10-19T22:17:07.770Z",
   "modified": "2026-10-28T11:10:51.788355157Z",
   "severity": "CRITICAL",
+  "severity_source": "feed (GHSA-8g5g-8vmr-9782)",
   "cvss": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
   "kev": false,
   "kev_date_added": null,
@@ -60,6 +61,100 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-8g5g-8vmr-9782",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-8g5g-8vmr-9782": {
+      "osv_id": "GHSA-8g5g-8vmr-9782",
+      "aliases": [
+        "BIT-pillow-2026-112403",
+        "CVE-2026-112403",
+        "PYSEC-2026-4332"
+      ],
+      "summary": "Pillow: Heap buffer overflow in ImagingJpegDecode",
+      "details": "## Summary\n\n`JpegImageFile.draft()` — which `Image.thumbnail()` calls automatically — requests 1/2, 1/4 or 1/8 scaled JPEG output and shrinks `self._size` and the tile extents to match, so `_setimage()` allocates a single-row decode buffer of `ceil(W/s)` samples. `ImagingJpegDecode()` sets `cinfo.scale_num`/`scale_denom`, calls `jpeg_start_decompress()`, and then reads scanlines into that buffer without ever comparing `cinfo.output_width`, `cinfo.output_height` or `cinfo.out_color_components` against `state->xsize`, `state->ysize` and `state->bits`.\n\nlibjpeg-turbo 3.x decodes lossless (SOF3) JPEG, but hardwires lossless streams to no scaling — the requested `scale_denom` is silently discarded. It therefore returns full-width `W`-sample rows into a buffer sized for `ceil(W/s)`. Each `jpeg_read_scanlines()` call writes `(W - ceil(W/s)) x components` bytes past the end of the heap allocation, and the overflowing bytes are the decoded pixel values, which are byte-exact for an 8-bit grayscale lossless image.\n\nThe input is a standards-compliant JPEG, so `Image.open(..., formats=[\"JPEG\"])` does not prevent it. Pillow's Python SOF parser already accepts marker `0xFFC3` (\"SOF3\", \"Spatial lossless\") at 8-bit precision, so the file opens normally as a `JPEG` / mode `L` image at its full declared size.\n\n## Affected code\n\nAt `e41083f383c9cd3db95de52564cc0b6452313d4a` (`main`, 2026-08-29):\n\n- `src/libImaging/JpegDecode.c:224-262` — `ImagingJpegDecode()`; `jpeg_start_decompress()` at :240, `jpeg_read_scanlines()` at :252, with no geometry check between them.\n- `src/decode.c:222-231` — `_setimage()`; `state->buffer = calloc(1, state->bytes)` with `state->bytes = (state->bits * state->xsize + 7) / 8`.\n- `src/PIL/JpegImagePlugin.py:428-464` — `JpegImageFile.draft()`; computes `s` and shrinks `_size`, the tile extents and `decoderconfig` with no notion of lossless coding.\n- `src/PIL/JpegImagePlugin.py:271` — `0xFFC3: (\"SOF3\", \"Spatial lossless\", SOF)`.\n\n```c\n// src/libImaging/JpegDecode.c\n            if (context->scale > 1) {\n                context->cinfo.scale_num = 1;\n                context->cinfo.scale_denom = context->scale;\n            }\n            ...\n        case 2:\n            if (!jpeg_start_decompress(&context->cinfo)) {\n                break;\n            }\n            state->state++;\n            /* fall through */\n        case 3:\n            ok = 1;\n            while (state->y < state->ysize) {\n                ok = jpeg_read_scanlines(&context->cinfo, &state->buffer, 1);\n```\n\nBecause `state->ysize` (`ceil(H/s)`) can never equal libjpeg's `output_height` when `s >= 2`, the decode always ends in an error after the rows have already been written: the caller sees an exception and gets no pixels back. The `OSError` is a consequence of the overflow, not the issue being reported.\n\n## Primitive\n\nPer scanline: a contiguous write of `(W - ceil(W/s)) x c` bytes immediately past a `calloc(ceil(W/s) x c)` block, where `c = 1` for mode `L` and 4 for RGB (RGBX) and CMYK; repeated for `ceil(H/s)` rows over the same region. The buffer size class is chosen by the attacker through `W`, and for grayscale the overflowing content is an arbitrary attacker-chosen byte string.\n\nMeasured in the reproducer below: 1200x1100 mode `L`, `s=2` — a 600-byte allocation, 600 bytes written past it, ASan reporting the whole 1200-byte row write as one `memcpy`.\n\nThreshold: `draft()` must select `s >= 2`, i.e. `W // requested_w >= 2` and `H // requested_h >= 2`. For `thumbnail((256,256))` with the default `reducing_gap=2.0` that means `W, H >= 1024`.\n\n## Reproduction\n\nSelf-contained Docker reproducer (Ubuntu 24.04, clang 20, libjpeg-turbo 3.1.4 and Pillow both built from source with `-fsanitize=address`; Pillow checked out at `${TARGET_COMMIT}`, default `e41083f383c9cd3db95de52564cc0b6452313d4a`). Save the three files below as `Dockerfile`, `make_sof3.py` and `trigger.py` in an empty directory, then:\n\n```bash\ndocker build -t pillow-sof3-oob . && docker run --rm pillow-s",
+      "published": "2026-10-20T20:40:07Z",
+      "modified": "2026-10-28T11:10:51.788355157Z",
+      "severity": "CRITICAL",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "pillow",
+          "layer": "build-and-tooling",
+          "introduced": [],
+          "fixed": [
+            "13.0.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/pillow"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/python-pillow/Pillow/security/advisories/GHSA-8g5g-8vmr-9782"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112403"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/python-pillow/Pillow/commit/242a059aedc1935097d9aa1dc3f099750467ba75"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/python-pillow/Pillow"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/python-pillow/Pillow/releases/tag/13.0.0"
+        }
+      ]
+    },
+    "PYSEC-2026-4332": {
+      "osv_id": "PYSEC-2026-4332",
+      "aliases": [
+        "BIT-pillow-2026-112403",
+        "CVE-2026-112403",
+        "GHSA-8g5g-8vmr-9782"
+      ],
+      "summary": "",
+      "details": "Pillow is a Python imaging library. Prior to 13.0.0, Pillow's JPEG decoder can write a full-width scanline into a buffer sized for a requested draft scale. ImagingJpegDecode does not verify libjpeg's actual output width and component count after scaling is requested, and an 8-bit lossless SOF3 JPEG decoded by a build linked to libjpeg-turbo 3.x can ignore the requested downscaling geometry. An attacker can supply such a JPEG to an application that uses draft() or thumbnail() to request downscaling. This can corrupt heap memory, crash the process, or potentially allow code execution. Older libjpeg-turbo 2.x and IJG builds reject the SOF3 input. This issue is fixed in version 13.0.0.",
+      "published": "2026-10-19T22:17:07.770Z",
+      "modified": "2026-10-28T11:10:51.788355157Z",
+      "severity": "CRITICAL",
+      "severity_source": "CVSS 3.1 vector, base score 9.8",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "pillow",
+          "layer": "build-and-tooling",
+          "introduced": [],
+          "fixed": [
+            "13.0.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/pillow"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/python-pillow/Pillow/releases/tag/13.0.0"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/python-pillow/Pillow/commit/242a059aedc1935097d9aa1dc3f099750467ba75"
+        },
+        {
+          "type": "EVIDENCE",
+          "url": "https://github.com/python-pillow/Pillow/security/advisories/GHSA-8g5g-8vmr-9782"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

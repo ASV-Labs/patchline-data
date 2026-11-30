@@ -12,6 +12,7 @@
   "published": "2026-10-27T15:36:17Z",
   "modified": "2026-10-27T15:47:24.651715597Z",
   "severity": "HIGH",
+  "severity_source": "feed (GHSA-h3rc-6mm3-gc2m)",
   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
   "kev": false,
   "kev_date_added": null,
@@ -70,13 +71,75 @@
     "url": "https://osv.dev/vulnerability/GHSA-h3rc-6mm3-gc2m",
     "license": "CC-BY-4.0"
   },
+  "parts": {
+    "GHSA-h3rc-6mm3-gc2m": {
+      "osv_id": "GHSA-h3rc-6mm3-gc2m",
+      "aliases": [
+        "CVE-2026-114053"
+      ],
+      "summary": "vLLM: Request-controlled mm_processor_kwargs.code_revision allows remote code execution",
+      "details": "## Summary\n\nAn untrusted multimodal request can set `mm_processor_kwargs.code_revision`. When vLLM serves a model whose Hugging Face processor uses dynamic `auto_map` code and the operator enabled `--trust-remote-code`, this request value reaches `AutoProcessor.from_pretrained` and selects the Python revision imported by Transformers.\n\nThis lets a client replace the operator-reviewed processor module with code from another revision of the same model repository. The operator-selected model/data `revision` remains pinned; only the executed processor code changes.\n\nImporting a Python module is arbitrary code execution in the vLLM API/renderer process. The PoC below demonstrates this with an import-time filesystem write. It is fully offline and does not require a GPU, model weights, or changes to a real Hub repository.\n\n## Affected snapshot\n\n- Repository: [`vllm-project/vllm`](https://github.com/vllm-project/vllm)\n- Verified commit: [`570735520942b6428ae98f1eb442c6d88adae55e`](https://github.com/vllm-project/vllm/commit/570735520942b6428ae98f1eb442c6d88adae55e)\n- Verified with Transformers 5.15.0 and 5.16.1\n- Affected release range has not been bisected\n\n## Affected configuration\n\nThe vulnerable path exists when all of the following are true:\n\n1. The served model's processor uses dynamic `auto_map.AutoProcessor` code.\n2. The operator enabled `trust_remote_code`.\n3. The server can fetch the request-selected revision, or it is already cached.\n4. The attacker can create or otherwise control a revision in the served model repository. An example is a [Hugging Face community pull-request ref](https://huggingface.co/docs/hub/en/repositories-pull-requests-discussions#where-in-the-git-repo-are-changes-stored) when that repository permits them.\n5. A multimodal request reaches the processor path.\n\nThe default `trust_remote_code=False` configuration is not affected.\n\n## Attack surface\n\n`mm_processor_kwargs` is accepted directly by public request models:\n\n- [`TokenizeChatRequest.mm_processor_kwargs`](https://github.com/vllm-project/vllm/blob/570735520942b6428ae98f1eb442c6d88adae55e/vllm/entrypoints/serve/tokenize/protocol.py#L111-L114)\n- [`ChatCompletionRequest.mm_processor_kwargs`](https://github.com/vllm-project/vllm/blob/570735520942b6428ae98f1eb442c6d88adae55e/vllm/entrypoints/openai/chat_completion/protocol.py#L372-L375)\n\n`/tokenize` is particularly relevant because vLLM's authentication middleware guards only `/v1`, `/v2`, `/inference`, and `/cohere` prefixes:\n\n- [`AuthenticationMiddleware`](https://github.com/vllm-project/vllm/blob/570735520942b6428ae98f1eb442c6d88adae55e/vllm/entrypoints/serve/middleware/authenticate.py#L11-L62)\n\nConsequently, `/tokenize` remains unauthenticated even when `--api-key` is configured, unless an external proxy protects it. The vLLM [Security Guide](https://docs.vllm.ai/en/latest/usage/security/#unprotected-endpoints-no-api-key-required) documents `/tokenize` as an unprotected endpoint.\n\n## Root cause\n\nThe request value follows this path:\n\n1. [`OnlineRenderer.preprocess_chat`](https://github.com/vllm-project/vllm/blob/570735520942b6428ae98f1eb442c6d88adae55e/vllm/renderers/online_renderer.py#L406-L435) places request `mm_processor_kwargs` in prompt extras.\n2. Multimodal rendering forwards those kwargs into processor construction through [`MMProcessorInputs`](https://github.com/vllm-project/vllm/blob/570735520942b6428ae98f1eb442c6d88adae55e/vllm/renderers/base.py#L751-L760) and [`_process_multimodal_async`](https://github.com/vllm-project/vllm/blob/570735520942b6428ae98f1eb442c6d88adae55e/vllm/renderers/base.py#L831-L847).\n3. [`MultiModalConfig.merge_mm_processor_kwargs`](https://github.com/vllm-project/vllm/blob/570735520942b6428ae98f1eb442c6d88adae55e/vllm/config/multimodal.py#L506-L518) overlays inference values on startup values, so the request wins.\n4. [`cached_get_processor_without_dynamic_kwargs`](https://github.com/vllm-project/vllm/blob/570735520942b6428ae98f1eb442c6d88adae55e/vllm/transformers_util",
+      "published": "2026-10-27T15:36:17Z",
+      "modified": "2026-10-27T15:47:24.651715597Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "vllm",
+          "layer": "ai-sdk",
+          "introduced": [
+            "0.7.3"
+          ],
+          "fixed": [
+            "0.31.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/vllm"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-h3rc-6mm3-gc2m"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/pull/58830"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/commit/31f2e70cd3e403aaa471fb7fe3d33a7207aaf3cc"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/vllm-project/vllm"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.31.0"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-114053"
+        },
+        {
+          "type": "WEB",
+          "url": "https://www.vulncheck.com/advisories/vllm-0.7.3-before-0.31.0-rce-via-mm-processor-kwargs-code-revision"
+        }
+      ]
+    }
+  },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vLLM: Request-controlled mmprocessorkwargs.coderevision allows remote code execution",
-    "plain": "A high-severity advisory affects vllm. Fixed in vllm 0.31.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "vLLM: a multimodal request can load and run another processor revision",
+    "plain": "An untrusted multimodal request can set a processor code revision. If the served model uses dynamic processor code and the operator enabled trust of remote code, that value reaches the processor loader and selects which Python revision is imported. The pinned model revision stays put; only the executed processor code changes. Importing that module is arbitrary code execution in the API process.",
+    "who": "If you serve a vLLM model with remote code trusted, and that model's processor loads dynamic code that can be fetched or is already cached.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-11-30T19:50:12.832626+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.31.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-h3rc-6mm3-gc2m."
 }

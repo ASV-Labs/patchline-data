@@ -8,6 +8,7 @@
   "published": "2026-09-30T14:48:30Z",
   "modified": "2026-10-01T03:56:48.683494153Z",
   "severity": "CRITICAL",
+  "severity_source": "feed (GHSA-vcvr-r3jv-pc5j)",
   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
   "kev": false,
   "kev_date_added": null,
@@ -57,6 +58,56 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-vcvr-r3jv-pc5j",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-vcvr-r3jv-pc5j": {
+      "osv_id": "GHSA-vcvr-r3jv-pc5j",
+      "aliases": [],
+      "summary": "Next.js: Remote Code Execution in next/og ImageResponse",
+      "details": "## Impact\n\nThe Node.js `ImageResponse` implementation from `next/og` is affected by an upstream vulnerability. This can lead to remote code execution.\n\nAffected applications pass attacker-controlled values into SVG content, attributes, or styles during image generation:\n\n```tsx\nimport { ImageResponse } from 'next/og'\n\nexport async function GET(request: Request) {\n  const value = new URL(request.url).searchParams.get('value') ?? ''\n\n  return new ImageResponse(\n    <svg width=\"1200\" height=\"630\">\n      <title>{value}</title>\n    </svg>\n  )\n}\n```\n\nApplications using the Edge `ImageResponse` implementation, or applications that do not pass attacker-controlled values into SVG content, attributes, or styles, are not affected.\n\n## Workaround\n\nIf upgrading is not immediately possible, do not pass attacker-controlled values into SVG content, attributes, or styles rendered by the Node.js `ImageResponse` implementation from `next/og`.",
+      "published": "2026-09-30T14:48:30Z",
+      "modified": "2026-10-01T03:56:48.683494153Z",
+      "severity": "CRITICAL",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "next",
+          "layer": "framework",
+          "introduced": [
+            "16.2.0"
+          ],
+          "fixed": [
+            "16.3.6"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/next"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/vercel/next.js/security/advisories/GHSA-vcvr-r3jv-pc5j"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vercel/satori/security/advisories/GHSA-wx4j-mvgx-mqwp"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vercel/next.js/commit/868fad38690d72088868f299fa2bef339b26838e"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/vercel/next.js"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vercel/next.js/releases/tag/v16.3.6"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

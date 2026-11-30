@@ -12,6 +12,7 @@
   "published": "2026-10-27T15:04:14Z",
   "modified": "2026-10-27T15:15:08.260681544Z",
   "severity": "HIGH",
+  "severity_source": "feed (GHSA-7hp6-4w63-5g45)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
   "kev": false,
   "kev_date_added": null,
@@ -134,13 +135,131 @@
     "url": "https://osv.dev/vulnerability/GHSA-7hp6-4w63-5g45",
     "license": "CC-BY-4.0"
   },
+  "parts": {
+    "GHSA-7hp6-4w63-5g45": {
+      "osv_id": "GHSA-7hp6-4w63-5g45",
+      "aliases": [
+        "CVE-2026-114612"
+      ],
+      "summary": "LiteLLM: Privilege Escalation to Proxy Admin via Cross-Domain Reuse of the Salt Key",
+      "details": "### Summary\n\nAn authenticated user with `internal_user` privileges can escalate to `proxy_admin` and achieve remote code execution. The proxy uses one encryption key for two purposes: sealing secrets at rest and minting session tokens. An attacker exploits this by requesting a new API key with a crafted metadata field containing a forged admin credential as the \"secret\" value. The proxy encrypts and returns this payload. When this value is then presented as a bearer token, the proxy decrypts it, trusts the forged admin identity, and grants full administrative access, including the ability to execute arbitrary commands via the MCP stdio endpoint.\n\n### Affected versions\n\nVersions later than 1.91.0 are exploitable in the default configuration. Versions 1.87.0 through 1.90.x are exploitable only if `EXPERIMENTAL_UI_LOGIN=true` was explicitly set.\n\n### Mitigation\n\nUpgrade to a patched version as soon as possible.\n\nIf you cannot upgrade immediately, set `EXPERIMENTAL_UI_LOGIN=false`. This disables the vulnerable authentication path but also breaks CLI SSO and Claude Code gateway login.\n\n### Impact\n\nAn internal user can escalate to proxy admin and execute arbitrary commands on the host.\n\n**Discovery Credit:** Hoa X. Nguyen (OPSWAT Unit 515)",
+      "published": "2026-10-27T15:04:14Z",
+      "modified": "2026-10-27T15:15:08.260681544Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "litellm",
+          "layer": "ai-sdk",
+          "introduced": [
+            "1.91.0"
+          ],
+          "fixed": [
+            "1.100.4"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/litellm"
+        },
+        {
+          "ecosystem": "PyPI",
+          "package": "litellm",
+          "layer": "ai-sdk",
+          "introduced": [
+            "1.101.0"
+          ],
+          "fixed": [
+            "1.101.3"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/litellm"
+        },
+        {
+          "ecosystem": "PyPI",
+          "package": "litellm",
+          "layer": "ai-sdk",
+          "introduced": [
+            "1.102.0"
+          ],
+          "fixed": [
+            "1.102.2"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/litellm"
+        },
+        {
+          "ecosystem": "PyPI",
+          "package": "litellm",
+          "layer": "ai-sdk",
+          "introduced": [
+            "1.103.0"
+          ],
+          "fixed": [
+            "1.103.1"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/litellm"
+        },
+        {
+          "ecosystem": "PyPI",
+          "package": "litellm",
+          "layer": "ai-sdk",
+          "introduced": [
+            "1.104.0rc1"
+          ],
+          "fixed": [
+            "1.104.0rc2"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/litellm"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-7hp6-4w63-5g45"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114612"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/BerriAI/litellm/commit/1d5fdc87fed66b49e1df8cf7d708ad93249eb7d0"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/BerriAI/litellm/commit/9161d7f9d6073603ba61ee4aa5e2c0ef5b37a81b"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/BerriAI/litellm/commit/9fa1a641119dd0d4fe43e93622eae5f482ceb63f"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/BerriAI/litellm/commit/a80eacacee118fbed54e3d98f239d17a63fac818"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/BerriAI/litellm/commit/f7cd90f09e9716652b38daec9f0640cdf49d582b"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/BerriAI/litellm"
+        }
+      ]
+    }
+  },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "LiteLLM: Privilege Escalation to Proxy Admin via Cross-Domain Reuse of the Salt Key",
-    "plain": "A high-severity advisory affects litellm. Fixed in litellm 1.100.4 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "LiteLLM: an internal user can become admin and run host commands",
+    "plain": "The proxy uses one encryption key both to seal secrets at rest and to mint session tokens. An internal user can request a new API key whose metadata holds a forged admin credential as the secret. The proxy encrypts and returns that payload, and presented as a bearer token it is trusted as that admin, including the ability to run commands on the host. Releases later than 1.91.0 are exploitable in the default configuration.",
+    "who": "If you run a LiteLLM proxy where internal users can request API keys, especially on releases later than 1.91.0.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-11-30T19:50:12.834097+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package litellm to the patched release for the major line this project uses: 1.100.4, 1.101.3, 1.102.2, 1.103.1, 1.104.0rc2. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read litellm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-7hp6-4w63-5g45."
 }

@@ -1,6 +1,6 @@
 {
   "id": "GHSA-6qr3-3g89-m4jj",
-  "osv_id": "PYSEC-2026-4068",
+  "osv_id": "GHSA-6qr3-3g89-m4jj",
   "aliases": [
     "CVE-2026-12770",
     "PYSEC-2026-4068"
@@ -10,9 +10,10 @@
   ],
   "feed_summary": "LiteLLM: Admin Key Handler Has Improper Authorization",
   "feed_details": "A vulnerability was determined in BerriAI litellm up to 1.63.1. The impacted element is an unknown function of the file litellm/proxy/management_endpoints/key_management_endpoints.py of the component Admin Key Handler. This manipulation causes improper authorization. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure.",
-  "published": "2026-10-01T16:38:26.661189Z",
-  "modified": "2026-10-01T17:45:02.014317477Z",
-  "severity": "UNKNOWN",
+  "published": "2026-06-21T03:30:24Z",
+  "modified": "2026-10-01T17:55:46.994048972Z",
+  "severity": "LOW",
+  "severity_source": "feed (GHSA-6qr3-3g89-m4jj)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L",
   "kev": false,
   "kev_date_added": null,
@@ -69,13 +70,137 @@
   ],
   "source": {
     "name": "OSV.dev / GitHub Advisory Database",
-    "url": "https://osv.dev/vulnerability/PYSEC-2026-4068",
+    "url": "https://osv.dev/vulnerability/GHSA-6qr3-3g89-m4jj",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "PYSEC-2026-4068": {
+      "osv_id": "PYSEC-2026-4068",
+      "aliases": [
+        "CVE-2026-12770",
+        "GHSA-6qr3-3g89-m4jj"
+      ],
+      "summary": "LiteLLM: Admin Key Handler Has Improper Authorization",
+      "details": "A vulnerability was determined in BerriAI litellm up to 1.63.1. The impacted element is an unknown function of the file litellm/proxy/management_endpoints/key_management_endpoints.py of the component Admin Key Handler. This manipulation causes improper authorization. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure.",
+      "published": "2026-10-01T16:38:26.661189Z",
+      "modified": "2026-10-01T17:45:02.014317477Z",
+      "severity": "MODERATE",
+      "severity_source": "CVSS 3.1 vector, base score 5.4",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "litellm",
+          "layer": "ai-sdk",
+          "introduced": [],
+          "fixed": [],
+          "last_affected": [
+            "1.63.1"
+          ],
+          "purl": "pkg:pypi/litellm"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12770"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/BerriAI/litellm/pull/23781"
+        },
+        {
+          "type": "WEB",
+          "url": "https://gist.github.com/YLChen-007/993c68152b2c770d53590f1684c755d4"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/BerriAI/litellm"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/cve/CVE-2026-12770"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/submit/811279"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/vuln/372512"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/vuln/372512/cti"
+        }
+      ]
+    },
+    "GHSA-6qr3-3g89-m4jj": {
+      "osv_id": "GHSA-6qr3-3g89-m4jj",
+      "aliases": [
+        "CVE-2026-12770",
+        "PYSEC-2026-4068"
+      ],
+      "summary": "LiteLLM: Admin Key Handler Has Improper Authorization",
+      "details": "A vulnerability was determined in BerriAI litellm up to 1.63.1. The impacted element is an unknown function of the file litellm/proxy/management_endpoints/key_management_endpoints.py of the component Admin Key Handler. This manipulation causes improper authorization. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure.",
+      "published": "2026-06-21T03:30:24Z",
+      "modified": "2026-10-01T17:55:46.994048972Z",
+      "severity": "LOW",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "litellm",
+          "layer": "ai-sdk",
+          "introduced": [],
+          "fixed": [],
+          "last_affected": [
+            "1.63.1"
+          ],
+          "purl": "pkg:pypi/litellm"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12770"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/BerriAI/litellm/pull/23781"
+        },
+        {
+          "type": "WEB",
+          "url": "https://gist.github.com/YLChen-007/993c68152b2c770d53590f1684c755d4"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/BerriAI/litellm"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/cve/CVE-2026-12770"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/submit/811279"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/vuln/372512"
+        },
+        {
+          "type": "WEB",
+          "url": "https://vuldb.com/vuln/372512/cti"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
     "headline": "LiteLLM: Admin Key Handler Has Improper Authorization",
-    "plain": "A unrated-severity advisory affects litellm. There is no fixed release yet. The source summary below has the details.",
+    "plain": "A low-severity advisory affects litellm. There is no fixed release yet. The source summary below has the details.",
     "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
     "urgency": "watch",
     "source": "template"

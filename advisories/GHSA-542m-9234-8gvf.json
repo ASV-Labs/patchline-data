@@ -13,6 +13,7 @@
   "published": "2026-10-26T17:17:18.753Z",
   "modified": "2026-10-29T11:10:38.035035010Z",
   "severity": "MODERATE",
+  "severity_source": "feed (GHSA-542m-9234-8gvf)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
   "kev": false,
   "kev_date_added": null,
@@ -67,13 +68,119 @@
     "url": "https://osv.dev/vulnerability/GHSA-542m-9234-8gvf",
     "license": "CC-BY-4.0"
   },
+  "parts": {
+    "GHSA-542m-9234-8gvf": {
+      "osv_id": "GHSA-542m-9234-8gvf",
+      "aliases": [
+        "CVE-2026-115911",
+        "PYSEC-2026-4344"
+      ],
+      "summary": "vLLM: DoS via unbounded chat_template Jinja2 rendering exhausts the renderer thread pool",
+      "details": "### Summary\nvLLM renders chat templates by passing the resolved Jinja2 source to `tokenizer.apply_chat_template()`, which compiles and `.render()`s it in an `ImmutableSandboxedEnvironment`. The sandbox prevents code-execution escapes but imposes **no wall-clock timeout, no output-size cap, and no nested-loop or binop limit**. The render runs in a `ThreadPoolExecutor` whose `max_workers` defaults to **1**, and CPython worker threads cannot be interrupted. An authenticated API client (or a malicious model repo loaded with `trust_remote_code=False`) can therefore submit a single short template and permanently wedge **all** chat-style endpoints (`/v1/chat/completions`, `/v1/responses`, `/tokenize`, `/pooling`-chat, `/invocations`-chat) for every tenant until the process is restarted. A string-multiplication variant instead OOM-kills the API-server process. Because of a separately-reported (GHSA-jmjw-q4x3-hmc2) gate omission on `/v1/responses`, the remote authenticated attacker vector works in **default `vllm serve` configuration** with no operator opt-in.\n\n### Impact\nA single authenticated request of <100 bytes permanently denies all chat-style inference (`/v1/chat/completions`, `/v1/responses`, `/tokenize`, `/pooling`-chat, `/invocations`-chat) to **every tenant** of the API-server replica until the operator restarts the process. The string-multiplication variant OOM-kills the process. In a multi-tenant deployment this is a cross-tenant denial-of-service from any one tenant. From the malicious-model angle, a model repo whose `tokenizer_config.json` carries the hostile template wedges every replica that loads it on the first legitimate chat request, with `trust_remote_code=False`.\n\n**Preconditions:** any non-harmony model (`model_type != gpt_oss`); `renderer_num_workers` at its default of 1; for the default-config authenticated API attacker vector, `--chat-template` must be unset (the default because most HF models ship their own).\n**Blast radius:** API-server process, per replica. Engine/worker processes unaffected by the CPU variant (event loop survives); affected by the memory variant (process OOM).\n**Persistence:** until process restart. Survives client disconnect.\n\nThis advisory was fixed in [MR50300](https://github.com/vllm-project/vllm/pull/50300).",
+      "published": "2026-10-28T21:14:52Z",
+      "modified": "2026-10-29T11:10:38.035035010Z",
+      "severity": "MODERATE",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "vllm",
+          "layer": "ai-sdk",
+          "introduced": [
+            "0.19.0"
+          ],
+          "fixed": [
+            "0.32.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/vllm"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-542m-9234-8gvf"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115911"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/pull/50300"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/commit/cff08b461e086523cee8bba5bd3c66d302625134"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/vllm-project/vllm"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.32.0"
+        }
+      ]
+    },
+    "PYSEC-2026-4344": {
+      "osv_id": "PYSEC-2026-4344",
+      "aliases": [
+        "CVE-2026-115911",
+        "GHSA-542m-9234-8gvf"
+      ],
+      "summary": "",
+      "details": "vLLM is an inference and serving engine for large language models. From 0.19.0 until 0.32.0, authenticated callers can supply a request chat template when no server-side --chat-template is configured, or a malicious model repository can provide a template that is compiled and rendered by tokenizer.apply_chat_template() without a wall-clock timeout, output-size limit, or iteration bound. Rendering runs in a ThreadPoolExecutor with one worker by default, so a nonterminating render can block /v1/responses and other chat-template users after the request ends, while an output-expanding render can exhaust server memory. Harmony models are not affected because they do not use this Jinja path. This issue is fixed in version 0.32.0.",
+      "published": "2026-10-26T17:17:18.753Z",
+      "modified": "2026-10-29T11:00:02.788141501Z",
+      "severity": "MODERATE",
+      "severity_source": "CVSS 3.1 vector, base score 6.5",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "vllm",
+          "layer": "ai-sdk",
+          "introduced": [
+            "0.19.0"
+          ],
+          "fixed": [
+            "0.32.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/vllm"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.32.0"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/vllm-project/vllm/commit/cff08b461e086523cee8bba5bd3c66d302625134"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/vllm-project/vllm/pull/50300"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-542m-9234-8gvf"
+        }
+      ]
+    }
+  },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vLLM: DoS via unbounded chattemplate Jinja2 rendering exhausts the renderer thread pool",
-    "plain": "A moderate-severity advisory affects vllm. Fixed in vllm 0.32.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "vLLM: one short chat template can stall every chat endpoint",
+    "plain": "Chat templates are rendered in a sandbox that blocks code escapes but has no time limit, output cap, or nested-loop limit. Rendering runs on a thread pool that defaults to one worker, and those threads cannot be interrupted. One short template from an authenticated client can permanently stall every chat-style endpoint for all tenants until the process restarts, and a string-multiplication variant can kill the API process with memory use. A missed trust gate on the Responses route means this works in the default serve setup.",
+    "who": "If you serve vLLM chat or Responses endpoints to clients, including multi-tenant API servers in the default configuration.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-11-30T19:50:12.836011+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.32.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-542m-9234-8gvf."
 }

@@ -13,6 +13,7 @@
   "published": "2026-10-22T22:18:04.257Z",
   "modified": "2026-10-30T10:10:59.284487138Z",
   "severity": "HIGH",
+  "severity_source": "feed (GHSA-7vr2-2fgp-9w7p)",
   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
   "kev": false,
   "kev_date_added": null,
@@ -66,6 +67,110 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-7vr2-2fgp-9w7p",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-7vr2-2fgp-9w7p": {
+      "osv_id": "GHSA-7vr2-2fgp-9w7p",
+      "aliases": [
+        "CVE-2026-114615",
+        "PYSEC-2026-4355"
+      ],
+      "summary": "Authlib incomplete algorithm-confusion fix permits HMAC forgery with prefixed public keys",
+      "details": "## Summary\n\n`OctKey.import_key()` carries the only guard that stops an asymmetric public key from being used as an\nHMAC secret in `authlib.jose`. That guard is `raw_key.startswith(POSSIBLE_UNSAFE_KEYS)` — anchored at\nbyte 0 — while the loader that consumes the identical bytes on the asymmetric path\n(`cryptography.hazmat.primitives.serialization.load_pem_public_key` / `load_pem_x509_certificate`)\nskips anything before the `-----BEGIN` line. A PEM public key or X.509 certificate carrying **one\nleading byte** — a newline, a space, four spaces of indentation, a UTF-8 BOM, or a comment line — is\ntherefore not recognised, falls through, and becomes the HMAC secret. An attacker holding only the\nissuer's public key then mints an `HS256` token with arbitrary claims that `jwt.decode()` accepts as\nauthentic.\n\nThis is an incomplete fix of **CVE-2024-37568 / GHSA-5357-c2jx-v7qh**. That advisory's fix is exactly\nthis guard (`git log -S 'POSSIBLE_UNSAFE_KEYS' -- authlib/jose/rfc7518/oct_key.py` returns a single\ncommit, `3bea812` \"fix: prevent OctKey to import ssh/rsa/pem keys\", referencing issue #654), and the\noriginal attack works again unchanged whenever the stored PEM does not start at offset 0.\n\nReproduced end-to-end on **1.8.0**, the newest release (published 2026-08-30), and on `origin/main`\n(`c529a61`), with `cryptography` 50.0.2.\n\n## Preconditions\n\nBoth are deployment properties; neither is attacker-controlled at request time, and the attacker needs\nno secret and no user interaction.\n\n1. **The relying party uses the documented module-level `jwt` object.** `from authlib.jose import jwt`\n   is built at `authlib/jose/__init__.py:55-72` with the full list\n   `[\"HS256\",\"HS384\",\"HS512\",\"RS256\",...,\"EdDSA\"]`, and `JsonWebToken.decode`\n   (`authlib/jose/rfc7519/jwt.py:80`) exposes **no `algorithms` parameter**, so a caller of the\n   documented object has no way to narrow it. This is the first code sample in\n   `docs/jose/jwt.rst:21-31`.\n\n   This hazard is already documented: `docs/jose/jwt.rst:73-79` says\n   \"This decoding method is insecure. By default `jwt.decode` parses the alg header. This allows\n   symmetric macs and asymmetric signatures.\", and `docs/jose/jwt.rst:94-98` says \"You should never\n   combine symmetric (HS) and asymmetric (RS, ES, PS) signature schemes.\" The point of this report is\n   **not** that the mixed list exists — it is that the `oct_key.py:81` backstop shipped for precisely\n   that documented hazard does not hold.\n\n2. **The verification key is passed as PEM/certificate text whose bytes do not begin at offset 0 with\n   `-----BEGIN `.** Each of the following forms was confirmed to forge, and each also still verifies a\n   genuine RS256/ES256 token with the identical bytes, so nothing in the deployment looks broken:\n   * one leading newline — what a triple-quoted Python literal produces\n   * one leading space\n   * four-space indentation — an indented YAML/JSON/TOML config block\n   * a UTF-8 BOM — a Windows-editor artifact\n   * a leading comment line\n   * all of the above applied to an X.509 `CERTIFICATE` PEM instead of a `PUBLIC KEY` PEM\n\n   A raw DER SPKI blob also bypasses the guard, but DER cannot be used for genuine asymmetric\n   verification through this path, so I exclude it as a non-deployable configuration and mention it\n   only as further evidence of the recogniser/loader gap.\n\n## Details\n\n`authlib/jose/rfc7518/oct_key.py:10-17`\n\n```python\nPOSSIBLE_UNSAFE_KEYS = (\n    b\"-----BEGIN \",\n    b\"---- BEGIN \",\n    b\"ssh-rsa \",\n    b\"ssh-dss \",\n    b\"ssh-ed25519 \",\n    b\"ecdsa-sha2-\",\n)\n```\n\n`authlib/jose/rfc7518/oct_key.py:78-84`\n\n```python\nraw_key = to_bytes(raw)\n\n# security check\nif raw_key.startswith(POSSIBLE_UNSAFE_KEYS):\n    raise ValueError(\"This key may not be safe to import\")\n\nkey = cls(raw_key=raw_key, options=options)\n```\n\n`bytes.startswith` is anchored. The loader on the asymmetric path is not:\n`authlib/jose/rfc7517/_cryptography_key.py:22-29` calls `load_pem_public_key` /\n`load_pem_x509_certificate`, both o",
+      "published": "2026-10-27T15:38:48Z",
+      "modified": "2026-10-30T10:10:59.284487138Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "authlib",
+          "layer": "auth",
+          "introduced": [
+            "1.3.1"
+          ],
+          "fixed": [
+            "1.9.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/authlib"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/authlib/authlib/security/advisories/GHSA-7vr2-2fgp-9w7p"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114615"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/authlib/authlib/pull/945"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/authlib/authlib/commit/e3bd41cb29dcfee434453b135ffb487884baeedf"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/authlib/authlib"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/authlib/authlib/releases/tag/v1.9.0"
+        }
+      ]
+    },
+    "PYSEC-2026-4355": {
+      "osv_id": "PYSEC-2026-4355",
+      "aliases": [
+        "CVE-2026-114615",
+        "GHSA-7vr2-2fgp-9w7p"
+      ],
+      "summary": "",
+      "details": "Authlib is a Python library which builds OAuth and OpenID Connect servers. From 1.3.1 until 1.9.0, OctKey.import_key() checks asymmetric-key markers only at byte zero while Authlib's PEM loaders accept leading whitespace, comments, or a byte-order mark. In deployments that use the documented mixed algorithm registry and already configure verification with PEM or certificate bytes containing such a prefix, an unauthenticated attacker who knows those same public-key bytes can use them as an HMAC secret and forge HS256 tokens with arbitrary identity or authorization claims. This is a bypass of the remediation for CVE-2024-37568. The module-level jwt object reaches OctKey.import_key() in authlib/jose/rfc7518/oct_key.py, where POSSIBLE_UNSAFE_KEYS fails to identify prefixed asymmetric key material. This issue is fixed in version 1.9.0.",
+      "published": "2026-10-22T22:18:04.257Z",
+      "modified": "2026-10-30T10:00:02.219088436Z",
+      "severity": "CRITICAL",
+      "severity_source": "CVSS 3.1 vector, base score 9.1",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "authlib",
+          "layer": "auth",
+          "introduced": [
+            "1.3.1"
+          ],
+          "fixed": [
+            "1.9.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/authlib"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/authlib/authlib/releases/tag/v1.9.0"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/authlib/authlib/commit/e3bd41cb29dcfee434453b135ffb487884baeedf"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/authlib/authlib/pull/945"
+        },
+        {
+          "type": "EVIDENCE",
+          "url": "https://github.com/authlib/authlib/security/advisories/GHSA-7vr2-2fgp-9w7p"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

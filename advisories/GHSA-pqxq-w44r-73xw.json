@@ -9,10 +9,11 @@
     "CVE-2026-111750"
   ],
   "feed_summary": "AIOHTTP: Pure-Python parser request smuggling",
-  "feed_details": "AIOHTTP is an asynchronous HTTP client/server framework for asyncio and Python. Prior to 3.14.4, the pure Python parser accepts ambiguous HTTP request framing. An unauthenticated attacker can consequently smuggle requests when an application uses AIOHTTP_NO_EXTENSIONS or otherwise runs without a standard wheel and an intermediary interprets the framing differently. This issue is fixed in version 3.14.4.",
+  "feed_details": "### Summary\n\nThe pure Python parser is vulnerable to an HTTP request smuggling attack.\n\n### Impact\n\nIf users are using the Python parser (`AIOHTTP_NO_EXTENSIONS`, or not a standard wheel installed), then an application may be vulnerable to a request smuggling attack.\n\n### Workaround\n\nSwitch to the default C parser.",
   "published": "2026-10-19T17:17:04.253Z",
   "modified": "2026-11-17T10:10:50.801247439Z",
   "severity": "MODERATE",
+  "severity_source": "feed (GHSA-pqxq-w44r-73xw)",
   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:L/SA:L",
   "kev": false,
   "kev_date_added": null,
@@ -59,6 +60,98 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-pqxq-w44r-73xw",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-pqxq-w44r-73xw": {
+      "osv_id": "GHSA-pqxq-w44r-73xw",
+      "aliases": [
+        "CVE-2026-111750",
+        "PYSEC-2026-4371"
+      ],
+      "summary": "AIOHTTP: Pure-Python parser request smuggling",
+      "details": "### Summary\n\nThe pure Python parser is vulnerable to an HTTP request smuggling attack.\n\n### Impact\n\nIf users are using the Python parser (`AIOHTTP_NO_EXTENSIONS`, or not a standard wheel installed), then an application may be vulnerable to a request smuggling attack.\n\n### Workaround\n\nSwitch to the default C parser.",
+      "published": "2026-10-20T19:52:21Z",
+      "modified": "2026-11-17T10:10:50.801247439Z",
+      "severity": "MODERATE",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:L/SA:L",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "aiohttp",
+          "layer": "framework",
+          "introduced": [],
+          "fixed": [
+            "3.14.4"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/aiohttp"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-pqxq-w44r-73xw"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111750"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/commit/9b27347e61454d9f8ca2055f4c67a37dee336e83"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/aio-libs/aiohttp"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4"
+        }
+      ]
+    },
+    "PYSEC-2026-4371": {
+      "osv_id": "PYSEC-2026-4371",
+      "aliases": [
+        "CVE-2026-111750",
+        "GHSA-pqxq-w44r-73xw"
+      ],
+      "summary": "",
+      "details": "AIOHTTP is an asynchronous HTTP client/server framework for asyncio and Python. Prior to 3.14.4, the pure Python parser accepts ambiguous HTTP request framing. An unauthenticated attacker can consequently smuggle requests when an application uses AIOHTTP_NO_EXTENSIONS or otherwise runs without a standard wheel and an intermediary interprets the framing differently. This issue is fixed in version 3.14.4.",
+      "published": "2026-10-19T17:17:04.253Z",
+      "modified": "2026-11-17T10:00:02.796867785Z",
+      "severity": "MODERATE",
+      "severity_source": "CVSS 3.1 vector, base score 6.5",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "aiohttp",
+          "layer": "framework",
+          "introduced": [],
+          "fixed": [
+            "3.14.4"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/aiohttp"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/commit/9b27347e61454d9f8ca2055f4c67a37dee336e83"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-pqxq-w44r-73xw"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

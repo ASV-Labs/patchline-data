@@ -14,6 +14,7 @@
   "published": "2026-10-08T17:40:50Z",
   "modified": "2026-10-15T14:56:19.955322184Z",
   "severity": "MODERATE",
+  "severity_source": "feed (GHSA-v36g-jcw9-x7cw)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
   "kev": false,
   "kev_date_added": null,
@@ -90,6 +91,151 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-v36g-jcw9-x7cw",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-v36g-jcw9-x7cw": {
+      "osv_id": "GHSA-v36g-jcw9-x7cw",
+      "aliases": [
+        "CVE-2026-107287",
+        "PYSEC-2026-4281",
+        "PYSEC-2026-4290"
+      ],
+      "summary": "Pydantic AI: Excessive resource use when local web fetching converts nested HTML",
+      "details": "### Summary\n\nApplications using Pydantic AI's local web-fetch tool can experience excessive CPU and memory use when it converts attacker-controlled HTML. An agent must fetch the affected page; provider-native web fetching is not affected.\n\n### Details\n\nNested block elements cause HTML-to-Markdown conversion to reprocess accumulated text at each level and can greatly expand the intermediate output. The response-body limit bounds downloaded bytes, while the returned-content limit is applied only after conversion. On current releases, conversion runs in a worker thread but can still consume substantial resources and delay other work in the process. Older releases performed conversion on the event loop.\n\n### Mitigation\n\nUpgrade to a patched release of `pydantic-ai` or `pydantic-ai-slim`. If you cannot upgrade yet, avoid using local web fetching for attacker-controlled HTML.",
+      "published": "2026-10-08T17:40:50Z",
+      "modified": "2026-10-15T14:56:19.955322184Z",
+      "severity": "MODERATE",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "pydantic-ai",
+          "layer": "ai-sdk",
+          "introduced": [
+            "1.77.0"
+          ],
+          "fixed": [
+            "1.107.7"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/pydantic-ai"
+        },
+        {
+          "ecosystem": "PyPI",
+          "package": "pydantic-ai",
+          "layer": "ai-sdk",
+          "introduced": [
+            "2.0.0b1"
+          ],
+          "fixed": [
+            "2.52.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/pydantic-ai"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-v36g-jcw9-x7cw"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pydantic/pydantic-ai/pull/8984"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pydantic/pydantic-ai/pull/8985"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pydantic/pydantic-ai/commit/2b247add4950bef61d352e7ca8aefbd20539180c"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pydantic/pydantic-ai/commit/2fd38792693da00a3ca5412aeffb436787af3545"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/pydantic/pydantic-ai"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v1.107.7"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.52.0"
+        }
+      ]
+    },
+    "PYSEC-2026-4281": {
+      "osv_id": "PYSEC-2026-4281",
+      "aliases": [
+        "CVE-2026-107287",
+        "GHSA-v36g-jcw9-x7cw",
+        "PYSEC-2026-4290"
+      ],
+      "summary": "Pydantic AI: Excessive resource use when local web fetching converts nested HTML",
+      "details": "### Summary\n\nApplications using Pydantic AI's local web-fetch tool can experience excessive CPU and memory use when it converts attacker-controlled HTML. An agent must fetch the affected page; provider-native web fetching is not affected.\n\n### Details\n\nNested block elements cause HTML-to-Markdown conversion to reprocess accumulated text at each level and can greatly expand the intermediate output. The response-body limit bounds downloaded bytes, while the returned-content limit is applied only after conversion. On current releases, conversion runs in a worker thread but can still consume substantial resources and delay other work in the process. Older releases performed conversion on the event loop.\n\n### Mitigation\n\nUpgrade to a patched release of `pydantic-ai` or `pydantic-ai-slim`. If you cannot upgrade yet, avoid using local web fetching for attacker-controlled HTML.",
+      "published": "2026-10-15T10:22:51.874192Z",
+      "modified": "2026-10-15T14:56:19.955322184Z",
+      "severity": "MODERATE",
+      "severity_source": "CVSS 3.1 vector, base score 6.5",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "pydantic-ai",
+          "layer": "ai-sdk",
+          "introduced": [
+            "1.77.0",
+            "2.0.0b1"
+          ],
+          "fixed": [
+            "1.107.7",
+            "2.52.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/pydantic-ai"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-v36g-jcw9-x7cw"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pydantic/pydantic-ai/pull/8984"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pydantic/pydantic-ai/pull/8985"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pydantic/pydantic-ai/commit/2b247add4950bef61d352e7ca8aefbd20539180c"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pydantic/pydantic-ai/commit/2fd38792693da00a3ca5412aeffb436787af3545"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/pydantic/pydantic-ai"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v1.107.7"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.52.0"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

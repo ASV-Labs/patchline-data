@@ -12,7 +12,8 @@
   "feed_details": "vLLM from 0.22.0 before 0.24.0 contains a denial of service vulnerability that allows remote attackers to terminate EngineCore by bypassing logprob_token_ids limits in the Rust gRPC frontend. Attackers can send Generate or GenerateStream requests with output_logprobs enabled and more than 128 output_candidates.token_ids, triggering a fatal sampler exception that crashes the engine.",
   "published": "2026-10-25T14:16:56.720Z",
   "modified": "2026-10-29T11:00:02.789228032Z",
-  "severity": "UNKNOWN",
+  "severity": "HIGH",
+  "severity_source": "CVSS 3.1 vector, base score 7.5 (PYSEC-2026-4350)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
   "kev": false,
   "kev_date_added": null,
@@ -47,17 +48,60 @@
     }
   ],
   "source": {
-    "name": "OSV.dev / GitHub Advisory Database",
+    "name": "OSV.dev",
     "url": "https://osv.dev/vulnerability/PYSEC-2026-4350",
     "license": "CC-BY-4.0"
   },
+  "parts": {
+    "PYSEC-2026-4350": {
+      "osv_id": "PYSEC-2026-4350",
+      "aliases": [
+        "CVE-2026-116173",
+        "GHSA-6pgw-f3pv-4h8q"
+      ],
+      "summary": "",
+      "details": "vLLM from 0.22.0 before 0.24.0 contains a denial of service vulnerability that allows remote attackers to terminate EngineCore by bypassing logprob_token_ids limits in the Rust gRPC frontend. Attackers can send Generate or GenerateStream requests with output_logprobs enabled and more than 128 output_candidates.token_ids, triggering a fatal sampler exception that crashes the engine.",
+      "published": "2026-10-25T14:16:56.720Z",
+      "modified": "2026-10-29T11:00:02.789228032Z",
+      "severity": "HIGH",
+      "severity_source": "CVSS 3.1 vector, base score 7.5",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "vllm",
+          "layer": "ai-sdk",
+          "introduced": [
+            "0.22.0"
+          ],
+          "fixed": [
+            "0.24.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/vllm"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-6pgw-f3pv-4h8q"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://www.vulncheck.com/advisories/vllm-0.22.0-before-0.24.0-denial-of-service-via-grpc-output-candidates-token-ids"
+        }
+      ]
+    }
+  },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vllm: unrated advisory",
-    "plain": "A unrated-severity advisory affects vllm. Fixed in vllm 0.24.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "vLLM: oversized logprob token lists can crash the engine",
+    "plain": "From 0.22.0 before 0.24.0, the Rust gRPC frontend can be made to skip the limit on logprob token ids. A generate request with output logprobs enabled and more than 128 candidate token ids triggers a fatal sampler exception. That crashes the engine.",
+    "who": "If you run vLLM from 0.22.0 before 0.24.0 and expose the Rust gRPC generate frontend.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-11-30T19:50:12.836800+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.24.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-6pgw-f3pv-4h8q."
 }

@@ -12,6 +12,7 @@
   "published": "2026-10-27T15:32:16Z",
   "modified": "2026-10-27T15:47:24.832632558Z",
   "severity": "HIGH",
+  "severity_source": "feed (GHSA-r4xp-prcw-77qf)",
   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
   "kev": false,
   "kev_date_added": null,
@@ -62,13 +63,67 @@
     "url": "https://osv.dev/vulnerability/GHSA-r4xp-prcw-77qf",
     "license": "CC-BY-4.0"
   },
+  "parts": {
+    "GHSA-r4xp-prcw-77qf": {
+      "osv_id": "GHSA-r4xp-prcw-77qf",
+      "aliases": [
+        "CVE-2026-110864"
+      ],
+      "summary": "better-auth: OAuth Proxy lets an attacker sign in as another user",
+      "details": "## Am I affected?\n\nYou may be affected if you use `better-auth` from 1.5.0-beta.12 through versions before 1.7.7 with the OAuth Proxy plugin. You are affected only if **all** of these are also true:\n\n- On a participating environment, the OAuth Proxy plugin has no dedicated `secret`, or its `secret` equals that environment's global Better Auth secret.\n- Sign-in state is stored in a cookie (`account.storeStateStrategy: \"cookie\"`). With a database or secondary storage, this is only the case if you chose it explicitly.\n- Implicit account linking is on (the default).\n\nYou are not affected by this path if every participating environment uses a proxy `secret` distinct from its global Better Auth secret, if sign-in state is stored in the database, or if you use a version before 1.5.0-beta.12.\n\n## Summary\n\nThe OAuth Proxy plugin trusts any user profile it can decrypt. In the affected setup, Better Auth encrypts sign-in state, including data the caller chose, with the same secret and hands it to anyone who starts a social sign-in. An attacker can use this to get a fake profile for another user's email address that the proxy accepts as real.\n\n## Impact\n\nAn attacker without an account who knows a user's verified email address can sign in as that user, with that user's permissions. They can read private data, change the account, and link a provider account of their choice to it. They need no provider sign-in and no action from the victim. No availability impact is established, and a reported open redirect was not confirmed.\n\n## Patches\n\nThe fix is merged for the planned `better-auth` 1.7.7 release. That package is not available yet.\n\nUpgrade all nodes handling the same cookie-backed OAuth or SAML state flow and all OAuth Proxy participants together, including the production coordinator and preview or development deployments. Keep installed Better Auth packages released alongside `better-auth` on the same release version. Restart pending sign-in and account-linking flows; pre-upgrade state cookies and proxy payloads are rejected. Public options and API signatures are unchanged.\n\n## Workarounds\n\nUntil you upgrade to the fixed release, apply one of these:\n\n- Set one strong OAuth Proxy `secret` across every environment that takes part in the proxy flow, and keep it different from each environment's global Better Auth secret.\n- Set `account.storeStateStrategy: \"database\"`. This is already the default when a database or secondary storage is configured. If Magic Link is also enabled, switching can expose a separate cross-purpose verification-record path in affected releases. Ensure the two flows resolve to distinct stored identifiers; with built-in options, use Magic Link `storeToken: \"hashed\"` with global `verification.storeIdentifier` unset or `\"plain\"`, or disable Magic Link or both built-in social and Generic OAuth sign-in.\n- Remove the OAuth Proxy plugin if you do not need it.\n\nSetting `account.accountLinking.disableImplicitLinking: true` stops this path from taking over an existing account. It does not fix the underlying flaw: the callback can still accept attacker-made data as a provider identity. Apply one of the steps above as well.",
+      "published": "2026-10-27T15:32:16Z",
+      "modified": "2026-10-27T15:47:24.832632558Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "better-auth",
+          "layer": "auth",
+          "introduced": [
+            "1.5.0-beta.12"
+          ],
+          "fixed": [
+            "1.7.7"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/better-auth"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/better-auth/better-auth/security/advisories/GHSA-r4xp-prcw-77qf"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/better-auth/better-auth/pull/11494"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/better-auth/better-auth/commit/ac54bfd67821a7607533af2059858b12bc54e26a"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/better-auth/better-auth"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/better-auth/better-auth/releases/tag/v1.7.7"
+        }
+      ]
+    }
+  },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "better-auth: OAuth Proxy lets an attacker sign in as another user",
-    "plain": "A high-severity advisory affects better-auth. Fixed in better-auth 1.7.7. The source summary below has the details.",
-    "who": "Projects that install better-auth from npm in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "better-auth: OAuth Proxy can let an attacker sign in as someone else",
+    "plain": "The OAuth Proxy plugin trusts any user profile it can decrypt. In the affected setup, sign-in state, including data the caller chose, is encrypted with the same secret as the rest of the app and handed to anyone who starts a social sign-in. An attacker who knows a verified email can get a fake profile for that address accepted as real. They can then sign in as that user, read private data, change the account, and link their own provider, with no provider sign-in and no action from the victim.",
+    "who": "If you use better-auth with the OAuth Proxy plugin, cookie-stored sign-in state, implicit account linking, and a proxy secret that matches the global secret.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-11-30T19:50:12.833372+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package better-auth to version 1.7.7 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read better-auth's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-r4xp-prcw-77qf."
 }

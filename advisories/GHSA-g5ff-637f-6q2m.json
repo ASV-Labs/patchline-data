@@ -8,6 +8,7 @@
   "published": "2026-10-27T15:32:36Z",
   "modified": "2026-10-27T15:47:24.299145356Z",
   "severity": "HIGH",
+  "severity_source": "feed (GHSA-g5ff-637f-6q2m)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
   "kev": false,
   "kev_date_added": null,
@@ -55,13 +56,63 @@
     "url": "https://osv.dev/vulnerability/GHSA-g5ff-637f-6q2m",
     "license": "CC-BY-4.0"
   },
+  "parts": {
+    "GHSA-g5ff-637f-6q2m": {
+      "osv_id": "GHSA-g5ff-637f-6q2m",
+      "aliases": [],
+      "summary": "LiteLLM: internal_user_viewer arbitrary local file read via `vertex_ai_credentials`",
+      "details": "## Summary\n\nAn authenticated LiteLLM proxy user could read arbitrary local files from the proxy runtime by sending a crafted `vertex_ai_credentials` value to `/utils/transform_request`. The request-body safety blocklist rejected `vertex_credentials` but missed its alias `vertex_ai_credentials`, which let the value reach the Vertex AI credential loader and trigger a file read that is sent to an attacker-controlled URL.\n\n## Impact\n\nA low-privilege authenticated user (only `internal_user_viewer`, obtainable through SSO login on many deployments) could read any file readable by the LiteLLM process. Reading files such as `/proc/self/environ` can disclose `LITELLM_MASTER_KEY` and provider API keys, so the impact can escalate to full proxy-admin control.\n\n## Remediation\n\nUpgrade to `1.95.0` or later. The fix adds the missing alias to the request-body blocklist, so no configuration change is needed once you upgrade. There is no reliable configuration workaround on affected versions.",
+      "published": "2026-10-27T15:32:36Z",
+      "modified": "2026-10-27T15:47:24.299145356Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "litellm",
+          "layer": "ai-sdk",
+          "introduced": [],
+          "fixed": [
+            "1.95.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/litellm"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-g5ff-637f-6q2m"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/BerriAI/litellm/pull/34189"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/BerriAI/litellm/commit/065faf6e695be64a1a367601271839914e4a6621"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/BerriAI/litellm"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.95.0"
+        }
+      ]
+    }
+  },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "LiteLLM: internaluserviewer arbitrary local file read via vertexaicredentials",
-    "plain": "A high-severity advisory affects litellm. Fixed in litellm 1.95.0. The source summary below has the details.",
-    "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "LiteLLM: a viewer account can read local files and steal admin keys",
+    "plain": "An authenticated proxy user can send a vertex_ai_credentials value that the request safety check missed, because it blocked a different field name. That value reaches the Vertex credential loader, which reads a local file and sends the contents to an address the attacker controls. A viewer-level account, often available through single sign-on, can read any file the process can read, including environment data that holds the master key and provider API keys, and that can become full proxy admin control.",
+    "who": "If you run a LiteLLM proxy where people can sign in, including as an internal viewer through single sign-on.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-11-30T19:50:12.832885+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package litellm to version 1.95.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read litellm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-g5ff-637f-6q2m."
 }

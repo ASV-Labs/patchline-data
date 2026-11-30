@@ -13,6 +13,7 @@
   "published": "2026-11-13T21:17:44.003Z",
   "modified": "2026-11-20T10:10:55.174706291Z",
   "severity": "HIGH",
+  "severity_source": "feed (GHSA-jm3w-gw2p-xjfj)",
   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
   "kev": false,
   "kev_date_added": null,
@@ -71,6 +72,122 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-jm3w-gw2p-xjfj",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-jm3w-gw2p-xjfj": {
+      "osv_id": "GHSA-jm3w-gw2p-xjfj",
+      "aliases": [
+        "CVE-2026-128124",
+        "PYSEC-2026-4391"
+      ],
+      "summary": "AIOHTTP: Event loop stall in add_domain() wildcard matching",
+      "details": "### Summary\n\n`Application.add_domain()` compiled each `*` in a host mask to `[^:]*`. With two or more wildcards in a mask, matching a long `Host` header that does not match the mask took polynomial time on the event loop.\n\n### Impact\n\nAn attacker could stall a server that registers a domain mask with more than one wildcard by sending requests with a long `Host` header.\n\n### Workaround\n\nUse at most one `*` in a domain mask.\n\n---\n\nPatch: https://github.com/aio-libs/aiohttp/commit/c6ac0e44c3c573ff9616f4a6a532992538b31e43",
+      "published": "2026-11-16T14:56:35Z",
+      "modified": "2026-11-20T10:10:55.174706291Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "aiohttp",
+          "layer": "framework",
+          "introduced": [],
+          "fixed": [
+            "3.14.4"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/aiohttp"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-jm3w-gw2p-xjfj"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128124"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/pull/13943"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/pull/13945"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/commit/766b882820da0651c84090e366a3b024b4a263c9"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/commit/c6ac0e44c3c573ff9616f4a6a532992538b31e43"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/aio-libs/aiohttp"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4"
+        }
+      ]
+    },
+    "PYSEC-2026-4391": {
+      "osv_id": "PYSEC-2026-4391",
+      "aliases": [
+        "CVE-2026-128124",
+        "GHSA-jm3w-gw2p-xjfj"
+      ],
+      "summary": "",
+      "details": "AIOHTTP is an asynchronous HTTP client/server framework for asyncio and Python. Prior to 3.14.4, Application.add_domain() converts every asterisk wildcard in a domain mask into a greedy regular-expression fragment, so a mask containing two or more wildcards can take polynomial time to reject a long Host header that does not match. A remote attacker can repeatedly send such headers to a server configured with a multi-wildcard domain mask and stall the event loop. This issue is fixed in version 3.14.4.",
+      "published": "2026-11-13T21:17:44.003Z",
+      "modified": "2026-11-20T10:00:02.184335472Z",
+      "severity": "HIGH",
+      "severity_source": "CVSS 3.1 vector, base score 7.5",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "aiohttp",
+          "layer": "framework",
+          "introduced": [],
+          "fixed": [
+            "3.14.4"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/aiohttp"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/commit/766b882820da0651c84090e366a3b024b4a263c9"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/commit/c6ac0e44c3c573ff9616f4a6a532992538b31e43"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/pull/13943"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/pull/13945"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-jm3w-gw2p-xjfj"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

@@ -12,6 +12,7 @@
   "published": "2026-09-08T21:30:20Z",
   "modified": "2026-09-08T21:45:04.624532917Z",
   "severity": "HIGH",
+  "severity_source": "feed (GHSA-wc9g-mqfw-jrwm)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
   "kev": false,
   "kev_date_added": null,
@@ -62,6 +63,60 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-wc9g-mqfw-jrwm",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-wc9g-mqfw-jrwm": {
+      "osv_id": "GHSA-wc9g-mqfw-jrwm",
+      "aliases": [
+        "CVE-2026-77078"
+      ],
+      "summary": "multer vulnerable to Denial of Service via crafted multipart field names",
+      "details": "### Impact\n\nA vulnerability in multer allows a remote, unauthenticated attacker to crash the Node.js process with a single `multipart/form-data` request. Two specially crafted text field names cause an uncaught `RangeError: Invalid array length` inside multer's field parsing, which is not routed to the application error handler and terminates the process. All applications using multer to parse multipart requests are affected.\n\n### Patches\n\nUsers should upgrade to `2.3.0`.\n\n### Workarounds\n\nNone.",
+      "published": "2026-09-08T21:30:20Z",
+      "modified": "2026-09-08T21:45:04.624532917Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "multer",
+          "layer": "build-and-tooling",
+          "introduced": [],
+          "fixed": [
+            "2.3.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/multer"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/expressjs/multer/security/advisories/GHSA-wc9g-mqfw-jrwm"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77078"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/expressjs/multer/commit/87a584e8c8d4da873292635fa1d8c4d78d985b76"
+        },
+        {
+          "type": "WEB",
+          "url": "https://cna.openjsf.org/security-advisories.html"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/expressjs/multer"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/expressjs/multer/releases/tag/v2.3.0"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

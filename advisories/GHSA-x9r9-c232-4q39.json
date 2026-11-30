@@ -13,6 +13,7 @@
   "published": "2026-09-01T15:31:13Z",
   "modified": "2026-10-01T17:55:55.397425521Z",
   "severity": "HIGH",
+  "severity_source": "feed (GHSA-x9r9-c232-4q39)",
   "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "kev": false,
   "kev_date_added": null,
@@ -74,6 +75,126 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-x9r9-c232-4q39",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-x9r9-c232-4q39": {
+      "osv_id": "GHSA-x9r9-c232-4q39",
+      "aliases": [
+        "CVE-2026-80047",
+        "PYSEC-2026-4174"
+      ],
+      "summary": "Hugging Face Transformers downloads custom generation code before trust consent",
+      "details": "A vulnerability in Hugging Face Transformers (versions 4.49.0, <= 5.8.1) allows remote Python files to be written to local disk without user consent when using GenerativePreTrainedModel.load_custom_generate(). The function fetches and caches a remote module file before performing the required trust_remote_code consent check, inverting the security model enforced by other code-loading paths (such as AutoConfig, AutoModel, and AutoTokenizer). As a result, attacker‑controlled Python code from custom_generate/generate.py is copied into the user’s ~/.cache/huggingface/modules directory even if the user declines the trust prompt. Although execution is correctly gated, the file write is not reversible and can persist across sessions. This can lead to persistent, unauthorized files on disk and stale cache collisions where cached attacker code may later be executed during trusted model loads. The issue stems from an unconditional file write in dynamic_module_utils.py prior to any trust verification.",
+      "published": "2026-09-01T15:31:13Z",
+      "modified": "2026-10-01T17:55:55.397425521Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "transformers",
+          "layer": "ai-sdk",
+          "introduced": [
+            "4.49.0"
+          ],
+          "fixed": [],
+          "last_affected": [
+            "5.8.1"
+          ],
+          "purl": "pkg:pypi/transformers"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80047"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/huggingface/transformers/pull/48620"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/huggingface/transformers/commit/cbc1651a032b923da7f4b44b3d0e6f68e6ba6b55"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/huggingface/transformers"
+        },
+        {
+          "type": "WEB",
+          "url": "https://kb.cert.org/vuls/id/456290"
+        },
+        {
+          "type": "WEB",
+          "url": "https://www.kb.cert.org/vuls/id/456290"
+        }
+      ]
+    },
+    "PYSEC-2026-4174": {
+      "osv_id": "PYSEC-2026-4174",
+      "aliases": [
+        "CVE-2026-80047",
+        "GHSA-x9r9-c232-4q39"
+      ],
+      "summary": "Hugging Face Transformers downloads custom generation code before trust consent",
+      "details": "A vulnerability in Hugging Face Transformers (versions 4.49.0, <= 5.8.1) allows remote Python files to be written to local disk without user consent when using GenerativePreTrainedModel.load_custom_generate(). The function fetches and caches a remote module file before performing the required trust_remote_code consent check, inverting the security model enforced by other code-loading paths (such as AutoConfig, AutoModel, and AutoTokenizer). As a result, attacker‑controlled Python code from custom_generate/generate.py is copied into the user’s ~/.cache/huggingface/modules directory even if the user declines the trust prompt. Although execution is correctly gated, the file write is not reversible and can persist across sessions. This can lead to persistent, unauthorized files on disk and stale cache collisions where cached attacker code may later be executed during trusted model loads. The issue stems from an unconditional file write in dynamic_module_utils.py prior to any trust verification.",
+      "published": "2026-10-01T16:38:29.265731Z",
+      "modified": "2026-10-01T17:45:18.547440485Z",
+      "severity": "HIGH",
+      "severity_source": "CVSS 3.1 vector, base score 7.8",
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "transformers",
+          "layer": "ai-sdk",
+          "introduced": [
+            "4.49.0"
+          ],
+          "fixed": [],
+          "last_affected": [
+            "5.8.1"
+          ],
+          "purl": "pkg:pypi/transformers"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80047"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/huggingface/transformers/pull/48620"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/huggingface/transformers/commit/cbc1651a032b923da7f4b44b3d0e6f68e6ba6b55"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/huggingface/transformers"
+        },
+        {
+          "type": "WEB",
+          "url": "https://kb.cert.org/vuls/id/456290"
+        },
+        {
+          "type": "WEB",
+          "url": "https://www.kb.cert.org/vuls/id/456290"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://pypi.org/project/transformers"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/advisories/GHSA-x9r9-c232-4q39"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

@@ -11,7 +11,8 @@
   "feed_details": "vLLM through 0.29.0 fails to properly clean up decode-side metadata for rejected inference requests in prefill/decode disaggregated deployments. Remote attackers can submit requests with max_tokens=0 to exhaust decode-worker memory without bound until the worker restarts.",
   "published": "2026-09-17T23:18:54.710Z",
   "modified": "2026-09-29T09:00:02.990990531Z",
-  "severity": "UNKNOWN",
+  "severity": "HIGH",
+  "severity_source": "CVSS 4.0 vector, base score 8.7 (PYSEC-2026-3996)",
   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
   "kev": false,
   "kev_date_added": null,
@@ -55,12 +56,58 @@
     "url": "https://osv.dev/vulnerability/PYSEC-2026-3996",
     "license": "CC-BY-4.0"
   },
+  "parts": {
+    "PYSEC-2026-3996": {
+      "osv_id": "PYSEC-2026-3996",
+      "aliases": [
+        "CVE-2026-93436"
+      ],
+      "summary": "",
+      "details": "vLLM through 0.29.0 fails to properly clean up decode-side metadata for rejected inference requests in prefill/decode disaggregated deployments. Remote attackers can submit requests with max_tokens=0 to exhaust decode-worker memory without bound until the worker restarts.",
+      "published": "2026-09-17T23:18:54.710Z",
+      "modified": "2026-09-29T09:00:02.990990531Z",
+      "severity": "HIGH",
+      "severity_source": "CVSS 4.0 vector, base score 8.7",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "vllm",
+          "layer": "ai-sdk",
+          "introduced": [],
+          "fixed": [
+            "0.30.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/vllm"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/blob/v0.29.0/vllm/distributed/kv_transfer/kv_connector/v1/nixl/push_worker.py#L162-L181"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://www.vulncheck.com/advisories/vllm-through-0.29.0-memory-exhaustion-via-rejected-requests"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/vllm-project/vllm/pull/55677"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/vllm-project/vllm"
+        }
+      ]
+    }
+  },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vllm: unrated advisory",
-    "plain": "A unrated-severity advisory affects vllm. Fixed in vllm 0.30.0. The source summary below has the details.",
+    "headline": "vllm: high advisory",
+    "plain": "A high-severity advisory affects vllm. Fixed in vllm 0.30.0. The source summary below has the details.",
     "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
+    "urgency": "this-week",
     "source": "template"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.30.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: PYSEC-2026-3996."

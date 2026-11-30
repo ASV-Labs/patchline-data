@@ -11,7 +11,8 @@
   "feed_details": "A flaw has been found in vllm-project vLLM up to 0.26.0. This vulnerability affects unknown code of the file rust/src/parser/src/unified/gemma4.rs of the component Gemma4UnifiedParser. Executing a manipulation can lead to denial of service. The attack may be launched remotely. The exploit has been published and may be used. Upgrading to version 0.29.1rc0 is able to resolve this issue. This patch is called 3439bad37e68ba9755a46f4f6b44a4aeaf1f60a9. Upgrading the affected component is advised.",
   "published": "2026-09-30T17:16:42.570Z",
   "modified": "2026-10-07T10:00:03.381099728Z",
-  "severity": "UNKNOWN",
+  "severity": "HIGH",
+  "severity_source": "CVSS 3.1 vector, base score 7.5 (PYSEC-2026-4186)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
   "kev": false,
   "kev_date_added": null,
@@ -71,12 +72,74 @@
     "url": "https://osv.dev/vulnerability/PYSEC-2026-4186",
     "license": "CC-BY-4.0"
   },
+  "parts": {
+    "PYSEC-2026-4186": {
+      "osv_id": "PYSEC-2026-4186",
+      "aliases": [
+        "CVE-2026-103241"
+      ],
+      "summary": "",
+      "details": "A flaw has been found in vllm-project vLLM up to 0.26.0. This vulnerability affects unknown code of the file rust/src/parser/src/unified/gemma4.rs of the component Gemma4UnifiedParser. Executing a manipulation can lead to denial of service. The attack may be launched remotely. The exploit has been published and may be used. Upgrading to version 0.29.1rc0 is able to resolve this issue. This patch is called 3439bad37e68ba9755a46f4f6b44a4aeaf1f60a9. Upgrading the affected component is advised.",
+      "published": "2026-09-30T17:16:42.570Z",
+      "modified": "2026-10-07T10:00:03.381099728Z",
+      "severity": "HIGH",
+      "severity_source": "CVSS 3.1 vector, base score 7.5",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "vllm",
+          "layer": "ai-sdk",
+          "introduced": [],
+          "fixed": [
+            "0.27.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/vllm"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://gist.github.com/Yunzez/8e98d656aa667095b513161eb056d28e"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.29.1rc0"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://vuldb.com/cve/CVE-2026-103241"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://vuldb.com/submit/956250"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://vuldb.com/vuln/411965"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://vuldb.com/vuln/411965/cti"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/vllm-project/vllm/commit/3439bad37e68ba9755a46f4f6b44a4aeaf1f60a9"
+        }
+      ]
+    }
+  },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vllm: unrated advisory",
-    "plain": "A unrated-severity advisory affects vllm. Fixed in vllm 0.27.0. The source summary below has the details.",
+    "headline": "vllm: high advisory",
+    "plain": "A high-severity advisory affects vllm. Fixed in vllm 0.27.0. The source summary below has the details.",
     "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
+    "urgency": "this-week",
     "source": "template"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.27.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: PYSEC-2026-4186."

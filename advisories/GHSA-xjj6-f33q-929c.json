@@ -12,6 +12,7 @@
   "published": "2026-10-23T22:14:31Z",
   "modified": "2026-10-23T22:30:05.007687918Z",
   "severity": "HIGH",
+  "severity_source": "feed (GHSA-xjj6-f33q-929c)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
   "kev": false,
   "kev_date_added": null,
@@ -104,13 +105,105 @@
     "url": "https://osv.dev/vulnerability/GHSA-xjj6-f33q-929c",
     "license": "CC-BY-4.0"
   },
+  "parts": {
+    "GHSA-xjj6-f33q-929c": {
+      "osv_id": "GHSA-xjj6-f33q-929c",
+      "aliases": [
+        "CVE-2026-109869"
+      ],
+      "summary": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings",
+      "details": "### Impact\n\nundici's `fetch()` crashes the Node.js process when a malicious server returns a response with more than five content codings and closes the connection before sending the body. undici rejects such responses (a content-encoding limit), but it created the internal response stream before that check and returned without attaching an error listener or aborting the request. The early close then surfaces a content-length mismatch on that orphaned internal stream, which Node.js treats as an unhandled `error` and terminates the process. A remote, unauthenticated server can trigger this with a single response, even when the application correctly catches the `fetch()` rejection. undici 6.x, 7.x, and 8.x are affected.\n\n### Patches\n\nUpgrade to `6.29.1`, `7.30.1`, or `8.12.2`. undici now validates the content-encoding chain before creating the internal body stream and aborts the response when the limit is exceeded, so no error can surface on an orphaned stream.\n\n### Workarounds\n\nNone.",
+      "published": "2026-10-23T22:14:31Z",
+      "modified": "2026-10-23T22:30:05.007687918Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "undici",
+          "layer": "build-and-tooling",
+          "introduced": [
+            "6.23.0"
+          ],
+          "fixed": [
+            "6.29.1"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/undici"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "undici",
+          "layer": "build-and-tooling",
+          "introduced": [
+            "7.18.0"
+          ],
+          "fixed": [
+            "7.30.1"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/undici"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "undici",
+          "layer": "build-and-tooling",
+          "introduced": [
+            "8.0.0"
+          ],
+          "fixed": [
+            "8.12.2"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/undici"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/nodejs/undici/security/advisories/GHSA-xjj6-f33q-929c"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109869"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/nodejs/undici/commit/07ded4941b1e72afec862958c3b8ddf468f3b429"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/nodejs/undici/commit/1325a87dfb3492f8e87e6b0a84b3bda4e82e3436"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/nodejs/undici/commit/b5084c7dc239172d75c336b1cd51ddac023938a5"
+        },
+        {
+          "type": "WEB",
+          "url": "https://cna.openjsf.org/security-advisories.html"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/nodejs/undici"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/nodejs/undici/releases/tag/v6.29.1"
+        }
+      ]
+    }
+  },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings",
-    "plain": "A high-severity advisory affects undici. Fixed in undici 6.29.1 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install undici from npm in an affected version range, directly or through another package.",
+    "headline": "undici: too many content encodings can crash the Node.js process",
+    "plain": "undici's fetch crashes the Node.js process when a server returns more than five content encodings and closes the connection before the body. The response is rejected, but the internal stream was already created and left with no error listener and no abort. The early close then becomes an unhandled error and exits the process, even if the application catches the fetch failure. A remote server can do this with a single response.",
+    "who": "If you use undici fetch and responses can come from servers you do not control.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-30T19:50:12.837007+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package undici to the patched release for the major line this project uses: 6.29.1, 7.30.1, 8.12.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read undici's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-xjj6-f33q-929c."
 }

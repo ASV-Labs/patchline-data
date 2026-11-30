@@ -9,10 +9,11 @@
     "CVE-2026-111064"
   ],
   "feed_summary": "aiohttp server lacks an initial request/header timeout",
-  "feed_details": "AIOHTTP is an asynchronous HTTP client/server framework for asyncio and Python. Prior to 3.14.4, keepalive timeout handling is absent during the initial portion of a request. An attacker can keep an idle connection open indefinitely before sending any request data, consuming server connection capacity. This issue is fixed in version 3.14.4.",
+  "feed_details": "### Summary\n\nThe keepalive timeout was not used during the initial portion of a request.\n\n### Impact\n\nAn attacker could keep an idle connection open indefinitely before sending any data.\n\n### Workaround\n\nUse a reverse proxy (as recommended for all production deployments) with sensible keepalive limits.",
   "published": "2026-10-19T17:08:04Z",
   "modified": "2026-11-17T10:10:43.734182832Z",
   "severity": "HIGH",
+  "severity_source": "feed (GHSA-5wr8-gcqf-gqf3)",
   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
   "kev": false,
   "kev_date_added": null,
@@ -55,6 +56,94 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-5wr8-gcqf-gqf3",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-5wr8-gcqf-gqf3": {
+      "osv_id": "GHSA-5wr8-gcqf-gqf3",
+      "aliases": [
+        "CVE-2026-111064",
+        "PYSEC-2026-4366"
+      ],
+      "summary": "aiohttp server lacks an initial request/header timeout",
+      "details": "### Summary\n\nThe keepalive timeout was not used during the initial portion of a request.\n\n### Impact\n\nAn attacker could keep an idle connection open indefinitely before sending any data.\n\n### Workaround\n\nUse a reverse proxy (as recommended for all production deployments) with sensible keepalive limits.",
+      "published": "2026-10-19T17:08:04Z",
+      "modified": "2026-11-17T10:10:43.734182832Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "aiohttp",
+          "layer": "framework",
+          "introduced": [],
+          "fixed": [
+            "3.14.4"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/aiohttp"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5wr8-gcqf-gqf3"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/commit/be846822b4b3a5a54b6163e794b42dc06fba54a3"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/aio-libs/aiohttp"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4"
+        }
+      ]
+    },
+    "PYSEC-2026-4366": {
+      "osv_id": "PYSEC-2026-4366",
+      "aliases": [
+        "CVE-2026-111064",
+        "GHSA-5wr8-gcqf-gqf3"
+      ],
+      "summary": "",
+      "details": "AIOHTTP is an asynchronous HTTP client/server framework for asyncio and Python. Prior to 3.14.4, keepalive timeout handling is absent during the initial portion of a request. An attacker can keep an idle connection open indefinitely before sending any request data, consuming server connection capacity. This issue is fixed in version 3.14.4.",
+      "published": "2026-10-19T17:17:03.377Z",
+      "modified": "2026-11-17T10:00:02.868091469Z",
+      "severity": "HIGH",
+      "severity_source": "CVSS 3.1 vector, base score 7.5",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "aiohttp",
+          "layer": "framework",
+          "introduced": [],
+          "fixed": [
+            "3.14.4"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/aiohttp"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/commit/be846822b4b3a5a54b6163e794b42dc06fba54a3"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5wr8-gcqf-gqf3"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

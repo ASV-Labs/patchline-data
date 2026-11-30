@@ -13,6 +13,7 @@
   "published": "2026-11-13T21:17:44.157Z",
   "modified": "2026-11-20T10:11:05.578532113Z",
   "severity": "MODERATE",
+  "severity_source": "feed (GHSA-5pv8-vvhc-h7jv)",
   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
   "kev": false,
   "kev_date_added": null,
@@ -71,6 +72,122 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-5pv8-vvhc-h7jv",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-5pv8-vvhc-h7jv": {
+      "osv_id": "GHSA-5pv8-vvhc-h7jv",
+      "aliases": [
+        "CVE-2026-128125",
+        "PYSEC-2026-4392"
+      ],
+      "summary": "AIOHTTP: Unbounded cookie storage in client CookieJar",
+      "details": "### Summary\n\n`Set-Cookie` parsing created additional cookies from unrecognised `name=value` attributes, and `CookieJar` had no limit on the number of cookies stored or sent. A server could make the client store a very large number of cookies and generate very large `Cookie` headers.\n\n### Impact\n\nA malicious server could cause excessive memory and CPU use in a client, repeated on every redirect, and cause later requests to the same domain to build an excessively large `Cookie` header.\n\n---\n\nPatch: https://github.com/aio-libs/aiohttp/commit/6963ee0befec1502b6bb7b4db6c72d044c08f4fa",
+      "published": "2026-11-16T14:55:06Z",
+      "modified": "2026-11-20T10:11:05.578532113Z",
+      "severity": "MODERATE",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "aiohttp",
+          "layer": "framework",
+          "introduced": [],
+          "fixed": [
+            "3.14.4"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/aiohttp"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5pv8-vvhc-h7jv"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128125"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/pull/13930"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/pull/13942"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/commit/6963ee0befec1502b6bb7b4db6c72d044c08f4fa"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/commit/b1f6c87b2bd3bd80f2b6c22ff46e11d00921e412"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/aio-libs/aiohttp"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4"
+        }
+      ]
+    },
+    "PYSEC-2026-4392": {
+      "osv_id": "PYSEC-2026-4392",
+      "aliases": [
+        "CVE-2026-128125",
+        "GHSA-5pv8-vvhc-h7jv"
+      ],
+      "summary": "",
+      "details": "AIOHTTP is an asynchronous HTTP client/server framework for asyncio and Python. Prior to 3.14.4, Set-Cookie parsing treats unrecognized name=value attributes as additional cookies, while CookieJar does not limit the number of cookies stored or sent. A malicious server can make an aiohttp client accumulate a very large cookie set, consume memory and CPU repeatedly across redirects, and construct an excessively large Cookie header for later requests to the same domain. This issue is fixed in version 3.14.4.",
+      "published": "2026-11-13T21:17:44.157Z",
+      "modified": "2026-11-20T10:00:02.227372867Z",
+      "severity": "MODERATE",
+      "severity_source": "CVSS 3.1 vector, base score 5.3",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "aiohttp",
+          "layer": "framework",
+          "introduced": [],
+          "fixed": [
+            "3.14.4"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/aiohttp"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/commit/6963ee0befec1502b6bb7b4db6c72d044c08f4fa"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/commit/b1f6c87b2bd3bd80f2b6c22ff46e11d00921e412"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/pull/13930"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/pull/13942"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5pv8-vvhc-h7jv"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

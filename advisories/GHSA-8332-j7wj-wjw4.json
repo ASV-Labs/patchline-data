@@ -13,6 +13,7 @@
   "published": "2026-11-10T20:56:16Z",
   "modified": "2026-11-27T06:55:58.348385093Z",
   "severity": "HIGH",
+  "severity_source": "feed (GHSA-8332-j7wj-wjw4)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
   "kev": false,
   "kev_date_added": null,
@@ -116,6 +117,108 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-8332-j7wj-wjw4",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-8332-j7wj-wjw4": {
+      "osv_id": "GHSA-8332-j7wj-wjw4",
+      "aliases": [
+        "BIT-mongoose-2026-125117",
+        "CVE-2026-125117"
+      ],
+      "summary": "Mongoose walks into inherited properties when hydrating, setting, and merging, allowing overwrites of built-in functions (denial of service) and shared schema state",
+      "details": "### Summary\n\nThree Mongoose code paths copy data into objects by property name without checking whether the property is the object's own or inherited from its prototype:\n\n1. Loading a document from the database (`init()`, also used by `Model.hydrate()`)\n2. Setting a dotted path on a document (`$__set`, used by `new Model(obj)`, `doc.set()` and `doc.$set()`)\n3. Merging update documents (`utils.mergeClone`, used by `findOneAndReplace()`, chained update calls and `Query.prototype.merge()`)\n\nWhen a key names an inherited property, such as `toString` or `valueOf`, or a document internal such as `$__schema`, Mongoose writes into the shared object behind that property. The data comes from the attacker.\n\n- **Denial of service.** For example, `{ \"toString\": { \"call\": 1 } }` overwrites `Object.prototype.toString.call`. Mongoose and most other libraries rely on `Object.prototype.toString.call()`. After the overwrite, every later query in the process throws `TypeError: _toString.call is not a function` until the process restarts. This includes queries on unrelated models.\n- **Changing shared schema state.** Through a subdocument with `strict: false`, a path such as `profile.$__schema.paths.email.validators` reaches the subdocument's schema, which every document shares. Setting it to `[]` removes the `required` validator for every document in the process.\n\nMongoose already blocked `__proto__`, `constructor` and `prototype`, so these bugs cannot add properties to `Object.prototype` itself. They can still overwrite methods and properties of shared built-in functions and of Mongoose's internal objects.\n\n### Details\n\n#### 1. Loading documents: `init()`\n\n```js\nif (!schemaType && utils.isPOJO(value)) {\n  // assume nested object\n  if (!doc[i]) { doc[i] = {}; ... }\n  init(self, value, doc[i], opts, path + '.');\n}\n```\n\nFor a stored field named `toString`, `doc[i]` is the inherited `Object.prototype.toString`. It is truthy, so `init()` recurses into that function and copies the stored subfields onto it.\n\nThis runs for every document Mongoose loads: `find()`, `findOne()`, cursors, populated documents and `Model.hydrate()`. It runs whatever the `strict` setting, and it applies to top-level and nested paths alike. `lean()` queries are not affected.\n\nA malicious document can get into the collection in several ways:\n- through a model with `strict: false`, for example `new Model(req.body).save()`;\n- through another application or the raw MongoDB driver;\n- through any update that writes arbitrary keys.\n\n#### 2. Setting dotted paths: `$__set`\n\nWhen it walks a dotted path, `$__set` read `obj[parts[i]]` and descended into whatever it found. That included inherited functions, such as `Object.prototype.toString` on a plain object or `Document.prototype.toObject` on a subdocument. On subdocuments it also included non-function internals that are prototype getters, such as `$__schema`, `schema`, `$__middleware` and `$__schemaTypeOptions`. Those point at objects that every document of the model shares.\n\nAttacker-controlled input reaches this path through:\n- **A `Mixed` path on a default, strict schema:** `new Model({ \"mixed.toString.call\": 1 })`, or `doc.set({ \"mixed.toString.call\": 1 })`. Nothing needs to be saved.\n- **Any root path on a schema with `strict: false`:** for example `doc.set('toString.call', 1)`.\n- **A subdocument with `strict: false`**, when the application passes a user-controlled path to `doc.set(path, value)`: for example `doc.set('profile.$__schema.paths.email.validators', [])`.\n\n#### 3. Merging updates: `utils.mergeClone`\n\n```js\nif (typeof to[key] === 'undefined') {\n  to[key] = clone(fromObj[key]);\n} else if (isObject(val)) {\n  mergeClone(to[key], val);   // to[key] may be an inherited built-in\n}\n```\n\n`to[key]` was read without an own-property check, so a key such as `toString` recursed into `Object.prototype.toString`. This affects:\n\n- **`Model.findOneAndReplace(filter, replacement)`.** It always merges the replacement into the query's update,",
+      "published": "2026-11-10T20:56:16Z",
+      "modified": "2026-11-27T06:55:58.348385093Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "mongoose",
+          "layer": "database",
+          "introduced": [],
+          "fixed": [
+            "6.13.12"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/mongoose"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "mongoose",
+          "layer": "database",
+          "introduced": [
+            "7.0.0"
+          ],
+          "fixed": [
+            "7.8.13"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/mongoose"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "mongoose",
+          "layer": "database",
+          "introduced": [
+            "8.0.0"
+          ],
+          "fixed": [
+            "8.24.7"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/mongoose"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "mongoose",
+          "layer": "database",
+          "introduced": [
+            "9.0.0"
+          ],
+          "fixed": [
+            "9.11.4"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/mongoose"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/Automattic/mongoose/security/advisories/GHSA-8332-j7wj-wjw4"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125117"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/Automattic/mongoose/commit/18b5513dd463731a2caf0d3395ef1d9eb0735f50"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/Automattic/mongoose/commit/2a195d19a4dd240f039a0a226614d5804e8187ee"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/Automattic/mongoose/commit/3cb702b8d079c3e267f0b10f41673a1590f703c8"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/Automattic/mongoose/commit/85cf897105edfeb5f56be42a18a68704434cac82"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/Automattic/mongoose/commit/8cee51beead554df1f3d05645edb439c69eb2a9b"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/Automattic/mongoose/commit/8eb74cb4a550cbe0225963b07aebacbd999d4b74"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

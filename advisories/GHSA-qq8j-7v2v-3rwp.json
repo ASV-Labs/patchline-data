@@ -12,6 +12,7 @@
   "published": "2026-10-27T16:09:45Z",
   "modified": "2026-10-27T16:15:05.346335461Z",
   "severity": "HIGH",
+  "severity_source": "feed (GHSA-qq8j-7v2v-3rwp)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
   "kev": false,
   "kev_date_added": null,
@@ -70,13 +71,75 @@
     "url": "https://osv.dev/vulnerability/GHSA-qq8j-7v2v-3rwp",
     "license": "CC-BY-4.0"
   },
+  "parts": {
+    "GHSA-qq8j-7v2v-3rwp": {
+      "osv_id": "GHSA-qq8j-7v2v-3rwp",
+      "aliases": [
+        "CVE-2026-109855"
+      ],
+      "summary": "undici WebSocket client vulnerable to Denial of Service via failed HTTP/2 handshake",
+      "details": "### Impact\n\nundici's experimental WebSocket client (enabled by default via `allowH2: true`) crashes the Node.js process when it connects to a malicious server over HTTP/2. If the server answers the WebSocket upgrade with a response that fails handshake validation, undici aborts the request, but the abort is a no-op because the request is already marked completed, so the underlying `ClientHttp2Stream` is left open with no error listener. When the server then destroys the connection, the orphaned stream emits an unhandled `error` and the process exits. A remote, unauthenticated server can therefore deny service to any client that opens a WebSocket to it over HTTP/2. undici 8.11.0 and 8.11.1 are affected; the regression was introduced in 8.11.0.\n\n### Patches\n\nUpgrade to `8.11.2`.\n\n### Workarounds\n\nSet `allowH2: false` to disable HTTP/2 for WebSocket connections, or avoid opening WebSocket connections to untrusted servers, until upgrading.",
+      "published": "2026-10-27T16:09:45Z",
+      "modified": "2026-10-27T16:15:05.346335461Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "undici",
+          "layer": "build-and-tooling",
+          "introduced": [
+            "8.11.0"
+          ],
+          "fixed": [
+            "8.11.2"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/undici"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/nodejs/undici/security/advisories/GHSA-qq8j-7v2v-3rwp"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109855"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/nodejs/undici/pull/5873"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/nodejs/undici/commit/dd28c5c55f4a25f7c441fd4365b1191f96c3b8bf"
+        },
+        {
+          "type": "WEB",
+          "url": "https://cna.openjsf.org/security-advisories.html"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/nodejs/undici"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/nodejs/undici/releases/tag/v8.11.2"
+        }
+      ]
+    }
+  },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "undici WebSocket client vulnerable to Denial of Service via failed HTTP/2 handshake",
-    "plain": "A high-severity advisory affects undici. Fixed in undici 8.11.2. The source summary below has the details.",
-    "who": "Projects that install undici from npm in an affected version range, directly or through another package.",
+    "headline": "undici: a malicious WebSocket server can crash the Node.js process",
+    "plain": "undici's WebSocket client allows HTTP/2 by default. If a server answers the upgrade with a response that fails handshake checks, the abort does nothing because the request is already marked complete, and the stream is left open with no error listener. When the server then drops the connection, an unhandled error exits the process. A remote server can deny service to any client that opens a WebSocket to it over HTTP/2.",
+    "who": "If you use undici's WebSocket client and connect over HTTP/2 to servers you do not control.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-11-30T19:50:12.832128+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package undici to version 8.11.2 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read undici's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-qq8j-7v2v-3rwp."
 }

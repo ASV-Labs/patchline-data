@@ -12,7 +12,8 @@
   "feed_details": "vLLM after 0.24.0 and before 0.31.0 contains a memory exhaustion vulnerability in MOSS-Audio model serving that caches a processor for every distinct request-controlled mm_processor_kwargs value in an unbounded dictionary. Unauthenticated attackers can send distinct or oversized mel_config values to the /tokenize endpoint, which bypasses --api-key, to exhaust host memory and crash the API process.",
   "published": "2026-10-21T01:17:27.943Z",
   "modified": "2026-11-04T11:00:04.171049902Z",
-  "severity": "UNKNOWN",
+  "severity": "HIGH",
+  "severity_source": "CVSS 4.0 vector, base score 8.7 (PYSEC-2026-4361)",
   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
   "kev": false,
   "kev_date_added": null,
@@ -47,16 +48,57 @@
     }
   ],
   "source": {
-    "name": "OSV.dev / GitHub Advisory Database",
+    "name": "OSV.dev",
     "url": "https://osv.dev/vulnerability/PYSEC-2026-4361",
     "license": "CC-BY-4.0"
   },
+  "parts": {
+    "PYSEC-2026-4361": {
+      "osv_id": "PYSEC-2026-4361",
+      "aliases": [
+        "CVE-2026-114052",
+        "GHSA-823j-m4cj-hmjf"
+      ],
+      "summary": "",
+      "details": "vLLM after 0.24.0 and before 0.31.0 contains a memory exhaustion vulnerability in MOSS-Audio model serving that caches a processor for every distinct request-controlled mm_processor_kwargs value in an unbounded dictionary. Unauthenticated attackers can send distinct or oversized mel_config values to the /tokenize endpoint, which bypasses --api-key, to exhaust host memory and crash the API process.",
+      "published": "2026-10-21T01:17:27.943Z",
+      "modified": "2026-11-04T11:00:04.171049902Z",
+      "severity": "HIGH",
+      "severity_source": "CVSS 4.0 vector, base score 8.7",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "vllm",
+          "layer": "ai-sdk",
+          "introduced": [
+            "0.24.0"
+          ],
+          "fixed": [
+            "0.31.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/vllm"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-823j-m4cj-hmjf"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://www.vulncheck.com/advisories/vllm-0.25.0-before-0.31.0-moss-audio-memory-exhaustion-via-tokenize-mm-processor-kwargs"
+        }
+      ]
+    }
+  },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vllm: unrated advisory",
-    "plain": "A unrated-severity advisory affects vllm. Fixed in vllm 0.31.0. The source summary below has the details.",
+    "headline": "vllm: high advisory",
+    "plain": "A high-severity advisory affects vllm. Fixed in vllm 0.31.0. The source summary below has the details.",
     "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
+    "urgency": "this-week",
     "source": "template"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.31.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-823j-m4cj-hmjf."

@@ -9,10 +9,11 @@
     "CVE-2026-111066"
   ],
   "feed_summary": "AIOHTTP: File descriptor exhaustion in multipart requests",
-  "feed_details": "AIOHTTP is an asynchronous HTTP client/server framework for asyncio and Python. From 2.0.0 until 3.14.4, multipart request processing can retain an unbounded number of open file descriptors. An unauthenticated attacker can consequently exhaust file descriptors with specially crafted multipart requests when a handler uses Request.post(). This issue is fixed in version 3.14.4.",
+  "feed_details": "### Summary\n\nAn attacker can exhaust file descriptors with specially crafted multipart requests.\n\n### Impact\n\nIf a handler uses `Request.post()`, it may be possible for an attacker to use an unlimited number of file descriptors, potentially resulting in resource exhaustion.",
   "published": "2026-10-19T17:17:03.637Z",
   "modified": "2026-11-17T10:10:58.542946988Z",
   "severity": "HIGH",
+  "severity_source": "feed (GHSA-9xw5-w5jj-pvcg)",
   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
   "kev": false,
   "kev_date_added": null,
@@ -62,6 +63,102 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-9xw5-w5jj-pvcg",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-9xw5-w5jj-pvcg": {
+      "osv_id": "GHSA-9xw5-w5jj-pvcg",
+      "aliases": [
+        "CVE-2026-111066",
+        "PYSEC-2026-4368"
+      ],
+      "summary": "AIOHTTP: File descriptor exhaustion in multipart requests",
+      "details": "### Summary\n\nAn attacker can exhaust file descriptors with specially crafted multipart requests.\n\n### Impact\n\nIf a handler uses `Request.post()`, it may be possible for an attacker to use an unlimited number of file descriptors, potentially resulting in resource exhaustion.",
+      "published": "2026-10-20T19:52:09Z",
+      "modified": "2026-11-17T10:10:58.542946988Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "aiohttp",
+          "layer": "framework",
+          "introduced": [
+            "2.0.0"
+          ],
+          "fixed": [
+            "3.14.4"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/aiohttp"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-9xw5-w5jj-pvcg"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111066"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/commit/2d94633b7f1b4c1ba07d647b629a8440652b2d09"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/aio-libs/aiohttp"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4"
+        }
+      ]
+    },
+    "PYSEC-2026-4368": {
+      "osv_id": "PYSEC-2026-4368",
+      "aliases": [
+        "CVE-2026-111066",
+        "GHSA-9xw5-w5jj-pvcg"
+      ],
+      "summary": "",
+      "details": "AIOHTTP is an asynchronous HTTP client/server framework for asyncio and Python. From 2.0.0 until 3.14.4, multipart request processing can retain an unbounded number of open file descriptors. An unauthenticated attacker can consequently exhaust file descriptors with specially crafted multipart requests when a handler uses Request.post(). This issue is fixed in version 3.14.4.",
+      "published": "2026-10-19T17:17:03.637Z",
+      "modified": "2026-11-17T10:00:02.801863505Z",
+      "severity": "HIGH",
+      "severity_source": "CVSS 3.1 vector, base score 7.5",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "aiohttp",
+          "layer": "framework",
+          "introduced": [
+            "2.0.0"
+          ],
+          "fixed": [
+            "3.14.4"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/aiohttp"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/commit/2d94633b7f1b4c1ba07d647b629a8440652b2d09"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-9xw5-w5jj-pvcg"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

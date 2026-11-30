@@ -14,9 +14,10 @@
   ],
   "feed_summary": "python-jose algorithm confusion guard bypassed by DER-encoded public keys",
   "feed_details": "python-jose through 3.5.0 fails to properly validate asymmetric keys in HMAC initialization, accepting DER-encoded public keys that lack PEM armor or SSH prefixes. Attackers holding the service's public key can forge HS256 tokens that pass verification when algorithms are not explicitly restricted. This is an incomplete fix for CVE-2024-33663.",
-  "published": "2024-04-26T00:15:09Z",
+  "published": "2026-09-03T21:31:15Z",
   "modified": "2026-10-15T14:56:01.261338787Z",
   "severity": "CRITICAL",
+  "severity_source": "feed (GHSA-3qf3-8w2g-rqmx)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
   "kev": false,
   "kev_date_added": null,
@@ -34,10 +35,9 @@
     }
   ],
   "versions": [
-    "3.4.0",
     "3.5.0"
   ],
-  "has_fix": true,
+  "has_fix": false,
   "references": [
     {
       "type": "ADVISORY",
@@ -68,8 +68,8 @@
       "url": "https://www.vulncheck.com/advisories/python-jose-through-3.5.0-algorithm-confusion-via-der-encoded-public-key-as-hmac-secret"
     },
     {
-      "type": "REPORT",
-      "url": "https://github.com/mpdavis/python-jose/issues/346"
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/python-jose"
     }
   ],
   "source": {
@@ -77,12 +77,138 @@
     "url": "https://osv.dev/vulnerability/GHSA-3qf3-8w2g-rqmx",
     "license": "CC-BY-4.0"
   },
+  "parts": {
+    "GHSA-3qf3-8w2g-rqmx": {
+      "osv_id": "GHSA-3qf3-8w2g-rqmx",
+      "aliases": [
+        "CVE-2024-33663",
+        "CVE-2026-85394",
+        "GHSA-6c5p-j8vq-pqhj",
+        "PYSEC-2024-232",
+        "PYSEC-2026-4298"
+      ],
+      "summary": "python-jose algorithm confusion guard bypassed by DER-encoded public keys",
+      "details": "python-jose through 3.5.0 fails to properly validate asymmetric keys in HMAC initialization, accepting DER-encoded public keys that lack PEM armor or SSH prefixes. Attackers holding the service's public key can forge HS256 tokens that pass verification when algorithms are not explicitly restricted. This is an incomplete fix for CVE-2024-33663.",
+      "published": "2026-09-03T21:31:15Z",
+      "modified": "2026-10-15T14:56:01.261338787Z",
+      "severity": "CRITICAL",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "python-jose",
+          "layer": "auth",
+          "introduced": [],
+          "fixed": [],
+          "last_affected": [
+            "3.5.0"
+          ],
+          "purl": "pkg:pypi/python-jose"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85394"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/mpdavis/python-jose/issues/414"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/advisories/GHSA-6c5p-j8vq-pqhj"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/mpdavis/python-jose"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/mpdavis/python-jose/blob/018b310ddb8b50dcfd09a0c152117835a21dd656/jose/backends/native.py"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/mpdavis/python-jose/blob/018b310ddb8b50dcfd09a0c152117835a21dd656/jose/utils.py"
+        },
+        {
+          "type": "WEB",
+          "url": "https://www.vulncheck.com/advisories/python-jose-through-3.5.0-algorithm-confusion-via-der-encoded-public-key-as-hmac-secret"
+        }
+      ]
+    },
+    "PYSEC-2026-4298": {
+      "osv_id": "PYSEC-2026-4298",
+      "aliases": [
+        "CVE-2024-33663",
+        "CVE-2026-85394",
+        "GHSA-3qf3-8w2g-rqmx",
+        "GHSA-6c5p-j8vq-pqhj",
+        "PYSEC-2024-232"
+      ],
+      "summary": "python-jose algorithm confusion guard bypassed by DER-encoded public keys",
+      "details": "python-jose through 3.5.0 fails to properly validate asymmetric keys in HMAC initialization, accepting DER-encoded public keys that lack PEM armor or SSH prefixes. Attackers holding the service's public key can forge HS256 tokens that pass verification when algorithms are not explicitly restricted. This is an incomplete fix for CVE-2024-33663.",
+      "published": "2026-10-15T10:22:43.820157Z",
+      "modified": "2026-10-15T14:56:01.261338787Z",
+      "severity": "CRITICAL",
+      "severity_source": "CVSS 3.1 vector, base score 9.1",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "python-jose",
+          "layer": "auth",
+          "introduced": [],
+          "fixed": [],
+          "last_affected": [
+            "3.5.0"
+          ],
+          "purl": "pkg:pypi/python-jose"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85394"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/mpdavis/python-jose/issues/414"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/advisories/GHSA-6c5p-j8vq-pqhj"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/mpdavis/python-jose"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/mpdavis/python-jose/blob/018b310ddb8b50dcfd09a0c152117835a21dd656/jose/backends/native.py"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/mpdavis/python-jose/blob/018b310ddb8b50dcfd09a0c152117835a21dd656/jose/utils.py"
+        },
+        {
+          "type": "WEB",
+          "url": "https://www.vulncheck.com/advisories/python-jose-through-3.5.0-algorithm-confusion-via-der-encoded-public-key-as-hmac-secret"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://pypi.org/project/python-jose"
+        }
+      ]
+    }
+  },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
     "headline": "python-jose algorithm confusion guard bypassed by DER-encoded public keys",
     "plain": "A critical-severity advisory affects python-jose. There is no fixed release yet. The source summary below has the details.",
     "who": "Projects that install python-jose from PyPI in an affected version range, directly or through another package.",
-    "urgency": "patch-now",
+    "urgency": "watch",
     "source": "template"
   },
   "fix_prompt": "There is no fixed release of the PyPI package python-jose yet. Do not upgrade or remove it. List every place this project uses python-jose and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-3qf3-8w2g-rqmx."

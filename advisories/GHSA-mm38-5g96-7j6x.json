@@ -12,7 +12,8 @@
   "feed_details": "vLLM from 0.10.2 before 0.25.0 contains an uncontrolled resource consumption vulnerability that allows unauthenticated attackers to exhaust memory because the Nemotron-VL processors globally set Image.MAX_IMAGE_PIXELS to None. Attackers can submit a pathological decompression-bomb image to /v1/chat/completions to OOM-kill the worker and deny service to co-tenants.",
   "published": "2026-10-25T14:16:57.317Z",
   "modified": "2026-10-29T11:00:02.790905821Z",
-  "severity": "UNKNOWN",
+  "severity": "HIGH",
+  "severity_source": "CVSS 3.1 vector, base score 7.5 (PYSEC-2026-4352)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
   "kev": false,
   "kev_date_added": null,
@@ -47,17 +48,60 @@
     }
   ],
   "source": {
-    "name": "OSV.dev / GitHub Advisory Database",
+    "name": "OSV.dev",
     "url": "https://osv.dev/vulnerability/PYSEC-2026-4352",
     "license": "CC-BY-4.0"
   },
+  "parts": {
+    "PYSEC-2026-4352": {
+      "osv_id": "PYSEC-2026-4352",
+      "aliases": [
+        "CVE-2026-116177",
+        "GHSA-mm38-5g96-7j6x"
+      ],
+      "summary": "",
+      "details": "vLLM from 0.10.2 before 0.25.0 contains an uncontrolled resource consumption vulnerability that allows unauthenticated attackers to exhaust memory because the Nemotron-VL processors globally set Image.MAX_IMAGE_PIXELS to None. Attackers can submit a pathological decompression-bomb image to /v1/chat/completions to OOM-kill the worker and deny service to co-tenants.",
+      "published": "2026-10-25T14:16:57.317Z",
+      "modified": "2026-10-29T11:00:02.790905821Z",
+      "severity": "HIGH",
+      "severity_source": "CVSS 3.1 vector, base score 7.5",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "vllm",
+          "layer": "ai-sdk",
+          "introduced": [
+            "0.10.2"
+          ],
+          "fixed": [
+            "0.25.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/vllm"
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://www.vulncheck.com/advisories/vllm-0.10.2-before-0.25.0-dos-via-nemotron-vl-processor-decompression-bomb-guard-bypass"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-mm38-5g96-7j6x"
+        }
+      ]
+    }
+  },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vllm: unrated advisory",
-    "plain": "A unrated-severity advisory affects vllm. Fixed in vllm 0.25.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "vLLM: a huge image can exhaust memory on Nemotron-VL workers",
+    "plain": "From 0.10.2 before 0.25.0, Nemotron-VL processors turn off the maximum image pixel limit for the whole process. An unauthenticated attacker can submit a pathological decompression-bomb image to the chat completions endpoint. That can run the worker out of memory and deny service to other tenants on the same process.",
+    "who": "If you serve a Nemotron-VL model in vLLM from 0.10.2 before 0.25.0 and accept images on chat completions.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-11-30T19:50:12.836429+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.25.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-mm38-5g96-7j6x."
 }

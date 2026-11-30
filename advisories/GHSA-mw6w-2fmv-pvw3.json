@@ -12,6 +12,7 @@
   "published": "2026-11-13T20:51:44Z",
   "modified": "2026-11-13T21:00:03.987248875Z",
   "severity": "MODERATE",
+  "severity_source": "feed (GHSA-mw6w-2fmv-pvw3)",
   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
   "kev": false,
   "kev_date_added": null,
@@ -81,6 +82,77 @@
     "name": "OSV.dev / GitHub Advisory Database",
     "url": "https://osv.dev/vulnerability/GHSA-mw6w-2fmv-pvw3",
     "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-mw6w-2fmv-pvw3": {
+      "osv_id": "GHSA-mw6w-2fmv-pvw3",
+      "aliases": [
+        "CVE-2026-128117"
+      ],
+      "summary": "SvelteKit: adapter-node crashes with an unhandled URIError when `reroute` rewrites malformed pathnames",
+      "details": "When `reroute` turned an invalid percent-encoded path into a valid path, it could potentially trigger a comparison that would crash the server.",
+      "published": "2026-11-13T20:51:44Z",
+      "modified": "2026-11-13T21:00:03.987248875Z",
+      "severity": "MODERATE",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "@sveltejs/kit",
+          "layer": "framework",
+          "introduced": [
+            "3.0.0"
+          ],
+          "fixed": [
+            "3.1.1"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/%40sveltejs/kit"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "@sveltejs/kit",
+          "layer": "framework",
+          "introduced": [],
+          "fixed": [
+            "2.70.4"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/%40sveltejs/kit"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/sveltejs/kit/security/advisories/GHSA-mw6w-2fmv-pvw3"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/sveltejs/kit/pull/17620"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/sveltejs/kit/commit/0a2e58cbccdd46cac20aa5af4e2edf17e0da11dd"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/sveltejs/kit/commit/7993d5ebab017cb1be898a0b1c57371c5da06557"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/sveltejs/kit"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/sveltejs/kit/releases/tag/@sveltejs/kit@2.70.4"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/sveltejs/kit/releases/tag/@sveltejs/kit@3.1.1"
+        }
+      ]
+    }
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {

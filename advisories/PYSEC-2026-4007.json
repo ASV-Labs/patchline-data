@@ -11,7 +11,8 @@
   "feed_details": "vLLM through 0.29.0 contains a resource exhaustion vulnerability in MooncakeConnector where rejected prefill requests create ownerless transfer placeholders that are never reclaimed. Attackers can send rejected requests to exhaust sender task pools, causing valid requests to be delayed by up to 480 seconds while health checks continue returning success.",
   "published": "2026-09-21T22:17:01.433Z",
   "modified": "2026-09-30T09:15:02.797516858Z",
-  "severity": "UNKNOWN",
+  "severity": "MODERATE",
+  "severity_source": "CVSS 4.0 vector, base score 6.9 (PYSEC-2026-4007)",
   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
   "kev": false,
   "kev_date_added": null,
@@ -55,10 +56,56 @@
     "url": "https://osv.dev/vulnerability/PYSEC-2026-4007",
     "license": "CC-BY-4.0"
   },
+  "parts": {
+    "PYSEC-2026-4007": {
+      "osv_id": "PYSEC-2026-4007",
+      "aliases": [
+        "CVE-2026-94625"
+      ],
+      "summary": "",
+      "details": "vLLM through 0.29.0 contains a resource exhaustion vulnerability in MooncakeConnector where rejected prefill requests create ownerless transfer placeholders that are never reclaimed. Attackers can send rejected requests to exhaust sender task pools, causing valid requests to be delayed by up to 480 seconds while health checks continue returning success.",
+      "published": "2026-09-21T22:17:01.433Z",
+      "modified": "2026-09-30T09:15:02.797516858Z",
+      "severity": "MODERATE",
+      "severity_source": "CVSS 4.0 vector, base score 6.9",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "vllm",
+          "layer": "ai-sdk",
+          "introduced": [],
+          "fixed": [
+            "0.30.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/vllm"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/blob/v0.29.0/vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py#L1234-L1242"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://www.vulncheck.com/advisories/vllm-through-0.29.0-resource-exhaustion-via-ownerless-mooncake-transfer-placeholders"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/vllm-project/vllm/pull/51236"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/vllm-project/vllm"
+        }
+      ]
+    }
+  },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vllm: unrated advisory",
-    "plain": "A unrated-severity advisory affects vllm. Fixed in vllm 0.30.0. The source summary below has the details.",
+    "headline": "vllm: moderate advisory",
+    "plain": "A moderate-severity advisory affects vllm. Fixed in vllm 0.30.0. The source summary below has the details.",
     "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
     "urgency": "when-convenient",
     "source": "template"
