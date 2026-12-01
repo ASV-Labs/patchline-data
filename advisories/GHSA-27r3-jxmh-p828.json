@@ -164,11 +164,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request…",
-    "plain": "A high-severity advisory affects body-parser. Fixed in body-parser 1.20.9 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install body-parser from npm in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "body-parser can crash the process on junk after a compressed body",
+    "plain": "With default options, one request can crash an app that uses body-parser. A compressed body is piped into a decompression stream that is left with no error listener after the body is read. One valid compressed frame plus trailing bytes still decodes, then the extra bytes throw an uncaught exception and the process exits. Parsing runs before routing, so no login or matching route is required.",
+    "who": "If you use body-parser with default options and accept compressed request bodies.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-01T01:50:12.744650+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package body-parser to the patched release for the major line this project uses: 1.20.9, 2.4.0. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read body-parser's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-27r3-jxmh-p828."
 }

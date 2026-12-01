@@ -128,11 +128,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Nuxt: Incomplete fix for GHSA-934w-87qh-qr26: a javascript: URL prefixed with an ASCII co…",
-    "plain": "A low-severity advisory affects nuxt. Fixed in nuxt 4.6.0. The source summary below has the details.",
-    "who": "Projects that install nuxt from npm in an affected version range, directly or through another package.",
+    "headline": "NuxtLink can render a script URL when the pages router is off",
+    "plain": "This incomplete fix only affects apps with no pages directory, where Nuxt uses its own router instead of vue-router. A script URL prefixed with an ASCII control character was treated as an internal route, so the protocol check never ran. Browsers strip that character and run the result as script when the link is clicked. The address is present in the server-rendered HTML.",
+    "who": "If you bind untrusted input to NuxtLink and pages routing is disabled.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T01:50:12.747322+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package nuxt to version 4.6.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read nuxt's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-jjm6-p2m9-9w4x."
 }

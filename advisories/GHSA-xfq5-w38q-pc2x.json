@@ -117,11 +117,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Nuxt server islands render useHeadSafe input without sanitisation",
-    "plain": "A moderate-severity advisory affects nuxt. Fixed in nuxt 4.6.2. The source summary below has the details.",
-    "who": "Projects that install nuxt from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "Nuxt server islands can render unsanitized useHeadSafe input as script",
+    "plain": "useHeadSafe normally keeps only safe head tags and attributes. Inside a server island, the renderer sends the raw head input, and the page later applies it as a normal head entry. Values that would have been stripped, such as a body event handler or executable script content, are rendered. If that input is user-controlled, stored script can run on your origin.",
+    "who": "If you pass data you do not control to useHeadSafe inside a Nuxt server island.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T01:50:12.747137+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package nuxt to version 4.6.2 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read nuxt's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-xfq5-w38q-pc2x."
 }

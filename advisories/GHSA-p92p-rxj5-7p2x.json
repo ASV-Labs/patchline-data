@@ -128,11 +128,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vLLM: Forged multimodal UUID + P0/P1 processor-cache eviction drift: unauthenticated remo…",
-    "plain": "A moderate-severity advisory affects vllm. Fixed in vllm 0.31.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "vLLM can be crashed by reusing a multimodal cache id after eviction",
+    "plain": "Multimodal parts take a caller-supplied uuid and vLLM uses it as the cache identity. The API cache and the engine cache evict independently, and an engine hit does not check that the cached item still matches the request. An unauthenticated client can seed a small item, evict it from only the front cache, then resend the same id with a large image. The engine substitutes the stale tensor, which can crash the whole engine.",
+    "who": "If you run vLLM with default flags and accept multimodal input from untrusted clients.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-01T01:50:12.744897+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.31.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-p92p-rxj5-7p2x."
 }

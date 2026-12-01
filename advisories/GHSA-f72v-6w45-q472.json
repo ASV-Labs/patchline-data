@@ -169,11 +169,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "undici vulnerable to Subresource Integrity bypass via non-lowercase algorithm tokens",
-    "plain": "A moderate-severity advisory affects undici. Fixed in undici 7.30.1 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install undici from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "undici skips integrity checks when the algorithm token is not lowercase",
+    "plain": "undici looks up Subresource Integrity algorithm names in a lowercase-only set, so a correct token that is not all lowercase is treated as unknown and skipped. If no recognized algorithm remains, undici accepts the body even when it does not match the pinned digest. An app that pins a response with a mixed-case token can receive attacker-controlled bytes. Response integrity is the only impact.",
+    "who": "If you use undici fetch with Subresource Integrity metadata that is not all lowercase.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T01:50:12.743047+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package undici to the patched release for the major line this project uses: 7.30.1, 8.12.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read undici's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-f72v-6w45-q472."
 }

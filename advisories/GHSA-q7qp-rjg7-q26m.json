@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "multer vulnerable to Denial of Service via a pending asynchronous fileFilter after reques…",
-    "plain": "A high-severity advisory affects multer. Fixed in multer 2.5.0. The source summary below has the details.",
-    "who": "Projects that install multer from npm in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "multer can crash the process when an async fileFilter outlives the request",
+    "plain": "With an asynchronous fileFilter, aborting a request while another file's filter is still pending makes the later callback resume a stream multer already tore down. busboy then emits an error on a stream with no error listener, and Node exits on the unhandled error. One unauthenticated request is enough, on any storage engine. A synchronous fileFilter is not affected.",
+    "who": "If you use multer with an asynchronous fileFilter.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-01T01:50:12.743492+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package multer to version 2.5.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read multer's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-q7qp-rjg7-q26m."
 }

@@ -186,11 +186,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Authlib: Unvalidated requesturi fetch in JWT-secured authorization request (JAR) leading…",
-    "plain": "A moderate-severity advisory affects authlib. Fixed in authlib 1.9.0. The source summary below has the details.",
-    "who": "Projects that install authlib from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "Authlib fetches an attacker-chosen request_uri before anyone logs in",
+    "plain": "Authlib's JWT-secured authorization request support passes request_uri to a fetch hook with no scheme, host, or allowlist check. It runs on the authorization endpoint before user or client authentication. The only gate is that client_id names an existing client, and client ids are public. Apps that fetch that URI without restriction get an unauthenticated server-side request forgery.",
+    "who": "If you use Authlib JWT-secured authorization requests and fetch the request_uri parameter.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T01:50:12.745230+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package authlib to version 1.9.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read authlib's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-x4rv-c3wx-4cr8."
 }

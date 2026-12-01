@@ -140,11 +140,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Nuxt: Server-side route rules (redirect, headers, proxy, ssr) are skipped for case-varian…",
-    "plain": "A moderate-severity advisory affects nuxt. Fixed in nuxt 4.6.2. The source summary below has the details.",
-    "who": "Projects that install nuxt from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "Nuxt skips server route rules when only the path's letter case differs",
+    "plain": "With the default case-insensitive router, a path that differs only by letter case still renders the same page. Server route rules were matched case-sensitively, so that variant skipped redirect, response headers, proxy, and server-rendering rules. A redirect meant to send people away did not run, and security headers were not sent. The page and its server-fetched data were rendered instead.",
+    "who": "If you use Nuxt server route rules for redirect, headers, proxy, or server rendering.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T01:50:12.746935+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package nuxt to version 4.6.2 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read nuxt's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Some older release lines of nuxt have no fix; if this project is on one, move to a fixed line instead. Advisory: GHSA-vjh5-4x84-xrqp."
 }

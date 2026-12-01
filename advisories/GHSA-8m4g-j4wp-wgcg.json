@@ -155,11 +155,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Authlib accepts an empty HMAC key, allowing JWS/JWT signature forgery (HS256/HS384/HS512)",
-    "plain": "A high-severity advisory affects authlib. Fixed in authlib 1.9.1. The source summary below has the details.",
-    "who": "Projects that install authlib from PyPI in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "Authlib accepts an empty HMAC key and will verify forged JWTs",
+    "plain": "Authlib treats an empty string or empty bytes as a valid HMAC signing and verification key. An empty key produces a digest any party can reproduce. An attacker who can make the app verify with that empty key can forge tokens that pass HS256, HS384, and HS512 checks. This is separate from other Authlib JWT verification flaws.",
+    "who": "If you verify JWTs with Authlib and an empty HMAC key can be selected as the verification key.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-01T01:50:12.746084+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package authlib to version 1.9.1 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read authlib's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-8m4g-j4wp-wgcg."
 }

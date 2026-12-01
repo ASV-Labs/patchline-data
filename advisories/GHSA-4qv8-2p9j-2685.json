@@ -197,11 +197,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "undici vulnerable to Denial of Service via unbounded memory in the EventSource parser",
-    "plain": "A moderate-severity advisory affects undici. Fixed in undici 6.29.1 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install undici from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "undici EventSource parser can be driven to exhaust process memory",
+    "plain": "A malicious or compromised Server-Sent Events peer can exhaust memory in undici's EventSource client. Millions of tiny completed data fields, or one unfinished line split across many chunks, make the parser retain growing state that byte limits do not bound. A small compressed body can expand into enough retained memory to kill the process. An app only needs to keep an EventSource connection to that peer.",
+    "who": "If you keep an undici EventSource connection to a peer you do not fully trust.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T01:50:12.742584+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package undici to the patched release for the major line this project uses: 6.29.1, 7.30.1, 8.12.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read undici's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-4qv8-2p9j-2685."
 }

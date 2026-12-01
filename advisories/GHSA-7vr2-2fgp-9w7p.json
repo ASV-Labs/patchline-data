@@ -174,11 +174,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Authlib incomplete algorithm-confusion fix permits HMAC forgery with prefixed public keys",
-    "plain": "A high-severity advisory affects authlib. Fixed in authlib 1.9.0. The source summary below has the details.",
-    "who": "Projects that install authlib from PyPI in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "Authlib can use a public key with a leading byte as an HMAC secret",
+    "plain": "The check that blocks using an asymmetric public key as an HMAC secret only matches unsafe key text at the first byte. A PEM public key or certificate with one leading byte, such as a newline, space, or comment, is missed and becomes the HMAC secret. An attacker who has only the issuer's public key can then mint a token with arbitrary claims that verification accepts.",
+    "who": "If you verify JWTs with Authlib and a stored public key or certificate may not start at the first byte.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-01T01:50:12.746300+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package authlib to version 1.9.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read authlib's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-7vr2-2fgp-9w7p."
 }

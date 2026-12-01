@@ -1,0 +1,75 @@
+{
+  "run_id": "20261201T015012Z",
+  "label": "scheduled",
+  "started": "2026-12-01T01:50:12.727678+00:00",
+  "date_pt": "2026-11-30",
+  "written": [
+    "GHSA-4qv8-2p9j-2685",
+    "GHSA-f72v-6w45-q472",
+    "GHSA-m5mm-p8h7-m29v",
+    "GHSA-q7qp-rjg7-q26m",
+    "GHSA-xmj3-9gf7-h52w",
+    "GHSA-7xgj-8392-5q4r",
+    "GHSA-vqqp-x5qm-5qp4",
+    "GHSA-gx7p-2j49-hfq4",
+    "GHSA-27r3-jxmh-p828",
+    "GHSA-p92p-rxj5-7p2x",
+    "GHSA-x4rv-c3wx-4cr8",
+    "GHSA-q686-2qmg-hqc7",
+    "GHSA-fch4-3c6x-j4gc",
+    "GHSA-c5mf-xmp2-59rc",
+    "GHSA-8m4g-j4wp-wgcg",
+    "GHSA-7vr2-2fgp-9w7p",
+    "GHSA-jj7h-c3hg-m23x",
+    "GHSA-78g4-xqwv-q3g8",
+    "GHSA-vjh5-4x84-xrqp",
+    "GHSA-xfq5-w38q-pc2x",
+    "GHSA-jjm6-p2m9-9w4x",
+    "GHSA-6gq8-jgmh-3ffp"
+  ],
+  "rejected": [
+    {
+      "id": "GHSA-pfhg-q3qv-9q6r",
+      "reason": "headline/plain never names the affected package",
+      "text": {
+        "headline": "SvelteKit enhanced forms can navigate to an untrusted site",
+        "plain": "Apps that use enhanced form actions on routes accepting paths that begin with a double slash, such as catch-all routes, can be sent off-site. The action path can become a protocol-relative URL. A visitor who submits the form may be navigate",
+        "who": "If you use SvelteKit enhanced form actions on routes that accept a leading double slash."
+      }
+    },
+    {
+      "id": "GHSA-27mw-82g8-phjj",
+      "reason": "headline/plain never names the affected package",
+      "text": {
+        "headline": "SvelteKit can inject markup from an untrusted cache-control header",
+        "plain": "Apps that prerender pages and set a cache-control header from an untrusted source are exposed. SvelteKit inserts that value into a meta tag without escaping it. An attacker who can influence the value at prerender time can break out of the ",
+        "who": "If you prerender SvelteKit pages and set cache-control from a source you do not trust."
+      }
+    }
+  ],
+  "notes": [],
+  "model": {
+    "status": "read",
+    "output_file": "2026-11-30_17-39-16.md"
+  },
+  "collect": {
+    "feeds": {
+      "cisa_kev": {
+        "ok": true,
+        "count": 1810
+      },
+      "osv": {
+        "ok": true,
+        "ids": 2595
+      }
+    },
+    "new": 0,
+    "updated": 0,
+    "errors": 0,
+    "finished": "2026-12-01T01:30:21.237470+00:00"
+  },
+  "asked": 24,
+  "writer": "patchline-agent (Hermes)",
+  "finished": "2026-12-01T01:50:12.776960+00:00",
+  "library": 327
+}

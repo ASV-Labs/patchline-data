@@ -111,11 +111,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "FastMCP MCP client wrappers construct M2M OAuth providers without issuer binding — client…",
-    "plain": "A moderate-severity advisory affects fastmcp. Fixed in fastmcp 4.1.2. The source summary below has the details.",
-    "who": "Projects that install fastmcp from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "FastMCP OAuth wrappers can send client credentials to the wrong server",
+    "plain": "These OAuth client-credentials providers do not record which authorization server owns the pre-registered credentials. An untrusted or compromised MCP server can advertise a different authorization server and receive the client secret or a signed assertion. Signing keys stay on the client. Whether an assertion can be replayed depends on its source and audience policy.",
+    "who": "If you use FastMCP machine-to-machine OAuth wrappers with a server you do not fully trust.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T01:50:12.744145+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package fastmcp to version 4.1.2 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read fastmcp's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-vqqp-x5qm-5qp4."
 }

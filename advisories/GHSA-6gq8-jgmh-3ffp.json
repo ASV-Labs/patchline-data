@@ -161,11 +161,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Nuxt: Route rules are matched against the raw request path, so a percent-encoded segment…",
-    "plain": "A moderate-severity advisory affects nuxt. Fixed in nuxt 3.21.4 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install nuxt from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "Nuxt route rules miss a percent-encoded path on dynamic routes",
+    "plain": "Nuxt compared route-rule keys to the raw request path and did not decode percent-encoding, while the router does decode parameters. A request can still render a dynamic or catch-all page and miss the rule meant to protect it, so app middleware never runs, including on the server. An unauthenticated visitor can receive the gated page. Static ASCII routes are not affected, because an encoded static segment does not resolve to the page.",
+    "who": "If you protect dynamic or catch-all Nuxt routes with route rules such as auth middleware.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T01:50:12.747524+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package nuxt to the patched release for the major line this project uses: 3.21.4, 4.4.4. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read nuxt's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-6gq8-jgmh-3ffp."
 }

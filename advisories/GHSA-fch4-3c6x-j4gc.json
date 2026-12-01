@@ -167,11 +167,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Authlib: Default JWT bearer grant accepts assertions for the wrong audience",
-    "plain": "A moderate-severity advisory affects authlib. Fixed in authlib 1.9.0. The source summary below has the details.",
-    "who": "Projects that install authlib from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "Authlib JWT bearer grant can accept an assertion meant for another server",
+    "plain": "The default JWT bearer grant leaves the expected audience list empty, so verification only checks that an audience claim exists. It does not require that claim to match this authorization server's token endpoint. Someone with a legitimately issued assertion for any audience can present it to another server that shares the signing key and receive an access token.",
+    "who": "If you use Authlib's default JWT bearer grant on authorization servers that share a signing key.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T01:50:12.745657+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package authlib to version 1.9.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read authlib's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-fch4-3c6x-j4gc."
 }
