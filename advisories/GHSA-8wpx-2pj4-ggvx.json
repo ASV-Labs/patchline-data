@@ -1,0 +1,179 @@
+{
+  "id": "GHSA-8wpx-2pj4-ggvx",
+  "osv_id": "GHSA-8wpx-2pj4-ggvx",
+  "aliases": [
+    "CVE-2026-139999"
+  ],
+  "cves": [
+    "CVE-2026-139999"
+  ],
+  "feed_summary": "React Router: Cross-scheme CSRF bypass in Origin validation",
+  "feed_details": "A flaw in React Router’s server-side origin validation may allow cross-site request forgery under certain deployment and session configurations, potentially enabling unauthorized actions on behalf of authenticated users.\n\n**Affected Modes:** Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nExploitation depends on the application’s deployment, authentication cookie configuration, and use of server-side actions.",
+  "published": "2026-12-01T18:27:30Z",
+  "modified": "2026-12-01T18:45:14.387015518Z",
+  "severity": "MODERATE",
+  "severity_source": "feed (GHSA-8wpx-2pj4-ggvx)",
+  "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "react-router",
+      "layer": "framework",
+      "introduced": [
+        "7.12.0"
+      ],
+      "fixed": [
+        "7.18.3"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/react-router"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "react-router",
+      "layer": "framework",
+      "introduced": [
+        "8.0.0"
+      ],
+      "fixed": [
+        "8.3.1"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/react-router"
+    }
+  ],
+  "versions": [
+    "7.12.0",
+    "7.18.3",
+    "8.0.0",
+    "8.3.1"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/security/advisories/GHSA-8wpx-2pj4-ggvx"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139999"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/pull/15419"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/pull/15420"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/commit/c091832969928593bf9f7d56d1b371bd0f6d5412"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/commit/e4b70d65d0188846baf0f1dad4bb05f6781186ea"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/remix-run/react-router"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/blob/main/CHANGELOG.md#v831"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-8wpx-2pj4-ggvx",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-8wpx-2pj4-ggvx": {
+      "osv_id": "GHSA-8wpx-2pj4-ggvx",
+      "aliases": [
+        "CVE-2026-139999"
+      ],
+      "summary": "React Router: Cross-scheme CSRF bypass in Origin validation",
+      "details": "A flaw in React Router’s server-side origin validation may allow cross-site request forgery under certain deployment and session configurations, potentially enabling unauthorized actions on behalf of authenticated users.\n\n**Affected Modes:** Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nExploitation depends on the application’s deployment, authentication cookie configuration, and use of server-side actions.",
+      "published": "2026-12-01T18:27:30Z",
+      "modified": "2026-12-01T18:45:14.387015518Z",
+      "severity": "MODERATE",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "react-router",
+          "layer": "framework",
+          "introduced": [
+            "7.12.0"
+          ],
+          "fixed": [
+            "7.18.3"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/react-router"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "react-router",
+          "layer": "framework",
+          "introduced": [
+            "8.0.0"
+          ],
+          "fixed": [
+            "8.3.1"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/react-router"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/security/advisories/GHSA-8wpx-2pj4-ggvx"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139999"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/pull/15419"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/pull/15420"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/commit/c091832969928593bf9f7d56d1b371bd0f6d5412"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/commit/e4b70d65d0188846baf0f1dad4bb05f6781186ea"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/remix-run/react-router"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/blob/main/CHANGELOG.md#v831"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-01T19:30:15.695997+00:00",
+  "copy": {
+    "headline": "React Router: Cross-scheme CSRF bypass in Origin validation",
+    "plain": "A moderate-severity advisory affects react-router. Fixed in react-router 7.18.3 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install react-router from npm in an affected version range, directly or through another package.",
+    "urgency": "when-convenient",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package react-router to the patched release for the major line this project uses: 7.18.3, 8.3.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read react-router's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-8wpx-2pj4-ggvx."
+}

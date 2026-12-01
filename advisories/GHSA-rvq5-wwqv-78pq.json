@@ -117,11 +117,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another servi…",
-    "plain": "A moderate-severity advisory affects @modelcontextprotocol/sdk. Fixed in @modelcontextprotocol/sdk 1.32.0. The source summary below has the details.",
-    "who": "Projects that install @modelcontextprotocol/sdk from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "@modelcontextprotocol/sdk can accept a token for another service",
+    "plain": "The MCP TypeScript SDK's server-side bearer check could not verify that a token was issued for your server. Where one authorization server issues tokens for several services, a valid token for another service was also accepted. A caller meant for a different service could then use your MCP server. This applies if your own token check does not already look at the token audience.",
+    "who": "If you use @modelcontextprotocol/sdk bearer auth and your authorization server also issues tokens for other services.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T19:50:13.313325+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package @modelcontextprotocol/sdk to version 1.32.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @modelcontextprotocol/sdk's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-rvq5-wwqv-78pq."
 }

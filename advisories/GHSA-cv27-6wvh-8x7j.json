@@ -112,11 +112,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "ApostropheCMS: Incomplete CVE-2026-53606: meta http-equiv=refresh content still ships jav…",
-    "plain": "A moderate-severity advisory affects sanitize-html. Fixed in sanitize-html 2.18.0. The source summary below has the details.",
-    "who": "Projects that install sanitize-html from npm in an affected version range, directly or through another package.",
+    "headline": "sanitize-html can keep a script URL inside a meta refresh tag",
+    "plain": "A destination nested inside a meta refresh tag is not checked as a URL attribute, so sanitize-html can leave a script or data address in place. The default allowed tags omit meta, so this only matters if you allow meta plus its refresh attributes. A page that renders the result can follow that address. Other meta content is not the issue.",
+    "who": "If you use sanitize-html and explicitly allow the meta tag with http-equiv and content.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T19:50:13.314557+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package sanitize-html to version 2.18.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read sanitize-html's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-cv27-6wvh-8x7j."
 }

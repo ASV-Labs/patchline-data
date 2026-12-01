@@ -224,11 +224,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "launch-editor: fs.existsSync() existence check can be bypassed on Windows",
-    "plain": "A high-severity advisory affects vite. Fixed in vite 6.4.4 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install vite from npm in an affected version range, directly or through another package.",
+    "headline": "Vite on Windows can skip launch-editor file check and run commands",
+    "plain": "On Windows, launch-editor's check that a path exists can be bypassed with a crafted path, so the attacker no longer needs to plant a malicious filename. Vite uses that same tool when it opens a file in an editor. Combined with a separate failure to escape percent signs, a controlled file argument can lead to command injection. Only Windows apps are affected.",
+    "who": "If you use Vite on Windows and something you do not trust can influence the path sent to the editor.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T19:50:13.313134+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package vite to the patched release for the major line this project uses: 6.4.4, 7.3.7, 8.1.6, 8.2.4, 8.3.3. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read vite's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-587h-7wmj-h5pm."
 }

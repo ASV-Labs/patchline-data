@@ -1,0 +1,83 @@
+{
+  "run_id": "20261201T195013Z",
+  "label": "scheduled",
+  "started": "2026-12-01T19:50:13.295061+00:00",
+  "date_pt": "2026-12-01",
+  "written": [
+    "GHSA-qppr-rxr4-jjq2",
+    "GHSA-hvp5-3mrg-q5hg",
+    "GHSA-vp89-2qrg-8fwc",
+    "GHSA-37g9-w4hg-h9qr",
+    "GHSA-vx6w-vv9f-6gvg",
+    "GHSA-q45j-58j2-45rg",
+    "GHSA-p4wg-p73j-c528",
+    "GHSA-462x-pgg6-55fp",
+    "GHSA-c6hw-5grf-ff96",
+    "GHSA-46jr-4wx8-v453",
+    "GHSA-r825-w8mm-5pxw",
+    "GHSA-587h-7wmj-h5pm",
+    "GHSA-rvq5-wwqv-78pq",
+    "GHSA-6q48-6c7w-9gw2",
+    "GHSA-698v-4r3x-3vcv",
+    "GHSA-22jm-h49p-29qw",
+    "GHSA-6prh-2h8m-c8cw",
+    "GHSA-374f-7chj-9948",
+    "GHSA-cv27-6wvh-8x7j",
+    "GHSA-x3q4-9hxx-gx8m",
+    "GHSA-5r4p-p66f-jhc7"
+  ],
+  "rejected": [
+    {
+      "id": "GHSA-x8j4-g9rr-8j87",
+      "reason": "headline/plain never names the affected package",
+      "text": {
+        "headline": "React Router can burn CPU matching a crafted path",
+        "plain": "React Router can use a large amount of CPU when it matches a specially crafted path, because of how trailing slashes are handled. That matching can run in the browser or on the server, so either one can stall. An app that matches routes fro",
+        "who": "If you use React Router and match routes from paths you do not control, in the browser or on the server."
+      }
+    },
+    {
+      "id": "GHSA-8wpx-2pj4-ggvx",
+      "reason": "headline/plain never names the affected package",
+      "text": {
+        "headline": "React Router origin check can allow cross-site request forgery",
+        "plain": "A flaw in React Router's server-side origin check can allow a cross-site request forgery across schemes. A malicious site may then trigger actions as a logged-in person. Whether that works depends on deployment, how the session cookie is se",
+        "who": "If you use React Router in framework mode, or an unstable RSC mode, with server-side actions and a session cookie."
+      }
+    },
+    {
+      "id": "GHSA-7m2v-44vx-v55w",
+      "reason": "headline/plain never names the affected package",
+      "text": {
+        "headline": "React Router redirect can send people to an attacker site",
+        "plain": "React Router can mishandle a redirect path that contains a tab character, so an earlier check against open redirects does not catch it. If the app uses untrusted input as the redirect destination, the browser can be sent to an attacker-cont",
+        "who": "If you use React Router and pass untrusted input to redirect as the destination."
+      }
+    }
+  ],
+  "notes": [],
+  "model": {
+    "status": "read",
+    "output_file": "2026-12-01_11-39-32.md"
+  },
+  "collect": {
+    "feeds": {
+      "cisa_kev": {
+        "ok": true,
+        "count": 1810
+      },
+      "osv": {
+        "ok": true,
+        "ids": 2606
+      }
+    },
+    "new": 7,
+    "updated": 0,
+    "errors": 0,
+    "finished": "2026-12-01T19:30:21.042989+00:00"
+  },
+  "asked": 24,
+  "writer": "patchline-agent (Hermes)",
+  "finished": "2026-12-01T19:50:13.344616+00:00",
+  "library": 338
+}

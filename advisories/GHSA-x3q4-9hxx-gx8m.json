@@ -112,11 +112,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "ApostropheCMS sanitize-html: nonTextTags discard region ends early on an implied close, l…",
-    "plain": "A moderate-severity advisory affects sanitize-html. Fixed in sanitize-html 2.18.0. The source summary below has the details.",
-    "who": "Projects that install sanitize-html from npm in an affected version range, directly or through another package.",
+    "headline": "sanitize-html can reveal noscript content it meant to discard",
+    "plain": "sanitize-html discards the contents of tags on its non-text list, but it can end that region too early when a close tag inside noscript also closes an ancestor. Content after that point is treated as ordinary markup, so images and links can be emitted. A browser with scripting on would have kept that same content as inert text. A page that renders the sanitized result may therefore show elements the page itself would not.",
+    "who": "If you use sanitize-html with noscript on the non-text tag list and render the result in a browser.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T19:50:13.314758+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package sanitize-html to version 2.18.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read sanitize-html's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-x3q4-9hxx-gx8m."
 }

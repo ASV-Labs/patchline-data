@@ -232,11 +232,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
-    "plain": "A moderate-severity advisory affects vite. Fixed in vite 6.4.4 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install vite from npm in an affected version range, directly or through another package.",
+    "headline": "Vite on Windows can execute shell content via unescaped percent signs",
+    "plain": "On Windows, launch-editor did not escape percent signs before passing a path to the command shell, so those signs can expand and be executed. Vite uses this tool when it opens a file in an editor. The attacker must place a file whose name contains the special characters, and must also inject an environment variable or add an alternate data stream. Only Windows apps are affected.",
+    "who": "If you use Vite on Windows where someone else can create files and either set environment variables or add alternate data streams.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T19:50:13.313719+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package vite to the patched release for the major line this project uses: 6.4.4, 7.3.7, 8.1.6, 8.2.4, 8.3.3. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read vite's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-698v-4r3x-3vcv."
 }

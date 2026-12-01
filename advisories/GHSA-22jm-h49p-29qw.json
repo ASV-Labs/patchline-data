@@ -109,11 +109,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "MCP TypeScript SDK: Experimental tasks were not tied to the session that created them",
-    "plain": "A high-severity advisory affects @modelcontextprotocol/sdk. Fixed in @modelcontextprotocol/sdk 1.32.0. The source summary below has the details.",
-    "who": "Projects that install @modelcontextprotocol/sdk from npm in an affected version range, directly or through another package.",
+    "headline": "@modelcontextprotocol/sdk tasks can be read or canceled by others",
+    "plain": "The experimental tasks feature in the MCP TypeScript SDK did not check which session created a task. Clients sharing one in-memory task store could list, read, and cancel each other's tasks. This only applies if the HTTP server passes a task store into the MCP server. Those experimental tasks are deprecated.",
+    "who": "If you use @modelcontextprotocol/sdk and pass a shared task store into an HTTP MCP server.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T19:50:13.313891+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package @modelcontextprotocol/sdk to version 1.32.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @modelcontextprotocol/sdk's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-22jm-h49p-29qw."
 }

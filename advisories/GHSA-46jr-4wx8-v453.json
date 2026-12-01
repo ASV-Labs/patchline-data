@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server m…",
-    "plain": "A high-severity advisory affects @modelcontextprotocol/sdk. Fixed in @modelcontextprotocol/sdk 1.32.0. The source summary below has the details.",
-    "who": "Projects that install @modelcontextprotocol/sdk from npm in an affected version range, directly or through another package.",
+    "headline": "@modelcontextprotocol/sdk can exhaust memory on one request",
+    "plain": "Servers using the MCP TypeScript SDK put no limit on how many array elements and object keys they validated in one request. One HTTP request within the default size limit could exhaust memory and abort the process. No credentials are needed unless you authenticate before the request reaches the SDK. Servers that speak only over stdio are not affected.",
+    "who": "If you use @modelcontextprotocol/sdk on an HTTP server that clients you do not fully trust can reach.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T19:50:13.312599+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package @modelcontextprotocol/sdk to version 1.32.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @modelcontextprotocol/sdk's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-46jr-4wx8-v453."
 }

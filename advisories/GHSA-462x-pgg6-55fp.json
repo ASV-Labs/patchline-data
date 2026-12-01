@@ -119,11 +119,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pillow tiled-TIFF decoder reads past tile buffer in copy4 (Unpack.c:1290)",
-    "plain": "A moderate-severity advisory affects pillow. Fixed in pillow 13.0.0. The source summary below has the details.",
-    "who": "Projects that install pillow from PyPI in an affected version range, directly or through another package.",
+    "headline": "Pillow tiled TIFF decoder can read past its buffer",
+    "plain": "Pillow's tiled TIFF decoder allocates a buffer from one size reported by its TIFF library, then copies rows using a larger stride. On a crafted file that copy reads past the buffer. The process can crash, and nearby heap memory may be copied into the decoded pixels. Apps that open untrusted tiled TIFF files are exposed.",
+    "who": "If you use Pillow to decode tiled TIFF images from files you do not trust.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T19:50:13.312068+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pillow to version 13.0.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pillow's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-462x-pgg6-55fp."
 }

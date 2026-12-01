@@ -117,11 +117,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "ApostropheCMS sanitize-html: SMIL animation namespace-prefix bypass allows javascript: UR…",
-    "plain": "A low-severity advisory affects sanitize-html. Fixed in sanitize-html 2.18.0. The source summary below has the details.",
-    "who": "Projects that install sanitize-html from npm in an affected version range, directly or through another package.",
+    "headline": "sanitize-html can allow a script URI through SVG animation tags",
+    "plain": "sanitize-html tries to block SVG animation tags that aim a URL attribute at a script address, but the check looks only at the bare tag name. A namespace prefix on the tag skips the check, so the script address can remain. A page that renders the sanitized markup can then run that script.",
+    "who": "If you use sanitize-html and allow SVG markup that can include animation tags.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T19:50:13.314368+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package sanitize-html to version 2.18.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read sanitize-html's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-374f-7chj-9948."
 }

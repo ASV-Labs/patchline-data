@@ -120,11 +120,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origi…",
-    "plain": "A moderate-severity advisory affects @modelcontextprotocol/sdk. Fixed in @modelcontextprotocol/sdk 1.32.0. The source summary below has the details.",
-    "who": "Projects that install @modelcontextprotocol/sdk from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "@modelcontextprotocol/sdk client can send secrets on a redirect",
+    "plain": "The MCP TypeScript client's HTTP transports and OAuth requests followed redirects to any origin. Custom headers, such as an API key and the session id, were sent to that other origin. On some redirect types the body was sent too, which can include a refresh token and a client secret. Clients that speak only over stdio are not affected.",
+    "who": "If you use @modelcontextprotocol/sdk as an HTTP or OAuth client against a server that might redirect.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T19:50:13.314193+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package @modelcontextprotocol/sdk to version 1.32.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @modelcontextprotocol/sdk's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-6prh-2h8m-c8cw."
 }

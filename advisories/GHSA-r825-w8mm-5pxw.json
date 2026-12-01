@@ -232,11 +232,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for…",
-    "plain": "A moderate-severity advisory affects vite. Fixed in vite 6.4.4 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install vite from npm in an affected version range, directly or through another package.",
+    "headline": "Vite can pass a crafted path to an editor as a command",
+    "plain": "Vite opens files in an editor through launch-editor, which passed the path through without stopping a leading plus or minus from being read as a flag. Editors such as Vim and Emacs may then treat that path as a command, which can overwrite files or run commands. The attacker has to create a file or directory with that kind of name in the working directory. This shows up when a file is opened in one of those editors.",
+    "who": "If you use Vite with Vim, Emacs, or MacVim, and someone else can create files in the working directory. Notepad++ is affected only with a dangerous plugin.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T19:50:13.312938+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package vite to the patched release for the major line this project uses: 6.4.4, 7.3.7, 8.1.6, 8.2.4, 8.3.3. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read vite's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-r825-w8mm-5pxw."
 }

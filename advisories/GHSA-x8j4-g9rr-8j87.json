@@ -1,0 +1,179 @@
+{
+  "id": "GHSA-x8j4-g9rr-8j87",
+  "osv_id": "GHSA-x8j4-g9rr-8j87",
+  "aliases": [
+    "CVE-2026-139998"
+  ],
+  "cves": [
+    "CVE-2026-139998"
+  ],
+  "feed_summary": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
+  "feed_details": "A vulnerability in React Router’s route matching may cause excessive CPU consumption when processing specially crafted paths, potentially resulting in denial of service.\n\n**Affected Modes:** Declarative, Data, Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nImpact may occur in the browser or on the server, depending on where route matching runs.",
+  "published": "2026-12-01T18:28:24Z",
+  "modified": "2026-12-01T18:45:08.400829527Z",
+  "severity": "HIGH",
+  "severity_source": "feed (GHSA-x8j4-g9rr-8j87)",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "react-router",
+      "layer": "framework",
+      "introduced": [
+        "6.0.0"
+      ],
+      "fixed": [
+        "7.18.3"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/react-router"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "react-router",
+      "layer": "framework",
+      "introduced": [
+        "8.0.0"
+      ],
+      "fixed": [
+        "8.3.1"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/react-router"
+    }
+  ],
+  "versions": [
+    "6.0.0",
+    "7.18.3",
+    "8.0.0",
+    "8.3.1"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/security/advisories/GHSA-x8j4-g9rr-8j87"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139998"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/pull/15417"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/pull/15423"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/commit/308d206e9afe75f8ac20f1028fe93491302bbf8c"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/commit/6cc6f7a657e5808a510627ac6d9c0456ddeda9f0"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/remix-run/react-router"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/blob/main/CHANGELOG.md#v831"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-x8j4-g9rr-8j87",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-x8j4-g9rr-8j87": {
+      "osv_id": "GHSA-x8j4-g9rr-8j87",
+      "aliases": [
+        "CVE-2026-139998"
+      ],
+      "summary": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
+      "details": "A vulnerability in React Router’s route matching may cause excessive CPU consumption when processing specially crafted paths, potentially resulting in denial of service.\n\n**Affected Modes:** Declarative, Data, Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nImpact may occur in the browser or on the server, depending on where route matching runs.",
+      "published": "2026-12-01T18:28:24Z",
+      "modified": "2026-12-01T18:45:08.400829527Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "react-router",
+          "layer": "framework",
+          "introduced": [
+            "6.0.0"
+          ],
+          "fixed": [
+            "7.18.3"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/react-router"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "react-router",
+          "layer": "framework",
+          "introduced": [
+            "8.0.0"
+          ],
+          "fixed": [
+            "8.3.1"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/react-router"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/security/advisories/GHSA-x8j4-g9rr-8j87"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139998"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/pull/15417"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/pull/15423"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/commit/308d206e9afe75f8ac20f1028fe93491302bbf8c"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/commit/6cc6f7a657e5808a510627ac6d9c0456ddeda9f0"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/remix-run/react-router"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/blob/main/CHANGELOG.md#v831"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-01T19:30:15.695997+00:00",
+  "copy": {
+    "headline": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
+    "plain": "A high-severity advisory affects react-router. Fixed in react-router 7.18.3 (or the patch for your major line). The source summary below has the details.",
+    "who": "Projects that install react-router from npm in an affected version range, directly or through another package.",
+    "urgency": "this-week",
+    "source": "template"
+  },
+  "fix_prompt": "In this project, upgrade the npm package react-router to the patched release for the major line this project uses: 7.18.3, 8.3.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read react-router's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-x8j4-g9rr-8j87."
+}

@@ -1,0 +1,209 @@
+{
+  "id": "GHSA-vp89-2qrg-8fwc",
+  "osv_id": "GHSA-vp89-2qrg-8fwc",
+  "aliases": [
+    "CVE-2026-140103"
+  ],
+  "cves": [
+    "CVE-2026-140103"
+  ],
+  "feed_summary": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
+  "feed_details": "### Summary\n\n`fixRequestBody` treats `req.readableLength === 0` as proof that a body parser consumed the request body. The same value is observed before any body byte has arrived. An unauthenticated client can therefore send the request headers first, wait one event-loop turn, and then send a body containing a complete second HTTP request.\n\nWhen a body-parser 1.x parser declined the declared media type, it has already assigned a truthy `req.body` but has not consumed the stream. `fixRequestBody` serializes that empty body, changes the upstream `Content-Length`, and writes it. `httpxy` subsequently pipes the still-live request stream into the same upstream request. The backend consumes the synthesized body at the declared length and parses the attacker's withheld bytes as a second request on the persistent connection.\n\nThat second request bypasses the gateway's route filter, explicit `/admin` denial, and trusted-header normalization. On the default 4.2.0 upstream pool, a following request can also receive the smuggled request's response. The PoC below uses no attacker credential: a public `/api/thing` request produces a backend `/admin/secret` request carrying the attacker-selected internal identity header, and an attacker-controlled follow-up receives `SECRET_ADMIN_ONLY`.\n\n### Details\n\nThe vulnerable guard is in [`src/handlers/fix-request-body.ts:30-39`](https://github.com/chimurai/http-proxy-middleware/blob/1c8255248e619ec01fd20e6eb1f660f7a1e38221/src/handlers/fix-request-body.ts#L30-L39):\n\n```ts\n// skip fixRequestBody() when req.readableLength not 0 (bodyParser failure)\nif (req.readableLength !== 0) {\n  return;\n}\n\nconst requestBody = req.body;\n\nif (!requestBody) {\n  return;\n}\n```\n\n`readableLength` reports bytes currently buffered in the readable queue. It is zero both after a parser drains the stream and before the client sends the body. The client controls which state applies by controlling body arrival.\n\nWith body-parser 1.20.3, [`json()` assigns `req.body = req.body || {}` before its media-type test](https://github.com/expressjs/body-parser/blob/1.20.3/lib/types/json.js#L101-L123). A request declared as `application/x-www-form-urlencoded` therefore reaches the proxy with a truthy empty object even when only `express.json()` is mounted. [Body-parser 2.2.0 initializes a previously absent body to `undefined`](https://github.com/expressjs/body-parser/blob/2.2.0/lib/types/json.js#L86-L95), so the second guard returns; the relevant prerequisite is the body-parser major, not the Express major.\n\nThe handler then assumes ownership of the upstream framing at [`src/handlers/fix-request-body.ts:47-81`](https://github.com/chimurai/http-proxy-middleware/blob/1c8255248e619ec01fd20e6eb1f660f7a1e38221/src/handlers/fix-request-body.ts#L47-L81):\n\n```ts\nconst writeBody = (bodyData: string) => {\n  let proxyData: string | Buffer = bodyData;\n  // compression branches omitted\n  proxyReq.setHeader('Content-Length', Buffer.byteLength(proxyData));\n  proxyReq.write(proxyData);\n};\n\nif (contentType.includes('application/json') || contentType.includes('+json')) {\n  writeBody(JSON.stringify(requestBody));\n} else if (contentType.includes('application/x-www-form-urlencoded')) {\n  writeBody(querystring.stringify(requestBody));\n} else if (contentType.includes('multipart/form-data')) {\n  writeBody(stringifyFormData(contentType, requestBody));\n} else if (contentType.includes('text/plain')) {\n  writeBody(requestBody);\n}\n```\n\nIn the PoC, `requestBody` is `{}`, so the URL-encoded form is an empty string and the outgoing length becomes zero. In the published `httpxy` 0.5.5 artifact, `dist/index.mjs:288-290` emits `proxyReq` from one `socket` listener and `dist/index.mjs:325-327` registers the original request pipe in a later `socket` listener. The event handler writes the synthetic zero-length body first; the pipe writes the real body afterward. The backend therefore receives this shape from one client request:\n\n```http\nPOST /api/thing HTTP/1.1\ncontent-type: appl",
+  "published": "2026-12-01T18:15:48Z",
+  "modified": "2026-12-01T18:30:04.107845979Z",
+  "severity": "MODERATE",
+  "severity_source": "feed (GHSA-vp89-2qrg-8fwc)",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "http-proxy-middleware",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "4.0.0-beta.0"
+      ],
+      "fixed": [
+        "4.2.1"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/http-proxy-middleware"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "http-proxy-middleware",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "3.0.5"
+      ],
+      "fixed": [
+        "3.0.10"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/http-proxy-middleware"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "http-proxy-middleware",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "2.0.9"
+      ],
+      "fixed": [
+        "2.0.11"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/http-proxy-middleware"
+    }
+  ],
+  "versions": [
+    "2.0.11",
+    "2.0.9",
+    "3.0.10",
+    "3.0.5",
+    "4.0.0-beta.0",
+    "4.2.1"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/chimurai/http-proxy-middleware/security/advisories/GHSA-vp89-2qrg-8fwc"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140103"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/chimurai/http-proxy-middleware/pull/1309"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/chimurai/http-proxy-middleware/pull/1310"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/chimurai/http-proxy-middleware/pull/1311"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/chimurai/http-proxy-middleware/commit/32b56d3f22f0c77eed6828abef84104dacf202f4"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/chimurai/http-proxy-middleware/commit/412856f29168a815aeb2ede15266d7097b9060cc"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/chimurai/http-proxy-middleware/commit/77febf656f730ca28cd2188ba372aa4fa98f9404"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-vp89-2qrg-8fwc",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-vp89-2qrg-8fwc": {
+      "osv_id": "GHSA-vp89-2qrg-8fwc",
+      "aliases": [
+        "CVE-2026-140103"
+      ],
+      "summary": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
+      "details": "### Summary\n\n`fixRequestBody` treats `req.readableLength === 0` as proof that a body parser consumed the request body. The same value is observed before any body byte has arrived. An unauthenticated client can therefore send the request headers first, wait one event-loop turn, and then send a body containing a complete second HTTP request.\n\nWhen a body-parser 1.x parser declined the declared media type, it has already assigned a truthy `req.body` but has not consumed the stream. `fixRequestBody` serializes that empty body, changes the upstream `Content-Length`, and writes it. `httpxy` subsequently pipes the still-live request stream into the same upstream request. The backend consumes the synthesized body at the declared length and parses the attacker's withheld bytes as a second request on the persistent connection.\n\nThat second request bypasses the gateway's route filter, explicit `/admin` denial, and trusted-header normalization. On the default 4.2.0 upstream pool, a following request can also receive the smuggled request's response. The PoC below uses no attacker credential: a public `/api/thing` request produces a backend `/admin/secret` request carrying the attacker-selected internal identity header, and an attacker-controlled follow-up receives `SECRET_ADMIN_ONLY`.\n\n### Details\n\nThe vulnerable guard is in [`src/handlers/fix-request-body.ts:30-39`](https://github.com/chimurai/http-proxy-middleware/blob/1c8255248e619ec01fd20e6eb1f660f7a1e38221/src/handlers/fix-request-body.ts#L30-L39):\n\n```ts\n// skip fixRequestBody() when req.readableLength not 0 (bodyParser failure)\nif (req.readableLength !== 0) {\n  return;\n}\n\nconst requestBody = req.body;\n\nif (!requestBody) {\n  return;\n}\n```\n\n`readableLength` reports bytes currently buffered in the readable queue. It is zero both after a parser drains the stream and before the client sends the body. The client controls which state applies by controlling body arrival.\n\nWith body-parser 1.20.3, [`json()` assigns `req.body = req.body || {}` before its media-type test](https://github.com/expressjs/body-parser/blob/1.20.3/lib/types/json.js#L101-L123). A request declared as `application/x-www-form-urlencoded` therefore reaches the proxy with a truthy empty object even when only `express.json()` is mounted. [Body-parser 2.2.0 initializes a previously absent body to `undefined`](https://github.com/expressjs/body-parser/blob/2.2.0/lib/types/json.js#L86-L95), so the second guard returns; the relevant prerequisite is the body-parser major, not the Express major.\n\nThe handler then assumes ownership of the upstream framing at [`src/handlers/fix-request-body.ts:47-81`](https://github.com/chimurai/http-proxy-middleware/blob/1c8255248e619ec01fd20e6eb1f660f7a1e38221/src/handlers/fix-request-body.ts#L47-L81):\n\n```ts\nconst writeBody = (bodyData: string) => {\n  let proxyData: string | Buffer = bodyData;\n  // compression branches omitted\n  proxyReq.setHeader('Content-Length', Buffer.byteLength(proxyData));\n  proxyReq.write(proxyData);\n};\n\nif (contentType.includes('application/json') || contentType.includes('+json')) {\n  writeBody(JSON.stringify(requestBody));\n} else if (contentType.includes('application/x-www-form-urlencoded')) {\n  writeBody(querystring.stringify(requestBody));\n} else if (contentType.includes('multipart/form-data')) {\n  writeBody(stringifyFormData(contentType, requestBody));\n} else if (contentType.includes('text/plain')) {\n  writeBody(requestBody);\n}\n```\n\nIn the PoC, `requestBody` is `{}`, so the URL-encoded form is an empty string and the outgoing length becomes zero. In the published `httpxy` 0.5.5 artifact, `dist/index.mjs:288-290` emits `proxyReq` from one `socket` listener and `dist/index.mjs:325-327` registers the original request pipe in a later `socket` listener. The event handler writes the synthetic zero-length body first; the pipe writes the real body afterward. The backend therefore receives this shape from one client request:\n\n```http\nPOST /api/thing HTTP/1.1\ncontent-type: appl",
+      "published": "2026-12-01T18:15:48Z",
+      "modified": "2026-12-01T18:30:04.107845979Z",
+      "severity": "MODERATE",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "http-proxy-middleware",
+          "layer": "build-and-tooling",
+          "introduced": [
+            "4.0.0-beta.0"
+          ],
+          "fixed": [
+            "4.2.1"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/http-proxy-middleware"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "http-proxy-middleware",
+          "layer": "build-and-tooling",
+          "introduced": [
+            "3.0.5"
+          ],
+          "fixed": [
+            "3.0.10"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/http-proxy-middleware"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "http-proxy-middleware",
+          "layer": "build-and-tooling",
+          "introduced": [
+            "2.0.9"
+          ],
+          "fixed": [
+            "2.0.11"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/http-proxy-middleware"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/chimurai/http-proxy-middleware/security/advisories/GHSA-vp89-2qrg-8fwc"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140103"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/chimurai/http-proxy-middleware/pull/1309"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/chimurai/http-proxy-middleware/pull/1310"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/chimurai/http-proxy-middleware/pull/1311"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/chimurai/http-proxy-middleware/commit/32b56d3f22f0c77eed6828abef84104dacf202f4"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/chimurai/http-proxy-middleware/commit/412856f29168a815aeb2ede15266d7097b9060cc"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/chimurai/http-proxy-middleware/commit/77febf656f730ca28cd2188ba372aa4fa98f9404"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-01T19:30:15.695997+00:00",
+  "copy": {
+    "headline": "http-proxy-middleware can smuggle a second request past filters",
+    "plain": "http-proxy-middleware can decide a request body was already consumed before any of it has arrived. An unauthenticated client can then send leftover bytes that the backend treats as a second request on the same connection. That second request can skip the gateway path filter and header cleanup. A later request on the connection may also receive the smuggled response.",
+    "who": "If you use http-proxy-middleware as a gateway in front of a backend, especially with a body parser and a path filter.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-01T19:50:13.311115+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package http-proxy-middleware to the patched release for the major line this project uses: 2.0.11, 3.0.10, 4.2.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read http-proxy-middleware's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-vp89-2qrg-8fwc."
+}

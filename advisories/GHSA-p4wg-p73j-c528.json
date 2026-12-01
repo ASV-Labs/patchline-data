@@ -119,11 +119,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pillow: Unbounded recursion parsing a PDF page tree or trailer chain (incomplete fix for…",
-    "plain": "A high-severity advisory affects pillow. Fixed in pillow 13.0.0. The source summary below has the details.",
-    "who": "Projects that install pillow from PyPI in an affected version range, directly or through another package.",
+    "headline": "Pillow can crash by recursing forever on a crafted PDF",
+    "plain": "When Pillow appends to an existing PDF, two of its parsers follow the page tree or the trailer chain with no effective bound. A cycle in the page tree, or a long chain of unique trailer offsets, recurses until the process fails. A previous guard against a repeated trailer offset does not stop either case. Apps that append to a PDF someone else supplied can be crashed.",
+    "who": "If you use Pillow to append onto a PDF that someone else supplied.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T19:50:13.311897+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pillow to version 13.0.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pillow's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-p4wg-p73j-c528."
 }
