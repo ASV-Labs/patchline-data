@@ -177,11 +177,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pillow multi-frame loaders can reuse stale native image storage after mode transitions",
-    "plain": "A critical-severity advisory affects pillow. Fixed in pillow 13.0.0. The source summary below has the details.",
-    "who": "Projects that install pillow from PyPI in an affected version range, directly or through another package.",
+    "headline": "Pillow can crash or run commands from a crafted multi-frame image",
+    "plain": "Multi-frame loaders can keep native pixel storage from an earlier narrow frame after the image mode changes. A later wider frame can write past that buffer. PSD files can crash the process. On the MPO and JPEG path, loading a later frame was shown to run commands.",
+    "who": "If you use Pillow to open multi-frame PSD, MPO, or JPEG images and load later frames.",
     "urgency": "patch-now",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T13:50:13.160802+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pillow to version 13.0.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pillow's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-v9pv-5gc8-w2m6."
 }

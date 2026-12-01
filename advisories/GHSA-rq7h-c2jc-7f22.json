@@ -248,11 +248,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Vite: Files outside server.fs.allow could be served when project paths match system paths…",
-    "plain": "A moderate-severity advisory affects vite. Fixed in vite 6.4.4 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install vite from npm in an affected version range, directly or through another package.",
+    "headline": "Vite can return a host file when a project path matches it",
+    "plain": "On a non-Windows machine, if the project imports a file whose root-relative path matches an absolute path on the host, the dev server can return that host file. The server must be exposed on the network, and the file must not be on the deny list. A project path that lines up with a sensitive host path is enough.",
+    "who": "If you expose a Vite dev server to the network on a non-Windows machine and the project imports a path that matches a host file.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T13:50:13.163859+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package vite to the patched release for the major line this project uses: 6.4.4, 7.3.7, 8.1.6, 8.2.4, 8.3.3. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read vite's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-rq7h-c2jc-7f22."
 }

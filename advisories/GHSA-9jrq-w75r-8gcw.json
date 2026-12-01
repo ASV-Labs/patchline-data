@@ -224,11 +224,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Vite: Cross origin script execution through Vite custom middleware",
-    "plain": "A low-severity advisory affects vite. Fixed in vite 6.4.4 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install vite from npm in an affected version range, directly or through another package.",
+    "headline": "Vite dev server can run a cross-origin script in custom middleware",
+    "plain": "If a dev server passes the browser request URL unchanged into HTML transform, a malicious site can load a script into a page the dev server serves. This needs middleware mode or a custom app type, an inline module script in the transformed HTML, and a page that holds sensitive values or allows critical actions. The usual single-page and multi-page setups are not this path.",
+    "who": "If you run Vite in middleware mode or with a custom app type and pass the raw request URL into HTML transform.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T13:50:13.163652+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package vite to the patched release for the major line this project uses: 6.4.4, 7.3.7, 8.1.6, 8.2.4, 8.3.3. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read vite's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-9jrq-w75r-8gcw."
 }

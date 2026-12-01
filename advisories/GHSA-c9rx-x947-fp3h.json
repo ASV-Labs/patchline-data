@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "ApostropheCMS sanitize-html: unbounded recursion when re-sanitizing the fallback of a dis…",
-    "plain": "A moderate-severity advisory affects sanitize-html. Fixed in sanitize-html 2.18.1. The source summary below has the details.",
-    "who": "Projects that install sanitize-html from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "sanitize-html can crash on nested discarded iframe tags",
+    "plain": "In 2.18.0, re-sanitizing the text of a discarded iframe recurses with no depth limit and starts each call fresh. A few kilobytes of unclosed iframe tags can throw a stack overflow with default settings. The nesting limit is also not enforced across those discarded tags.",
+    "who": "If you use sanitize-html 2.18.0 to clean untrusted HTML.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T13:50:13.163437+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package sanitize-html to version 2.18.1 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read sanitize-html's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-c9rx-x947-fp3h."
 }

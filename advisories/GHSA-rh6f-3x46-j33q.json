@@ -90,11 +90,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vllm: high advisory",
-    "plain": "A high-severity advisory affects vllm. Fixed in vllm 0.31.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "vLLM cache key collision can return another request's media",
+    "plain": "Authenticated callers can collide shared cache keys with values they control, such as an image identifier or a cache salt. Setting an image identifier can return another request's processed media. Matching a cache salt to a LoRA name can reuse that adapter's first-block state.",
+    "who": "If you run vLLM before 0.31.0 with a shared cache across requests.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-01T13:50:13.164209+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.31.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-rh6f-3x46-j33q."
 }

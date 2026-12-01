@@ -153,11 +153,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Vite: First 4 bytes of files outside of server.fs setting is exposed by ?vite-wasm-instan…",
-    "plain": "A moderate-severity advisory affects vite. Fixed in vite 8.2.4 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install vite from npm in an affected version range, directly or through another package.",
+    "headline": "Vite can leak the first four bytes of a blocked file",
+    "plain": "A request with a wasm-instance query reads the path from disk without the file-access check. If the file is not valid WebAssembly, Node or Deno puts the first four bytes in the error. This matters if the dev server is exposed on the network and those bytes are sensitive. Bun is not affected.",
+    "who": "If you expose a Vite dev server to the network and run it with Node or Deno.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T13:50:13.164036+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package vite to the patched release for the major line this project uses: 8.2.4, 8.3.3. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read vite's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-vfpm-58rq-9qcg."
 }

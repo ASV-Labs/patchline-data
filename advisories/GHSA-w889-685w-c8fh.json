@@ -119,11 +119,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pillow: Argument Injection in Ghostscript call, potentially leading into RCE",
-    "plain": "A critical-severity advisory affects pillow. Fixed in pillow 13.0.0. The source summary below has the details.",
-    "who": "Projects that install pillow from PyPI in an affected version range, directly or through another package.",
+    "headline": "Pillow can inject Ghostscript arguments from an EPS file path",
+    "plain": "When Pillow renders EPS, it passes the file path to Ghostscript with no check. A name that starts with a dash is read as an option. That injection can be chained into running commands, and the default safer mode does not block it.",
+    "who": "If you use Pillow to open EPS files through Ghostscript and the caller can set the filename.",
     "urgency": "patch-now",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T13:50:13.163248+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pillow to version 13.0.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pillow's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-w889-685w-c8fh."
 }

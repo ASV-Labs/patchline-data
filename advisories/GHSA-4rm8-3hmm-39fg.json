@@ -170,11 +170,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pillow: Reachable undefined behavior in native integer operations, potentially leading to…",
-    "plain": "A moderate-severity advisory affects pillow. Fixed in pillow 13.0.0. The source summary below has the details.",
-    "who": "Projects that install pillow from PyPI in an affected version range, directly or through another package.",
+    "headline": "Pillow text measurement can overflow on a crafted font",
+    "plain": "Pillow adds glyph advances and only guards against overflow in the positive direction. A font with a large negative advance, repeated enough times, can overflow a signed integer in native code. An app that measures text with that font can crash or compute a wrong width.",
+    "who": "If you use Pillow to measure text with a font the caller supplied.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T13:50:13.160599+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pillow to version 13.0.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pillow's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-4rm8-3hmm-39fg."
 }

@@ -119,11 +119,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS",
-    "plain": "A high-severity advisory affects pillow. Fixed in pillow 13.0.0. The source summary below has the details.",
-    "who": "Projects that install pillow from PyPI in an affected version range, directly or through another package.",
+    "headline": "Pillow keeps a rejected GIF size and can then allocate gigabytes",
+    "plain": "If seeking to a later GIF frame raises the too-large error, Pillow still stores the rejected dimensions. Later work sizes memory from those dimensions even though the pixel buffer is still the tiny first frame. An app that catches the error and keeps using the image can commit gigabytes or be killed.",
+    "who": "If you use Pillow to step through GIF frames and keep going after a too-large error.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T13:50:13.164556+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pillow to version 13.0.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pillow's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-65qm-jvmh-6pqg."
 }

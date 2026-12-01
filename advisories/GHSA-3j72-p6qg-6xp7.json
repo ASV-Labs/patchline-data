@@ -170,11 +170,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pillow: TarIO negative size field causes infinite CPU-spin loop",
-    "plain": "A high-severity advisory affects pillow. Fixed in pillow 13.0.0. The source summary below has the details.",
-    "who": "Projects that install pillow from PyPI in an affected version range, directly or through another package.",
+    "headline": "Pillow TarIO can spin forever on a negative tar size",
+    "plain": "TarIO does not check that a tar header size is positive. A negative size seeks backward onto the same header, so the search loop never ends and uses full CPU. An app that opens an image from a crafted tar this way can lose a worker until something outside stops it.",
+    "who": "If you use Pillow TarIO to read images out of tar files.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T13:50:13.160397+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pillow to version 13.0.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pillow's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-3j72-p6qg-6xp7."
 }

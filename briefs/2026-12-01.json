@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T13:50:13.194284+00:00",
+  "new_since": "2026-11-30T13:50:12.552570+00:00",
+  "quiet": false,
+  "new": [
+    "GHSA-ghv9-86vm-4v8m",
+    "GHSA-2rq8-3rm6-2w8f",
+    "GHSA-qhgm-jj2j-75wj",
+    "GHSA-mjj8-rxh9-q8f5"
+  ],
+  "top": "GHSA-ghv9-86vm-4v8m",
+  "hardening": "admin-routes",
+  "counts": {
+    "new_24h": 4,
+    "last_7d": 4,
+    "library": 331
+  }
+}
