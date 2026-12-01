@@ -120,11 +120,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Astro: Reflected/Stored XSS via unescaped / tag content in JSX/MDX rendering",
-    "plain": "A moderate-severity advisory affects astro. Fixed in astro 7.3.2. The source summary below has the details.",
-    "who": "Projects that install astro from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "Astro: dynamic script or style text can inject script",
+    "plain": "The astro package treated string children of script and style elements as safe HTML, including dynamic values passed through a JSX expression. An attacker-controlled value that contains a closing script or style tag can end the element and inject HTML and script. Other JSX contexts already escaped dynamic strings. Apps are exposed when query parameters, CMS fields, or similar data are placed directly in those elements, including in MDX.",
+    "who": "If you use Astro and put attacker-controlled data inside script or style elements in JSX or MDX.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.070607+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package astro to version 7.3.2 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read astro's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-98hj-9722-w3j8."
 }

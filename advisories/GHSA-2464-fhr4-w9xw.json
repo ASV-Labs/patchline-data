@@ -155,11 +155,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files a…",
-    "plain": "A critical-severity advisory affects next. Fixed in next 15.5.28 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install next from npm in an affected version range, directly or through another package.",
+    "headline": "Next.js: image optimization can run code when SVGs are used",
+    "plain": "A memory bug in an upstream library used by the next package for image optimization can lead to remote code execution when the app runs on glibc-based Linux and SVG files are used. The advisory describes this as unauthenticated. Apps that optimize images this way on that platform are exposed.",
+    "who": "If you use Next.js image optimization with SVG files on glibc-based Linux.",
     "urgency": "patch-now",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.072555+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package next to the patched release for the major line this project uses: 15.5.28, 16.4.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read next's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-2464-fhr4-w9xw."
 }

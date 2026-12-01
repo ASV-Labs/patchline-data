@@ -127,11 +127,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pillow PDF append accepts malformed shared page-tree DAG causing resource exhaustion",
-    "plain": "A high-severity advisory affects pillow. Fixed in pillow 13.0.0. The source summary below has the details.",
-    "who": "Projects that install pillow from PyPI in an affected version range, directly or through another package.",
+    "headline": "Pillow: a small malformed PDF can burn CPU on append",
+    "plain": "The pillow package's PDF append path expands a page tree without tracking repeated references. A compact malformed PDF can repeat the same child at each level, so a tiny file turns into thousands of page references and spends far more CPU than a normal file of the same depth. An attacker who can supply the existing PDF to an append save can cause that load before the save finishes.",
+    "who": "If you use pillow to append an image to a PDF that an attacker can supply.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.072195+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pillow to version 13.0.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pillow's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-mrfp-p49p-3hf2."
 }

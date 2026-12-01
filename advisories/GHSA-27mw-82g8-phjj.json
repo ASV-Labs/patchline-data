@@ -120,11 +120,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "SvelteKit : XSS via untrusted cache-control header in prerendered page",
-    "plain": "A low-severity advisory affects @sveltejs/kit. Fixed in @sveltejs/kit 3.0.0. The source summary below has the details.",
-    "who": "Projects that install @sveltejs/kit from npm in an affected version range, directly or through another package.",
+    "headline": "SvelteKit: untrusted cache headers can inject script on prerender",
+    "plain": "@sveltejs/kit inserts a cache-control header into a meta tag on prerendered pages without escaping it. If that value comes from an untrusted source, an attacker can break out of the attribute and inject HTML or script into the generated page. The injected script runs when someone visits the page.",
+    "who": "If you use @sveltejs/kit to prerender pages and set a cache-control header from an untrusted source.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.070020+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package @sveltejs/kit to version 3.0.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @sveltejs/kit's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-27mw-82g8-phjj."
 }

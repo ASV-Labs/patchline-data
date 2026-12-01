@@ -1,0 +1,181 @@
+{
+  "id": "GHSA-qhgm-jj2j-75wj",
+  "osv_id": "GHSA-qhgm-jj2j-75wj",
+  "aliases": [
+    "CVE-2026-139996"
+  ],
+  "cves": [
+    "CVE-2026-139996"
+  ],
+  "feed_summary": "React Router: Prototype Pollution via Vendored turbo-stream Deserializer",
+  "feed_details": "A prototype pollution vulnerability in React Router’s data deserialization may allow attacker-controlled serialized data to interfere with application behavior, potentially compromising application integrity or availability.\n\n**Affected Modes:** Framework.\n\nExploitation requires attacker influence over serialized data processed by the affected decoder.",
+  "published": "2026-12-01T02:36:18Z",
+  "modified": "2026-12-01T02:45:04.346367085Z",
+  "severity": "HIGH",
+  "severity_source": "feed (GHSA-qhgm-jj2j-75wj)",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "react-router",
+      "layer": "framework",
+      "introduced": [
+        "7.0.0"
+      ],
+      "fixed": [
+        "7.18.5"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/react-router"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "react-router",
+      "layer": "framework",
+      "introduced": [
+        "8.0.0"
+      ],
+      "fixed": [
+        "8.5.1"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/react-router"
+    }
+  ],
+  "versions": [
+    "7.0.0",
+    "7.18.5",
+    "8.0.0",
+    "8.5.1"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/security/advisories/GHSA-qhgm-jj2j-75wj"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139996"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/commit/18e1fbd1f5323ec39f18a6de74ba15465d46f164"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/commit/d7223c082799207b07d0f4ac5c4b1cb2eb763fb4"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/remix-run/react-router"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/blob/main/CHANGELOG.md#v851"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/blob/v7/CHANGELOG.md#v7185"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/releases/tag/react-router@7.18.5"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-qhgm-jj2j-75wj",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-qhgm-jj2j-75wj": {
+      "osv_id": "GHSA-qhgm-jj2j-75wj",
+      "aliases": [
+        "CVE-2026-139996"
+      ],
+      "summary": "React Router: Prototype Pollution via Vendored turbo-stream Deserializer",
+      "details": "A prototype pollution vulnerability in React Router’s data deserialization may allow attacker-controlled serialized data to interfere with application behavior, potentially compromising application integrity or availability.\n\n**Affected Modes:** Framework.\n\nExploitation requires attacker influence over serialized data processed by the affected decoder.",
+      "published": "2026-12-01T02:36:18Z",
+      "modified": "2026-12-01T02:45:04.346367085Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "react-router",
+          "layer": "framework",
+          "introduced": [
+            "7.0.0"
+          ],
+          "fixed": [
+            "7.18.5"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/react-router"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "react-router",
+          "layer": "framework",
+          "introduced": [
+            "8.0.0"
+          ],
+          "fixed": [
+            "8.5.1"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/react-router"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/security/advisories/GHSA-qhgm-jj2j-75wj"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139996"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/commit/18e1fbd1f5323ec39f18a6de74ba15465d46f164"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/commit/d7223c082799207b07d0f4ac5c4b1cb2eb763fb4"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/remix-run/react-router"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/blob/main/CHANGELOG.md#v851"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/blob/v7/CHANGELOG.md#v7185"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/releases/tag/react-router@7.18.5"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-01T07:30:15.562101+00:00",
+  "copy": {
+    "headline": "react-router: attacker data can pollute object prototypes",
+    "plain": "A bug in React Router's data decoder can let attacker-controlled serialized data change shared object prototypes. That can interfere with application behavior and hurt integrity or availability. The attacker needs influence over the serialized data the decoder processes. Framework mode is the affected mode.",
+    "who": "If you use react-router in Framework mode and the decoder processes serialized data an attacker can influence.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.069275+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package react-router to the patched release for the major line this project uses: 7.18.5, 8.5.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read react-router's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-qhgm-jj2j-75wj."
+}

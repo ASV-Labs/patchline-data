@@ -120,11 +120,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "SvelteKit: URL redirection to untrusted site via enhanced form submission",
-    "plain": "A low-severity advisory affects @sveltejs/kit. Fixed in @sveltejs/kit 3.0.0. The source summary below has the details.",
-    "who": "Projects that install @sveltejs/kit from npm in an affected version range, directly or through another package.",
+    "headline": "SvelteKit: enhanced forms can redirect visitors off-site",
+    "plain": "Applications using @sveltejs/kit enhanced form actions on routes that accept paths beginning with a double slash, such as catch-all routes, can send the browser to an untrusted site. The action path can turn into a protocol-relative URL. A visitor who submits the form may leave the app origin.",
+    "who": "If you use @sveltejs/kit enhanced form actions on routes that accept paths beginning with a double slash.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.069658+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package @sveltejs/kit to version 3.0.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @sveltejs/kit's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-pfhg-q3qv-9q6r."
 }

@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Astro: Arbitrary CSS injection in Astro View Transitions",
-    "plain": "A low-severity advisory affects astro. Fixed in astro 7.3.3. The source summary below has the details.",
-    "who": "Projects that install astro from npm in an affected version range, directly or through another package.",
+    "headline": "Astro: untrusted animation values can inject extra CSS",
+    "plain": "The astro package's server-side view-transition stylesheet did not keep string animation properties inside their CSS declarations. If an app passes attacker-controlled data into a value such as duration, delimiters can close the rule and add extra CSS to the page. The injected content stays inside the style element and cannot add HTML or script. Apps that use only static or trusted transition values are not affected.",
+    "who": "If you use Astro view transitions and pass untrusted or request-derived data into an animation property.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.070806+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package astro to version 7.3.3 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read astro's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-mpr7-6m5w-76rw."
 }

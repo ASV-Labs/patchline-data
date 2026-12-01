@@ -1,0 +1,181 @@
+{
+  "id": "GHSA-2rq8-3rm6-2w8f",
+  "osv_id": "GHSA-2rq8-3rm6-2w8f",
+  "aliases": [
+    "CVE-2026-139995"
+  ],
+  "cves": [
+    "CVE-2026-139995"
+  ],
+  "feed_summary": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
+  "feed_details": "React Router applications performing server-side route discovery may consume excessive server resources when processing specially crafted requests, potentially resulting in denial of service.\n\n**Affected Modes:** Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nIn Framework Mode, exposure requires server-side rendering with lazy route discovery enabled. In the RSC modes, affected processing can also occur when handling RSC data requests.",
+  "published": "2026-12-01T02:39:03Z",
+  "modified": "2026-12-01T03:00:03.844980580Z",
+  "severity": "HIGH",
+  "severity_source": "feed (GHSA-2rq8-3rm6-2w8f)",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "react-router",
+      "layer": "framework",
+      "introduced": [
+        "7.0.0"
+      ],
+      "fixed": [
+        "7.18.5"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/react-router"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "react-router",
+      "layer": "framework",
+      "introduced": [
+        "8.0.0"
+      ],
+      "fixed": [
+        "8.5.1"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/react-router"
+    }
+  ],
+  "versions": [
+    "7.0.0",
+    "7.18.5",
+    "8.0.0",
+    "8.5.1"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/security/advisories/GHSA-2rq8-3rm6-2w8f"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/pull/15703"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/pull/15704"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/commit/393d7c13de73ad062d999b849f79cc2b3a36821c"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/commit/707925e46113299f21c82dc1ca01b9fb66d0f53f"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/remix-run/react-router"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/blob/main/CHANGELOG.md#v851"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/blob/v7/CHANGELOG.md#v7185"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-2rq8-3rm6-2w8f",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-2rq8-3rm6-2w8f": {
+      "osv_id": "GHSA-2rq8-3rm6-2w8f",
+      "aliases": [
+        "CVE-2026-139995"
+      ],
+      "summary": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
+      "details": "React Router applications performing server-side route discovery may consume excessive server resources when processing specially crafted requests, potentially resulting in denial of service.\n\n**Affected Modes:** Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nIn Framework Mode, exposure requires server-side rendering with lazy route discovery enabled. In the RSC modes, affected processing can also occur when handling RSC data requests.",
+      "published": "2026-12-01T02:39:03Z",
+      "modified": "2026-12-01T03:00:03.844980580Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "react-router",
+          "layer": "framework",
+          "introduced": [
+            "7.0.0"
+          ],
+          "fixed": [
+            "7.18.5"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/react-router"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "react-router",
+          "layer": "framework",
+          "introduced": [
+            "8.0.0"
+          ],
+          "fixed": [
+            "8.5.1"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/react-router"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/security/advisories/GHSA-2rq8-3rm6-2w8f"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/pull/15703"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/pull/15704"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/commit/393d7c13de73ad062d999b849f79cc2b3a36821c"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/commit/707925e46113299f21c82dc1ca01b9fb66d0f53f"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/remix-run/react-router"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/blob/main/CHANGELOG.md#v851"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/blob/v7/CHANGELOG.md#v7185"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-01T07:30:15.562101+00:00",
+  "copy": {
+    "headline": "react-router: crafted requests can exhaust the server during SSR",
+    "plain": "React Router apps that discover routes on the server can burn excessive resources on a specially crafted request, which can deny service. Framework mode is exposed when server rendering and lazy route discovery are enabled. Unstable RSC data and RSC framework modes can also be hit while handling RSC data requests.",
+    "who": "If you use react-router with server-side rendering and lazy route discovery, or with unstable RSC data or RSC framework modes.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.069070+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package react-router to the patched release for the major line this project uses: 7.18.5, 8.5.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read react-router's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-2rq8-3rm6-2w8f."
+}

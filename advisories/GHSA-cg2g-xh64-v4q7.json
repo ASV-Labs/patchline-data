@@ -117,11 +117,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "DOMPurify SAFEFORTEMPLATES bypass: split template expressions survive in attached shadow…",
-    "plain": "A low-severity advisory affects dompurify. Fixed in dompurify 3.4.17. The source summary below has the details.",
-    "who": "Projects that install dompurify from npm in an affected version range, directly or through another package.",
+    "headline": "DOMPurify: template expressions can survive inside shadow roots",
+    "plain": "When the dompurify package is set to neutralize template expressions and to return a live DOM, those expressions can remain in the text of an attached shadow root. An attacker who can supply a DOM node carrying a shadow root can split an expression across text nodes. After disallowed elements are removed, the pieces sit next to each other and can form an expression a downstream template engine will evaluate.",
+    "who": "If you use dompurify with template-expression stripping and a DOM-returning or in-place mode, and the input can carry a shadow root.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.071147+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package dompurify to version 3.4.17 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read dompurify's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-cg2g-xh64-v4q7."
 }

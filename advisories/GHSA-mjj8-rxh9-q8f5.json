@@ -1,0 +1,181 @@
+{
+  "id": "GHSA-mjj8-rxh9-q8f5",
+  "osv_id": "GHSA-mjj8-rxh9-q8f5",
+  "aliases": [
+    "CVE-2026-139994"
+  ],
+  "cves": [
+    "CVE-2026-139994"
+  ],
+  "feed_summary": "React Router: Cross-site Scripting due to escapeHtml use in meta refresh HTML attributes",
+  "feed_details": "React Router’s unstable React Server Components support contains a cross-site scripting vulnerability when rendering redirects containing untrusted input, potentially allowing JavaScript execution in the application’s origin.\n\n**Affected Modes:** RSC Data (unstable) and RSC Framework (unstable).\n\nExploitation requires an application to use attacker-controlled input as a redirect destination during server-side HTML rendering.",
+  "published": "2026-12-01T02:31:25Z",
+  "modified": "2026-12-01T02:45:04.351410782Z",
+  "severity": "MODERATE",
+  "severity_source": "feed (GHSA-mjj8-rxh9-q8f5)",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:N/I:L/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "react-router",
+      "layer": "framework",
+      "introduced": [
+        "8.0.0"
+      ],
+      "fixed": [
+        "8.4.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/react-router"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "react-router",
+      "layer": "framework",
+      "introduced": [
+        "7.11.0"
+      ],
+      "fixed": [
+        "7.18.4"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/react-router"
+    }
+  ],
+  "versions": [
+    "7.11.0",
+    "7.18.4",
+    "8.0.0",
+    "8.4.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/security/advisories/GHSA-mjj8-rxh9-q8f5"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139994"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/pull/15491"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/pull/15492"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/commit/c58d7152420614d6879db851aa1c74f826ddd573"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/commit/e0c6b5bce96f249a71b1fc395000c6b2742c57d7"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/remix-run/react-router"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/remix-run/react-router/blob/main/CHANGELOG.md#v840"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-mjj8-rxh9-q8f5",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-mjj8-rxh9-q8f5": {
+      "osv_id": "GHSA-mjj8-rxh9-q8f5",
+      "aliases": [
+        "CVE-2026-139994"
+      ],
+      "summary": "React Router: Cross-site Scripting due to escapeHtml use in meta refresh HTML attributes",
+      "details": "React Router’s unstable React Server Components support contains a cross-site scripting vulnerability when rendering redirects containing untrusted input, potentially allowing JavaScript execution in the application’s origin.\n\n**Affected Modes:** RSC Data (unstable) and RSC Framework (unstable).\n\nExploitation requires an application to use attacker-controlled input as a redirect destination during server-side HTML rendering.",
+      "published": "2026-12-01T02:31:25Z",
+      "modified": "2026-12-01T02:45:04.351410782Z",
+      "severity": "MODERATE",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:N/I:L/A:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "react-router",
+          "layer": "framework",
+          "introduced": [
+            "8.0.0"
+          ],
+          "fixed": [
+            "8.4.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/react-router"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "react-router",
+          "layer": "framework",
+          "introduced": [
+            "7.11.0"
+          ],
+          "fixed": [
+            "7.18.4"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/react-router"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/security/advisories/GHSA-mjj8-rxh9-q8f5"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139994"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/pull/15491"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/pull/15492"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/commit/c58d7152420614d6879db851aa1c74f826ddd573"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/commit/e0c6b5bce96f249a71b1fc395000c6b2742c57d7"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/remix-run/react-router"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/remix-run/react-router/blob/main/CHANGELOG.md#v840"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-01T07:30:15.562101+00:00",
+  "copy": {
+    "headline": "react-router: untrusted redirect targets can inject script",
+    "plain": "React Router's unstable React Server Components support can inject script when it renders a redirect whose destination comes from untrusted input. The script runs in the application's own origin. This applies only to unstable RSC data and RSC framework modes, and only during server HTML rendering.",
+    "who": "If you use react-router's unstable RSC data or RSC framework modes and put untrusted input in a redirect destination.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.069470+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package react-router to the patched release for the major line this project uses: 7.18.4, 8.4.0. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read react-router's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-mjj8-rxh9-q8f5."
+}

@@ -119,11 +119,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pillow: Heap buffer overflow in tiffWriteProc when saving TIFF to BytesIO",
-    "plain": "A critical-severity advisory affects pillow. Fixed in pillow 13.0.0. The source summary below has the details.",
-    "who": "Projects that install pillow from PyPI in an affected version range, directly or through another package.",
+    "headline": "Pillow: saving TIFF in memory can overflow the heap",
+    "plain": "The pillow package can write attacker-chosen data past the end of a heap buffer when it saves a TIFF to an in-memory destination rather than a file. The same path can also copy leftover process memory into the saved file. Anyone who can supply an image to a service that opens it and re-saves it as TIFF this way can trigger this with default settings. The reproducer crashes the process; code execution is not demonstrated, but the overflow could be developed further.",
+    "who": "If you use pillow to open an uploaded image and save it as TIFF to an in-memory buffer.",
     "urgency": "patch-now",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.073517+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pillow to version 13.0.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pillow's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-332p-7hrc-92wf."
 }

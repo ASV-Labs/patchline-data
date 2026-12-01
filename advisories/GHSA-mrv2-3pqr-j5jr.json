@@ -112,11 +112,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "DOMPurify INPLACE: hook that removes a parent or sibling leaves the detached subtree's ev…",
-    "plain": "A low-severity advisory affects dompurify. Fixed in dompurify 3.4.17. The source summary below has the details.",
-    "who": "Projects that install dompurify from npm in an affected version range, directly or through another package.",
+    "headline": "DOMPurify: a hook removing another node can leave handlers live",
+    "plain": "In the dompurify package's in-place mode, a hook that removes a parent or an unvisited sibling leaves that subtree unwalked and not neutralized. Event handlers in the detached subtree stay armed. An image error handler that was already loading can still fire after sanitizing returns. An earlier fix only covered a hook that removes the node it was called for.",
+    "who": "If you use dompurify in-place mode with a hook that removes a parent or sibling of the current node.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.071349+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package dompurify to version 3.4.17 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read dompurify's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-mrv2-3pqr-j5jr."
 }

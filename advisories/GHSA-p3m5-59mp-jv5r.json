@@ -137,11 +137,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Next.js: Denial of Service in App Router using Server Actions",
-    "plain": "A high-severity advisory affects next. Fixed in next 15.5.28 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install next from npm in an affected version range, directly or through another package.",
+    "headline": "Next.js: crafted Server Action requests can stall the process",
+    "plain": "Crafted requests to an App Router app using the next package, if it has at least one Server Action, can drive CPU high enough to block further requests in the same process. Apps that use the Pages Router are not affected. Apps that do not use Server Actions are not affected.",
+    "who": "If you use Next.js App Router with at least one Server Action.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.072726+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package next to the patched release for the major line this project uses: 15.5.28, 16.4.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read next's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-p3m5-59mp-jv5r."
 }

@@ -117,11 +117,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "next.js cache leak across root param values in nested 'use cache' functions",
-    "plain": "A moderate-severity advisory affects next. Fixed in next 16.3.8. The source summary below has the details.",
-    "who": "Projects that install next from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "Next.js: nested use cache can serve the wrong root param",
+    "plain": "With Cache Components enabled in the next package, a use cache function that calls another use cache function reading a root param can be keyed incorrectly. The outer entry is written once and reused for every root param value, so content for one value can be served for another. This can happen for prerendered or dynamic pages, and shared cache headers can spread it further. The value that leaks is whichever call wrote the entry first, not one an attacker picks.",
+    "who": "If you use Next.js with Cache Components and nested use cache functions that read a root param.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.071765+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package next to version 16.3.8 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read next's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-h694-7cp9-m8p3."
 }

@@ -177,11 +177,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pillow: Arrow export leaks stale heap memory when PILLOWALIGNMENT 1",
-    "plain": "A moderate-severity advisory affects pillow. Fixed in pillow 13.0.0. The source summary below has the details.",
-    "who": "Projects that install pillow from PyPI in an affected version range, directly or through another package.",
+    "headline": "Pillow: Arrow export can leak leftover process memory",
+    "plain": "When the pillow package's alignment setting is above 1, exporting an image to Arrow can include uninitialized heap bytes mixed with the pixel data. Those bytes can include pixels from images the process freed earlier. The export treats padding, and a few bytes before the first row, as if they were tightly packed pixels. Whether a leak appears can depend on the allocator.",
+    "who": "If you use pillow to export images to Arrow while alignment is set above 1.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.073108+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pillow to version 13.0.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pillow's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-654x-cwwv-5j9c."
 }

@@ -141,11 +141,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "fastify is vulnerable to header validation bypass via case-sensitive propertyNames",
-    "plain": "A low-severity advisory affects fastify. Fixed in fastify 5.12.6. The source summary below has the details.",
-    "who": "Projects that install fastify from npm in an affected version range, directly or through another package.",
+    "headline": "fastify: a forbidden header can slip past a name check",
+    "plain": "Fastify lowercases request header names, but that step missed names stored inside a propertyNames enum or const. A deny list or allow list written in the usual header case never matches the lowercased request, so a forbidden header can reach the handler. The same rule written in lowercase still works. Apps that constrain header names this way do not get the check they expect.",
+    "who": "If you use fastify and constrain request header names with a propertyNames deny list or allow list.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-01T07:50:13.070402+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package fastify to version 5.12.6 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read fastify's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-389g-gv7q-r4x8."
 }
