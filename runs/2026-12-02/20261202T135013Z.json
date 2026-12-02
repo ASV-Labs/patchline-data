@@ -1,0 +1,73 @@
+{
+  "run_id": "20261202T135013Z",
+  "label": "scheduled",
+  "started": "2026-12-02T13:50:13.682343+00:00",
+  "date_pt": "2026-12-02",
+  "written": [
+    "GHSA-vmxc-h2x2-jmf3",
+    "GHSA-3w37-wq28-93x7",
+    "GHSA-4jqv-mc3x-m676",
+    "GHSA-39w2-rjm5-chcv",
+    "GHSA-f87g-xv8r-7p7x",
+    "GHSA-mcj8-r9mp-w47p",
+    "GHSA-cjq9-62q9-8jv4",
+    "PYSEC-2026-4319",
+    "GHSA-wq5f-xc86-pv6w",
+    "GHSA-935w-9g4m-p28p",
+    "GHSA-g6x2-hccm-hh4m",
+    "GHSA-v4x9-3549-crwv",
+    "GHSA-vp6j-j7w5-5xjj",
+    "GHSA-qx36-8mw2-4r3x",
+    "GHSA-6688-9rhm-gjv2",
+    "GHSA-x6mc-67gf-chw4",
+    "GHSA-58v5-2m8f-94pr",
+    "GHSA-ph72-cqr5-qpp7",
+    "GHSA-2823-qmq8-rwvj",
+    "GHSA-238p-pmpm-9mq7",
+    "GHSA-8fvv-fgr5-f8ch",
+    "GHSA-5fj9-pfhr-6j48",
+    "GHSA-85xf-c7hm-whqw"
+  ],
+  "rejected": [
+    {
+      "id": "GHSA-6qxp-vccf-f47h",
+      "reason": "headline/plain never names the affected package",
+      "text": {
+        "headline": "MCP SDK can send OAuth secrets to a server-chosen authorization host",
+        "plain": "The modelcontextprotocol SDK OAuth client let the MCP server decide which authorization server received the client's credentials. Credentials were not tied to the server they belong to. A malicious or compromised MCP server can receive a st",
+        "who": "If you use the modelcontextprotocol SDK OAuth client over HTTP and may connect to an MCP server you do not fully trust while holding credentials. MCP servers built with the SDK, and stdio clients, are not affected."
+      }
+    }
+  ],
+  "notes": [],
+  "model": {
+    "status": "read",
+    "output_file": "2026-12-02_05-40-57.md"
+  },
+  "collect": {
+    "feeds": {
+      "cisa_kev": {
+        "ok": true,
+        "count": 1810
+      },
+      "osv": {
+        "ok": true,
+        "ids": 2624
+      }
+    },
+    "new": 0,
+    "updated": 0,
+    "errors": 0,
+    "finished": "2026-12-02T13:30:20.139281+00:00"
+  },
+  "asked": 24,
+  "writer": "patchline-agent (Hermes)",
+  "brief": {
+    "date": "2026-12-02",
+    "quiet": false,
+    "new": 25,
+    "email": "requested"
+  },
+  "finished": "2026-12-02T13:50:13.734346+00:00",
+  "library": 356
+}

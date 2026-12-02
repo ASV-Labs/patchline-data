@@ -191,11 +191,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Werkzeug safejoin() allows Windows special device names",
-    "plain": "A moderate-severity advisory affects werkzeug. Fixed in werkzeug 3.1.9. The source summary below has the details.",
-    "who": "Projects that install werkzeug from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "Werkzeug can hang file reads on Windows special device names",
+    "plain": "Werkzeug's safe path join still accepts Windows special device names when they have an empty alternate-data-stream marker. On Windows with NTFS, a requested path ending in such a name can open and then hang forever while it is read. That can stall the process serving the file.",
+    "who": "If you use Werkzeug to serve files from user-specified paths on Windows with NTFS.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T13:50:13.700761+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package werkzeug to version 3.1.9 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read werkzeug's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-g6x2-hccm-hh4m."
 }

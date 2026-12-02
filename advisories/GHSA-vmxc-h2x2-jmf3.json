@@ -239,11 +239,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pydantic AI: SSRF cloud-metadata blocklist bypass via IPv6 zone identifiers",
-    "plain": "A moderate-severity advisory affects pydantic-ai. Fixed in pydantic-ai 1.107.6 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install pydantic-ai from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "pydantic-ai can leak cloud IAM credentials via an IPv6 zone bypass",
+    "plain": "If an app allows local network addresses, pydantic-ai's cloud-metadata blocklist can miss an address that adds an IPv6 zone identifier. The host ignores that suffix and still sends the request to the metadata service. That can expose short-term cloud IAM credentials.",
+    "who": "If you use pydantic-ai and allow local addresses, such as a file download that permits local access or a web fetch tool that allows local addresses.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T13:50:13.698099+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pydantic-ai to the patched release for the major line this project uses: 1.107.6, 2.44.0. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pydantic-ai's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-vmxc-h2x2-jmf3."
 }

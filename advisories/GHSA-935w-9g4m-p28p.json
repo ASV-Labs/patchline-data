@@ -191,11 +191,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vLLM: Harmony tool continuations drop cachesalt — restoring a cross-tenant prefix-cache m…",
-    "plain": "A low-severity advisory affects vllm. Fixed in vllm 0.30.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
+    "headline": "vLLM tool turns can reveal whether another tenant's prompt was cached",
+    "plain": "On the vLLM Harmony responses path, the first turn keeps the caller's cache salt, but tool-continuation turns are resubmitted without it. Those prefixes are cached in the shared unsalted cache. Another tenant who can guess the post-tool history can read cached-token counts and learn whether that prompt was already cached.",
+    "who": "If you serve vLLM on the Harmony responses path with built-in or MCP tools and rely on cache salt to isolate tenants.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T13:50:13.700567+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.30.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-935w-9g4m-p28p."
 }

@@ -106,11 +106,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vllm: high advisory",
-    "plain": "A high-severity advisory affects vllm. Fixed in vllm 0.30.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "vLLM can exhaust memory by labeling metrics with fake methods",
+    "plain": "vLLM's Rust frontend records the raw HTTP method as a metrics label for requests that reach registered routes. An unauthenticated caller can send unique method tokens to routes such as tokenize. Each new token permanently adds metric series, growing memory and the metrics response until the service or monitoring path is exhausted.",
+    "who": "If you run vLLM with the Rust frontend and expose routes that record HTTP metrics.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-02T13:50:13.703313+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.30.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-5fj9-pfhr-6j48."
 }

@@ -120,11 +120,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "sharp : Vulnerability in librsvg dependency CVE-2026-96889",
-    "plain": "A high-severity advisory affects sharp. Fixed in sharp 0.35.5. The source summary below has the details.",
-    "who": "Projects that install sharp from npm in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "sharp can allow remote code execution via a librsvg memory bug",
+    "plain": "A memory bug in librsvg, which sharp ships, can lead to remote code execution on glibc-based Linux when certain runtime conditions apply. Apps that decode SVG images through sharp are exposed. The outcome depends on those runtime conditions.",
+    "who": "If you use sharp to decode SVG images on Linux, including through sharp's prebuilt binaries.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-02T13:50:13.700382+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package sharp to version 0.35.5 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read sharp's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-wq5f-xc86-pv6w."
 }

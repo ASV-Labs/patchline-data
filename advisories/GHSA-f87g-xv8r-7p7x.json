@@ -117,11 +117,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Next.js has information disclosure in App Router metadata image routes via dynamicParams…",
-    "plain": "A moderate-severity advisory affects next. Fixed in next 16.3.8. The source summary below has the details.",
-    "who": "Projects that install next from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "Next.js metadata image routes ignore excluded dynamic segments",
+    "plain": "In Next.js App Router apps built with webpack, metadata image routes such as opengraph-image and twitter-image ignore the dynamicParams setting. An attacker can request metadata images for dynamic segments that were deliberately excluded from static generation.",
+    "who": "If you use the Next.js App Router with webpack and metadata image routes on dynamic segments you meant to exclude.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T13:50:13.699476+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package next to version 16.3.8 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read next's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-f87g-xv8r-7p7x."
 }

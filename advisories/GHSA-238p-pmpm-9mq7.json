@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "KaTeX: Existing prototype pollution can bypass trust restrictions",
-    "plain": "A low-severity advisory affects katex. Fixed in katex 0.18.2. The source summary below has the details.",
-    "who": "Projects that install katex from npm in an affected version range, directly or through another package.",
+    "headline": "KaTeX can treat a polluted prototype as trusted rendering",
+    "plain": "KaTeX does not create prototype pollution, but if the object prototype is already polluted it may treat inherited properties as renderer options. An inherited trust value is handled as if trusted rendering were turned on. Attacker-controlled math can then produce click-based script links or load chosen external resources, if the page inserts the output without a separate sanitizer.",
+    "who": "If you insert KaTeX output into a web page and another bug already allows prototype pollution.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T13:50:13.702960+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package katex to version 0.18.2 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read katex's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-238p-pmpm-9mq7."
 }

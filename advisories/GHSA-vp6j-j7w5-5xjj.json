@@ -206,11 +206,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "PyMongo: PYTHON-5986 Host injection in PyMongo connection string parsing via percent-enco…",
-    "plain": "A high-severity advisory affects pymongo. Fixed in pymongo 4.18.2. The source summary below has the details.",
-    "who": "Projects that install pymongo from PyPI in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "PyMongo can inject an attacker host through a connection string",
+    "plain": "PyMongo decoded the whole host section of a connection string before splitting it into host and port entries. A percent-encoded comma or colon in a hostname becomes a real delimiter and adds an attacker-chosen server. The client may then authenticate against that server, exposing credentials, or send operations to it.",
+    "who": "If you use PyMongo and place untrusted input, such as a tenant name or hostname fragment, into a MongoDB connection string.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-02T13:50:13.701292+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pymongo to version 4.18.2 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pymongo's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-vp6j-j7w5-5xjj."
 }

@@ -187,11 +187,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vLLM: Scale-out disaggregated multimodal transport trusts caller-supplied features",
-    "plain": "A moderate-severity advisory affects vllm. Fixed in vllm 0.30.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "vLLM scale-out generate route trusts caller-supplied features",
+    "plain": "vLLM's scale-out transport splits a multimodal request into a render step and a generate step. The generate route accepts caller-supplied feature data and forwards it as if the trusted renderer produced it, with no check against the active model. An authenticated caller can crash the shared engine, and forged fields can also cause silent cross-request encoding effects.",
+    "who": "If you run vLLM with disaggregated scale-out multimodal transport and authenticated callers can reach the generate route.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T13:50:13.702436+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.30.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-ph72-cqr5-qpp7."
 }

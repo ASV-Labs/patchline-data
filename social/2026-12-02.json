@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-02",
+  "text": "MCP TypeScript SDK OAuth clients can send stored refresh tokens and client secrets to a server chosen by the MCP server, with no user prompt. First item today if you connect to servers you do not fully trust.",
+  "link": "https://patchline.asv-labs.com/today?utm_source=social&utm_medium=agent",
+  "source": "agent",
+  "status": "draft"
+}

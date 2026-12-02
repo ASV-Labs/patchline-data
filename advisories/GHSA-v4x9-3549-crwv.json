@@ -199,11 +199,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "PyMongo: PYTHON-5996 Heap out-of-bounds write via signed size overflow in BSON document e…",
-    "plain": "A high-severity advisory affects pymongo. Fixed in pymongo 4.18.2. The source summary below has the details.",
-    "who": "Projects that install pymongo from PyPI in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "PyMongo can write past a buffer while encoding a huge document",
+    "plain": "Size arithmetic in PyMongo's bundled BSON encoder uses a signed 32-bit type, and the overflow check is not reliable. Someone who can place a very large value into data the app encodes may cause a write outside an allocated buffer in the app process. What happens next depends on how the native extension was built.",
+    "who": "If you use PyMongo and encode documents that include unusually large caller-supplied values.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-02T13:50:13.700957+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pymongo to version 4.18.2 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pymongo's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-v4x9-3549-crwv."
 }

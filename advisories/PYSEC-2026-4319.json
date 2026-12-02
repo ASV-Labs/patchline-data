@@ -128,11 +128,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vllm: low advisory",
-    "plain": "A low-severity advisory affects vllm. Fixed in vllm 0.32.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "vLLM penalty handler can be crashed by a remote caller",
+    "plain": "A flaw in vLLM's penalty handler can be triggered by a remote attacker and cause a denial of service. A public exploit has been released and may be used. The project was informed early and had not responded at the time of the report.",
+    "who": "If you run vLLM and remote callers can reach the penalty handler.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T13:50:13.700112+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.32.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: PYSEC-2026-4319."
 }
