@@ -1,0 +1,124 @@
+{
+  "id": "GHSA-wpwg-r92p-fjjh",
+  "osv_id": "GHSA-wpwg-r92p-fjjh",
+  "aliases": [
+    "CVE-2026-140234"
+  ],
+  "cves": [
+    "CVE-2026-140234"
+  ],
+  "feed_summary": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
+  "feed_details": "### Summary\n\nNames are cut at the first NUL with `.replace(/\\0.*/, '')`. Without the `s` flag, `.` doesn't match `\\n`, `\\r`, U+2028 or U+2029. If one of these follows the NUL, only part of the name is removed, and the NUL remains. The GHSA-gvwx-54wh-qm9j fix (7.5.17, commit 7a635c2) added this regex for PAX values on the assumption that PAX lines can't contain line terminators. The same regex is also used for ustar names and for GNU long-name/long-link data.\n\n\n### Details\n\n| # | Location | Default options |\n|---|---|---|\n| VULN-006 | `src/header.ts:358` (ustar names); `src/parse.ts:390` (GNU `L`), `:397` (GNU `K`, same regex, not tested separately) | Yes (crash in async `x`); `strip` for the differential |\n| VULN-021 | `src/pax.ts:179` (the GHSA-gvwx fix site): CR, U+2028 and U+2029 still end the match | Yes (crash); `strip` for the differential |\n\n\n### Proof of concept\n\n`exploit_tests/test_vuln_006_*` and `_021_`. Each runs a control and an attack against the unmodified 7.5.22 build, with output recorded in `exploit_tests/evidence/`. All were run on macOS.\n\n\n### Impact\n\nIn async extraction, a name that still contains a NUL reaches `fs` and throws, which crashes a process that doesn't catch it (the outcome GHSA-gvwx-54wh-qm9j addressed). With `strip`, the surviving characters make node-tar's view of the name differ from other tools'.",
+  "published": "2026-12-02T01:45:20Z",
+  "modified": "2026-12-02T02:00:05.507557448Z",
+  "severity": "HIGH",
+  "severity_source": "feed (GHSA-wpwg-r92p-fjjh)",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "tar",
+      "layer": "build-and-tooling",
+      "introduced": [],
+      "fixed": [
+        "8.0.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/tar"
+    }
+  ],
+  "versions": [
+    "8.0.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-wpwg-r92p-fjjh"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140234"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/isaacs/node-tar"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-wpwg-r92p-fjjh",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-wpwg-r92p-fjjh": {
+      "osv_id": "GHSA-wpwg-r92p-fjjh",
+      "aliases": [
+        "CVE-2026-140234"
+      ],
+      "summary": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
+      "details": "### Summary\n\nNames are cut at the first NUL with `.replace(/\\0.*/, '')`. Without the `s` flag, `.` doesn't match `\\n`, `\\r`, U+2028 or U+2029. If one of these follows the NUL, only part of the name is removed, and the NUL remains. The GHSA-gvwx-54wh-qm9j fix (7.5.17, commit 7a635c2) added this regex for PAX values on the assumption that PAX lines can't contain line terminators. The same regex is also used for ustar names and for GNU long-name/long-link data.\n\n\n### Details\n\n| # | Location | Default options |\n|---|---|---|\n| VULN-006 | `src/header.ts:358` (ustar names); `src/parse.ts:390` (GNU `L`), `:397` (GNU `K`, same regex, not tested separately) | Yes (crash in async `x`); `strip` for the differential |\n| VULN-021 | `src/pax.ts:179` (the GHSA-gvwx fix site): CR, U+2028 and U+2029 still end the match | Yes (crash); `strip` for the differential |\n\n\n### Proof of concept\n\n`exploit_tests/test_vuln_006_*` and `_021_`. Each runs a control and an attack against the unmodified 7.5.22 build, with output recorded in `exploit_tests/evidence/`. All were run on macOS.\n\n\n### Impact\n\nIn async extraction, a name that still contains a NUL reaches `fs` and throws, which crashes a process that doesn't catch it (the outcome GHSA-gvwx-54wh-qm9j addressed). With `strip`, the surviving characters make node-tar's view of the name differ from other tools'.",
+      "published": "2026-12-02T01:45:20Z",
+      "modified": "2026-12-02T02:00:05.507557448Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "tar",
+          "layer": "build-and-tooling",
+          "introduced": [],
+          "fixed": [
+            "8.0.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/tar"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-wpwg-r92p-fjjh"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140234"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/isaacs/node-tar"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-02T07:30:16.008467+00:00",
+  "copy": {
+    "headline": "tar can crash extraction or keep a NUL inside an entry name",
+    "plain": "The tar package cuts an entry name at the first NUL byte, but that cut can miss line-ending characters that follow the byte, so the NUL remains. Async extraction then throws when the name reaches the filesystem layer, which can crash a process that does not catch it. With strip on, tar's view of the name can differ from other tools. An app that unpacks a crafted archive can stop, or act on the wrong name.",
+    "who": "If you use tar to list or extract archives, including through a tool that unpacks them for you.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T07:50:13.568021+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package tar to version 8.0.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read tar's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-wpwg-r92p-fjjh."
+}

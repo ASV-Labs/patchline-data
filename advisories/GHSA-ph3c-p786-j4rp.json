@@ -1,0 +1,129 @@
+{
+  "id": "GHSA-ph3c-p786-j4rp",
+  "osv_id": "GHSA-ph3c-p786-j4rp",
+  "aliases": [
+    "CVE-2026-140242"
+  ],
+  "cves": [
+    "CVE-2026-140242"
+  ],
+  "feed_summary": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
+  "feed_details": "## Summary\n\n`tar` (node-tar) does not validate that a numeric `size` value supplied through a PAX extended header (typeflag `x`) is finite before it is applied to the following archive entry. A PAX record such as `17 size=Infinity\\n` is coerced to the JavaScript number `Infinity` and accepted, because the only guard on the value is a `>= 0` check and `Infinity >= 0` is true. The non-finite size then propagates into the entry-body state machine and, when the entry is re-packed, into numeric header encoding. Any process that parses, extracts, lists, or re-packs an attacker-supplied archive is affected; no authentication or non-default configuration is required.\n\n## Root Cause\n\nThe PAX key/value parser assigns the `size` field after a check that was designed only to reject negative values. It never checks that the coerced number is finite or a safe integer, so `Infinity` (and other non-finite positive values) pass.\n\n```typescript\n// src/pax.ts (parseKVLine)\ncase 'size':\n  const s = +v            // +\"Infinity\" === Infinity\n  if (s >= 0) set[k] = s  // Infinity >= 0 is true, so size is set to Infinity\n  break\n```\n\nThe `>= 0` guard was added to reject negative sizes. It does not enforce finiteness. The secondary guard `notNegative()` in `src/header.ts` has the same gap: `Infinity < 0` is false, so it returns `Infinity` unchanged. As a result the entry's `size` becomes `Infinity` and reaches two distinct sinks: the parser body-length state machine and the numeric header encoder used during re-packing.\n\n## Impact\n\nAn unauthenticated remote attacker who can supply a tar archive to a consumer of this library obtains two demonstrated denial-of-service primitives, both from a single crafted archive with no user interaction:\n\n- Extraction / listing entry loss: when the Infinity-sized entry is parsed, the body-length counter becomes `Infinity`, the parser never transitions out of the body-consumption state, and every subsequent entry in the archive is silently consumed as body data. Extraction appears to succeed while dropping all following entries. A `TAR_BAD_ARCHIVE` warning is emitted only at end-of-archive and is ignored by consumers that do not run in strict mode.\n- Re-packing process crash: when entries read from the archive are piped back through the packer (for example via the supported `tar.replace()` / `tar.update()` `@archive` merge syntax, which calls `pack.add(entry)` on each existing entry), the `Infinity` size reaches the numeric header encoder, which throws `Error(\"cannot encode number outside of javascript safe integer range\")` synchronously. The throw is not caught inside the packer, so it surfaces as an uncaught exception and terminates the process.\n\nBoth impacts were reproduced against the current published release. The re-packing crash is the worst credible outcome (loss of availability of the host process).\n\n## Proof of Concept\n\n```text\nRuntime: Node.js >= 18. Package: tar (tested on the current published release).\nSetup: build the library from source (npm install && npm run prepare) so the\ncompiled modules under dist/ are available, then run the script from the source root.\n```\n\nThe crafted archive contains a PAX extended header that sets `size=Infinity` on the next file entry, followed by two ordinary file entries and the end-of-archive marker. The single PAX record `17 size=Infinity\\n` is exactly 17 bytes, matching its own length prefix, so it parses cleanly.\n\n```javascript\nimport { createRequire } from 'node:module';\nimport { resolve } from 'node:path';\nconst require = createRequire(resolve(process.cwd(), 'package.json'));\nconst { Header } = require('./dist/commonjs/header.js');\nconst { Parser } = require('./dist/commonjs/parse.js');\nconst { Pack } = require('./dist/commonjs/pack.js');\n\nfunction block(fields, body = Buffer.alloc(0)) {\n  const len = 512 * Math.ceil(1 + body.length / 512);\n  const buf = Buffer.alloc(len);\n  new Header(fields).encode(buf);\n  body.copy(buf, 512);\n  return buf;\n}\n\nconst pax = block(\n  ",
+  "published": "2026-12-02T01:14:32Z",
+  "modified": "2026-12-02T01:45:51.636926715Z",
+  "severity": "HIGH",
+  "severity_source": "feed (GHSA-ph3c-p786-j4rp)",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "tar",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "7.0.0"
+      ],
+      "fixed": [
+        "7.5.24"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/tar"
+    }
+  ],
+  "versions": [
+    "7.0.0",
+    "7.5.24"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-ph3c-p786-j4rp"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140242"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/isaacs/node-tar/commit/6b815b7c10be504a01af2369a270add7099542d8"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/isaacs/node-tar"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/isaacs/node-tar/releases/tag/v7.5.24"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-ph3c-p786-j4rp",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-ph3c-p786-j4rp": {
+      "osv_id": "GHSA-ph3c-p786-j4rp",
+      "aliases": [
+        "CVE-2026-140242"
+      ],
+      "summary": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
+      "details": "## Summary\n\n`tar` (node-tar) does not validate that a numeric `size` value supplied through a PAX extended header (typeflag `x`) is finite before it is applied to the following archive entry. A PAX record such as `17 size=Infinity\\n` is coerced to the JavaScript number `Infinity` and accepted, because the only guard on the value is a `>= 0` check and `Infinity >= 0` is true. The non-finite size then propagates into the entry-body state machine and, when the entry is re-packed, into numeric header encoding. Any process that parses, extracts, lists, or re-packs an attacker-supplied archive is affected; no authentication or non-default configuration is required.\n\n## Root Cause\n\nThe PAX key/value parser assigns the `size` field after a check that was designed only to reject negative values. It never checks that the coerced number is finite or a safe integer, so `Infinity` (and other non-finite positive values) pass.\n\n```typescript\n// src/pax.ts (parseKVLine)\ncase 'size':\n  const s = +v            // +\"Infinity\" === Infinity\n  if (s >= 0) set[k] = s  // Infinity >= 0 is true, so size is set to Infinity\n  break\n```\n\nThe `>= 0` guard was added to reject negative sizes. It does not enforce finiteness. The secondary guard `notNegative()` in `src/header.ts` has the same gap: `Infinity < 0` is false, so it returns `Infinity` unchanged. As a result the entry's `size` becomes `Infinity` and reaches two distinct sinks: the parser body-length state machine and the numeric header encoder used during re-packing.\n\n## Impact\n\nAn unauthenticated remote attacker who can supply a tar archive to a consumer of this library obtains two demonstrated denial-of-service primitives, both from a single crafted archive with no user interaction:\n\n- Extraction / listing entry loss: when the Infinity-sized entry is parsed, the body-length counter becomes `Infinity`, the parser never transitions out of the body-consumption state, and every subsequent entry in the archive is silently consumed as body data. Extraction appears to succeed while dropping all following entries. A `TAR_BAD_ARCHIVE` warning is emitted only at end-of-archive and is ignored by consumers that do not run in strict mode.\n- Re-packing process crash: when entries read from the archive are piped back through the packer (for example via the supported `tar.replace()` / `tar.update()` `@archive` merge syntax, which calls `pack.add(entry)` on each existing entry), the `Infinity` size reaches the numeric header encoder, which throws `Error(\"cannot encode number outside of javascript safe integer range\")` synchronously. The throw is not caught inside the packer, so it surfaces as an uncaught exception and terminates the process.\n\nBoth impacts were reproduced against the current published release. The re-packing crash is the worst credible outcome (loss of availability of the host process).\n\n## Proof of Concept\n\n```text\nRuntime: Node.js >= 18. Package: tar (tested on the current published release).\nSetup: build the library from source (npm install && npm run prepare) so the\ncompiled modules under dist/ are available, then run the script from the source root.\n```\n\nThe crafted archive contains a PAX extended header that sets `size=Infinity` on the next file entry, followed by two ordinary file entries and the end-of-archive marker. The single PAX record `17 size=Infinity\\n` is exactly 17 bytes, matching its own length prefix, so it parses cleanly.\n\n```javascript\nimport { createRequire } from 'node:module';\nimport { resolve } from 'node:path';\nconst require = createRequire(resolve(process.cwd(), 'package.json'));\nconst { Header } = require('./dist/commonjs/header.js');\nconst { Parser } = require('./dist/commonjs/parse.js');\nconst { Pack } = require('./dist/commonjs/pack.js');\n\nfunction block(fields, body = Buffer.alloc(0)) {\n  const len = 512 * Math.ceil(1 + body.length / 512);\n  const buf = Buffer.alloc(len);\n  new Header(fields).encode(buf);\n  body.copy(buf, 512);\n  return buf;\n}\n\nconst pax = block(\n  ",
+      "published": "2026-12-02T01:14:32Z",
+      "modified": "2026-12-02T01:45:51.636926715Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "tar",
+          "layer": "build-and-tooling",
+          "introduced": [
+            "7.0.0"
+          ],
+          "fixed": [
+            "7.5.24"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/tar"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-ph3c-p786-j4rp"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140242"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/isaacs/node-tar/commit/6b815b7c10be504a01af2369a270add7099542d8"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/isaacs/node-tar"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/isaacs/node-tar/releases/tag/v7.5.24"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-02T07:30:16.008467+00:00",
+  "copy": {
+    "headline": "tar can accept an infinite size, drop entries, or crash on repack",
+    "plain": "tar does not check that a numeric size from an extended header is finite before applying it to the next entry. A value of Infinity passes the non-negative check and is accepted. Extraction can then lose the entry, and re-packing can throw an uncaught exception. Any process that parses, lists, extracts, or re-packs a crafted archive is affected with default options.",
+    "who": "If you use tar to parse, list, extract, or re-pack archives.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T07:50:13.569856+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package tar to version 7.5.24 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read tar's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-ph3c-p786-j4rp."
+}

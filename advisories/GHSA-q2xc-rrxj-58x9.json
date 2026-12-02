@@ -239,11 +239,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pydantic AI Web chat UI (Agent.toweb(), clai web): the local chat endpoint does not valid…",
-    "plain": "A moderate-severity advisory affects pydantic-ai. Fixed in pydantic-ai 1.107.5 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install pydantic-ai from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "pydantic-ai chat UI can be reached via a spoofed Host header",
+    "plain": "The pydantic-ai development web chat UI does not validate the Host header. A site a developer visits can use DNS rebinding so the browser treats requests to the local UI as same-origin, then the served agent runs and executes its tools with the local process's privileges and credentials. Binding to localhost does not prevent this. What happens depends on the tools that agent exposes.",
+    "who": "If you serve an agent through pydantic-ai's development web chat UI on your machine.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T07:50:13.572115+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pydantic-ai to the patched release for the major line this project uses: 1.107.5, 2.30.0. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pydantic-ai's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-q2xc-rrxj-58x9."
 }

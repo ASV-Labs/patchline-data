@@ -239,11 +239,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pydantic AI: Event loop blocked by quadratic title extraction in webfetch",
-    "plain": "A moderate-severity advisory affects pydantic-ai. Fixed in pydantic-ai 1.107.6 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install pydantic-ai from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "pydantic-ai web fetch can freeze the process on a crafted page",
+    "plain": "pydantic-ai's local web-fetch tool ran title extraction and HTML conversion on the event loop, and those steps can take time that grows with the square of certain server-controlled input. A page of a megabyte or two can stall every other coroutine in the process for minutes, including other agent runs. A download size limit does not cap that processing time. This is an availability issue only.",
+    "who": "If you expose pydantic-ai's local web-fetch tool to untrusted prompts.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T07:50:13.573089+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pydantic-ai to the patched release for the major line this project uses: 1.107.6, 2.44.0. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pydantic-ai's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-fpf4-vwcp-v4hp."
 }

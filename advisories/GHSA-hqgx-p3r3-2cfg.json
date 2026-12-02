@@ -1,0 +1,124 @@
+{
+  "id": "GHSA-hqgx-p3r3-2cfg",
+  "osv_id": "GHSA-hqgx-p3r3-2cfg",
+  "aliases": [
+    "CVE-2026-140246"
+  ],
+  "cves": [
+    "CVE-2026-140246"
+  ],
+  "feed_summary": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
+  "feed_details": "### Summary\n\nOn a non-Windows host, extracting a crafted tar with default options makes node-tar (<= 7.5.22, current latest) create a SymbolicLink whose target resolves OUTSIDE the extraction directory, breaking the documented guarantee that \"Link and SymbolicLink entries are not allowed to target locations outside of the extraction folder\". This allows arbitrary file read / extraction-containment escape (CWE-22 / CWE-59). \nConfirmed end-to-end on tar@7.5.22 with default tar.x() (async and sync), including reading /etc/passwd. It is distinct from, and survives, the drive-relative fixes (GHSA-9ppj-qmqm-q256 / CVE-2026-31802, GHSA-qffp-2rhf-9h96).\n\n### Details\n\nRoot cause is a separator-handling difference between the containment CHECK and the symlink CREATE.\n\nIn Unpack[STRIPABSOLUTEPATH] (src/unpack.ts), the symlink linkpath is split for the \"..\" containment check AFTER stripped.replaceAll(/\\\\/g, '/') — i.e. \"\\\" is treated as a path separator when counting segments.\n\nBut on non-Windows, normalizeWindowsPath (src/normalize-windows-path.ts) is the identity function, and the symlink is created with the RAW linkpath: SYMLINK -> LINK calls fs.symlink(entry.linkpath, entry.absolute) (src/unpack.ts, ~lines 640-660 and 866-881), where \"\\\" is an ordinary filename character.\n\nSo a segment like \"A\\B\" counts as TWO segments to the check but ONE to the kernel. Backslash padding inflates the check's segment count, so a \"..\" run that the check believes stays inside cwd actually escapes it at creation/resolution time.\n\nWalkthrough for entry.linkpath = \"A\\B/../../x\":\n- CHECK (\"\\\" -> \"/\"): [\"A\",\"B\",\"..\",\"..\",\"x\"] -> normalizes to \"x\" -> believed inside cwd -> ALLOWED\n- CREATE (Linux, \"\\\" literal): [\"A\\B\",\"..\",\"..\",\"x\"] -> from cwd: cwd/A\\B -> .. -> cwd -> .. -> parent of cwd -> ESCAPES\n\nThe escape depth equals the number of backslashes in the padding segment (overshooting saturates at \"/\"), so any path on the same filesystem is reachable regardless of cwd depth.\n\nWhy the other guards do not catch it: ENSURE_NO_SYMLINK (src/unpack.ts, ~lines 679-698) only rejects EXISTING symlinks found in the target path, not cwd-escape; and CHECKPATH's defense-in-depth validates entry.path (the entry's own path), not the linkpath.\n\nScope note (per README \"Security Information\"): this breaks the stated protection \"Link and SymbolicLink entries are not allowed to target locations outside of the extraction folder\", so it is reportable under \"not properly enforcing the intended security protections\". It is NOT the out-of-scope case in warning #1 (extracting into an attacker-controlled folder / TOCTOU symlink-swap): this is deterministic, driven solely by the archive's own contents, into a normal folder, with no race and no second actor. It is the same class as the accepted/fixed GHSA-9ppj-qmqm-q256, via a different mechanism (backslash separator differential vs. drive-relative prefix).\n\nSuggested fix: make the containment check use the same separator semantics as creation — when platform !== 'win32', do NOT treat \"\\\" as a separator (skip the replaceAll(/\\\\/g,'/')) so segment counting matches the kernel. Better still, decide containment from the single resolved absolute target that creation actually uses — require path.resolve(path.dirname(entry.absolute), entry.linkpath) to be within cwd — instead of a separate path.posix lexical model that can diverge from it.\n\n### Proof of concept\n\nNon-Windows host (Linux/macOS), default options. Benign: reads a marker file placed in the PARENT of the extraction dir.\n\nSteps:\n  npm i tar@7.5.22 tar-stream\n  node poc.js\n\npoc.js:\n```js\nconst tar = require('tar'), { pack } = require('tar-stream');\nconst fs = require('fs'), path = require('path'), os = require('os');\nconst base = fs.mkdtempSync(path.join(os.tmpdir(), 'poc-'));\nconst cwd = path.join(base, 'extract'); fs.mkdirSync(cwd);\nfs.writeFileSync(path.join(base, 'SENTINEL.txt'), 'OUT-OF-TREE'); // in the PARENT of cwd\nconst p = pack();\np.entry({ name: 'A\\\\B', type: 'directory', m",
+  "published": "2026-12-02T01:09:07Z",
+  "modified": "2026-12-02T01:45:49.511568175Z",
+  "severity": "HIGH",
+  "severity_source": "feed (GHSA-hqgx-p3r3-2cfg)",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "tar",
+      "layer": "build-and-tooling",
+      "introduced": [],
+      "fixed": [
+        "8.0.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/tar"
+    }
+  ],
+  "versions": [
+    "8.0.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-hqgx-p3r3-2cfg"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140246"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/isaacs/node-tar"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-hqgx-p3r3-2cfg",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-hqgx-p3r3-2cfg": {
+      "osv_id": "GHSA-hqgx-p3r3-2cfg",
+      "aliases": [
+        "CVE-2026-140246"
+      ],
+      "summary": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
+      "details": "### Summary\n\nOn a non-Windows host, extracting a crafted tar with default options makes node-tar (<= 7.5.22, current latest) create a SymbolicLink whose target resolves OUTSIDE the extraction directory, breaking the documented guarantee that \"Link and SymbolicLink entries are not allowed to target locations outside of the extraction folder\". This allows arbitrary file read / extraction-containment escape (CWE-22 / CWE-59). \nConfirmed end-to-end on tar@7.5.22 with default tar.x() (async and sync), including reading /etc/passwd. It is distinct from, and survives, the drive-relative fixes (GHSA-9ppj-qmqm-q256 / CVE-2026-31802, GHSA-qffp-2rhf-9h96).\n\n### Details\n\nRoot cause is a separator-handling difference between the containment CHECK and the symlink CREATE.\n\nIn Unpack[STRIPABSOLUTEPATH] (src/unpack.ts), the symlink linkpath is split for the \"..\" containment check AFTER stripped.replaceAll(/\\\\/g, '/') — i.e. \"\\\" is treated as a path separator when counting segments.\n\nBut on non-Windows, normalizeWindowsPath (src/normalize-windows-path.ts) is the identity function, and the symlink is created with the RAW linkpath: SYMLINK -> LINK calls fs.symlink(entry.linkpath, entry.absolute) (src/unpack.ts, ~lines 640-660 and 866-881), where \"\\\" is an ordinary filename character.\n\nSo a segment like \"A\\B\" counts as TWO segments to the check but ONE to the kernel. Backslash padding inflates the check's segment count, so a \"..\" run that the check believes stays inside cwd actually escapes it at creation/resolution time.\n\nWalkthrough for entry.linkpath = \"A\\B/../../x\":\n- CHECK (\"\\\" -> \"/\"): [\"A\",\"B\",\"..\",\"..\",\"x\"] -> normalizes to \"x\" -> believed inside cwd -> ALLOWED\n- CREATE (Linux, \"\\\" literal): [\"A\\B\",\"..\",\"..\",\"x\"] -> from cwd: cwd/A\\B -> .. -> cwd -> .. -> parent of cwd -> ESCAPES\n\nThe escape depth equals the number of backslashes in the padding segment (overshooting saturates at \"/\"), so any path on the same filesystem is reachable regardless of cwd depth.\n\nWhy the other guards do not catch it: ENSURE_NO_SYMLINK (src/unpack.ts, ~lines 679-698) only rejects EXISTING symlinks found in the target path, not cwd-escape; and CHECKPATH's defense-in-depth validates entry.path (the entry's own path), not the linkpath.\n\nScope note (per README \"Security Information\"): this breaks the stated protection \"Link and SymbolicLink entries are not allowed to target locations outside of the extraction folder\", so it is reportable under \"not properly enforcing the intended security protections\". It is NOT the out-of-scope case in warning #1 (extracting into an attacker-controlled folder / TOCTOU symlink-swap): this is deterministic, driven solely by the archive's own contents, into a normal folder, with no race and no second actor. It is the same class as the accepted/fixed GHSA-9ppj-qmqm-q256, via a different mechanism (backslash separator differential vs. drive-relative prefix).\n\nSuggested fix: make the containment check use the same separator semantics as creation — when platform !== 'win32', do NOT treat \"\\\" as a separator (skip the replaceAll(/\\\\/g,'/')) so segment counting matches the kernel. Better still, decide containment from the single resolved absolute target that creation actually uses — require path.resolve(path.dirname(entry.absolute), entry.linkpath) to be within cwd — instead of a separate path.posix lexical model that can diverge from it.\n\n### Proof of concept\n\nNon-Windows host (Linux/macOS), default options. Benign: reads a marker file placed in the PARENT of the extraction dir.\n\nSteps:\n  npm i tar@7.5.22 tar-stream\n  node poc.js\n\npoc.js:\n```js\nconst tar = require('tar'), { pack } = require('tar-stream');\nconst fs = require('fs'), path = require('path'), os = require('os');\nconst base = fs.mkdtempSync(path.join(os.tmpdir(), 'poc-'));\nconst cwd = path.join(base, 'extract'); fs.mkdirSync(cwd);\nfs.writeFileSync(path.join(base, 'SENTINEL.txt'), 'OUT-OF-TREE'); // in the PARENT of cwd\nconst p = pack();\np.entry({ name: 'A\\\\B', type: 'directory', m",
+      "published": "2026-12-02T01:09:07Z",
+      "modified": "2026-12-02T01:45:49.511568175Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "tar",
+          "layer": "build-and-tooling",
+          "introduced": [],
+          "fixed": [
+            "8.0.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/tar"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-hqgx-p3r3-2cfg"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140246"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/isaacs/node-tar"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-02T07:30:16.008467+00:00",
+  "copy": {
+    "headline": "tar can point a symlink outside the folder on non-Windows hosts",
+    "plain": "On a non-Windows host, tar treats a backslash as a separator while checking a symlink, but creates the link with the raw target, where a backslash is a normal character. Extra backslashes make the check think the target stays inside while the real link escapes the extraction directory. This was confirmed with default extract, including a read of a system password file. An app that unpacks a crafted archive can follow a link outside the destination.",
+    "who": "If you use tar to extract archives on a non-Windows host.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-02T07:50:13.570495+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package tar to version 8.0.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read tar's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-hqgx-p3r3-2cfg."
+}

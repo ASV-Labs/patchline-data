@@ -239,11 +239,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pydantic AI Web chat UI (Agent.toweb(), clai web): a website visited by the developer can…",
-    "plain": "A high-severity advisory affects pydantic-ai. Fixed in pydantic-ai 1.107.4 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install pydantic-ai from PyPI in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "A visited site can run a pydantic-ai agent and its local tools",
+    "plain": "The pydantic-ai development web chat UI did not check the content type of chat requests. A website the developer visits can submit a request to the local chat UI, run the served agent, and execute its tools with the local process's privileges and credentials. Localhost binding does not stop this, and tools that require approval were not protected because the endpoint trusts the client's decision. Impact depends on the tools the agent exposes.",
+    "who": "If you serve an agent through pydantic-ai's development web chat UI while browsing.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-02T07:50:13.572344+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pydantic-ai to the patched release for the major line this project uses: 1.107.4, 2.28.0. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pydantic-ai's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-h4xc-3qfq-jf93."
 }
