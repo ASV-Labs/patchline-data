@@ -120,11 +120,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "fastify vulnerable to request body replacement via an async validation result collision",
-    "plain": "A high-severity advisory affects fastify. Fixed in fastify 5.12.2. The source summary below has the details.",
-    "who": "Projects that install fastify from npm in an affected version range, directly or through another package.",
+    "headline": "fastify can replace a request body during async validation",
+    "plain": "Fastify unwraps a result shaped as a value plus an error, which is meant for synchronous custom validators. An async schema resolves to the validated data itself, and Fastify applied that same unwrap. If the data contains a value property, the whole request part is replaced by that nested value before the handler runs. An app that acts on the validated body can then change state or disclose data that never satisfied the schema.",
+    "who": "If you use fastify with an async request schema and act on the validated body.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.819097+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package fastify to version 5.12.2 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read fastify's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-667r-xxjv-c9mm."
 }

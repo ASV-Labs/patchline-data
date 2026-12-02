@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Axios: maxRedirects: 0 is not enforced by the fetch adapter, allowing redirect-based SSRF",
-    "plain": "A high-severity advisory affects axios. Fixed in axios 1.20.0. The source summary below has the details.",
-    "who": "Projects that install axios from npm in an affected version range, directly or through another package.",
+    "headline": "axios fetch adapter can follow redirects when the cap is zero",
+    "plain": "A zero redirect cap is often used to stop redirect-based calls to internal hosts. The Node HTTP adapter enforces it. The fetch adapter does not read it, so the runtime follows redirects by default. An attacker who controls the first URL or a redirecting server can make the request follow a redirect anyway and reach internal responses or state-changing endpoints, but only if such a redirect source exists.",
+    "who": "If you use the axios fetch adapter and rely on a zero redirect cap as a guard.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.823755+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package axios to version 1.20.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read axios's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-r4gj-5m52-g5wh."
 }

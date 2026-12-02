@@ -120,11 +120,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "fastify vulnerable to header validation bypass via incomplete schema case normalization",
-    "plain": "A high-severity advisory affects fastify. Fixed in fastify 5.12.2. The source summary below has the details.",
-    "who": "Projects that install fastify from npm in an affected version range, directly or through another package.",
+    "headline": "fastify can skip a header rule that requires a second header",
+    "plain": "Fastify lowercases header schema names because Node stores headers in lowercase, but it missed dependency rules and names inside nested schemas. A rule that requires one header when another is present never matches the lowercased request, so the check is silently skipped. An unauthenticated client can send the header that opens a privileged path and omit the header the schema was meant to require. No custom validator or malformed request is required.",
+    "who": "If you use fastify header schemas that require one header when another header is present.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.819791+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package fastify to version 5.12.2 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read fastify's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-9q9j-q6p8-xq58."
 }

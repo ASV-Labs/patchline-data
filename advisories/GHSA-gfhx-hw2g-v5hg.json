@@ -117,11 +117,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Serialize JavaScript: Cross-site scripting (XSS) via unescaped in serialized function bod…",
-    "plain": "A low-severity advisory affects serialize-javascript. Fixed in serialize-javascript 7.1.2. The source summary below has the details.",
-    "who": "Projects that install serialize-javascript from npm in an affected version range, directly or through another package.",
+    "headline": "serialize-javascript can break out of a surrounding script tag",
+    "plain": "The library escapes output so it is safe to place inside a script element, but that does not hold for function values. A crafted function body can include a literal closing script tag. The escaper can match too wide a span, emit only one replacement, and leave a second closing tag intact, so the script element ends early and the rest is parsed as HTML. Embedded in a page, that markup can run in the page origin.",
+    "who": "If you embed serialize-javascript output, including function values, inside a script element.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.822386+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package serialize-javascript to version 7.1.2 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read serialize-javascript's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-gfhx-hw2g-v5hg."
 }

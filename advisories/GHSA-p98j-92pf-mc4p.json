@@ -117,11 +117,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "DOMPurify: INPLACE: node-removing afterSanitize hook leaves detached subtree event handle…",
-    "plain": "A low-severity advisory affects dompurify. Fixed in dompurify 3.4.16. The source summary below has the details.",
-    "who": "Projects that install dompurify from npm in an affected version range, directly or through another package.",
+    "headline": "DOMPurify can leave event handlers armed after a hook removes a node",
+    "plain": "In place mode, DOMPurify sanitizes the caller's live document and is supposed to neutralize any subtree a hook detaches. That cleanup runs only for early sanitize hooks, not for after-sanitize hooks that remove a non-root element. Descendant event handlers can stay armed on the live tree after sanitize returns. A handler queued when the caller built the tree can then fire in the page even though it never appeared in the sanitized output.",
+    "who": "If you use DOMPurify in place mode with an after-sanitize hook that removes nodes.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.822651+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package dompurify to version 3.4.16 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read dompurify's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-p98j-92pf-mc4p."
 }

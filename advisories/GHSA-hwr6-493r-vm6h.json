@@ -120,11 +120,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "fastify vulnerable to request validation bypass via skipped boolean false schemas",
-    "plain": "A high-severity advisory affects fastify. Fixed in fastify 5.12.2. The source summary below has the details.",
-    "who": "Projects that install fastify from npm in an affected version range, directly or through another package.",
+    "headline": "fastify can ignore a false schema and skip all checks",
+    "plain": "Fastify decided whether to validate a request part by asking if the schema was truthy. The boolean false is a valid schema that should reject every input, but it was treated as absent, so no validator was attached. A route that used false to make itself unreachable still ran the handler with any input. An unauthenticated client can reach that handler.",
+    "who": "If you use fastify and set a body, query, params, or headers schema to false to deny all input.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.819594+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package fastify to version 5.12.2 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read fastify's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-hwr6-493r-vm6h."
 }

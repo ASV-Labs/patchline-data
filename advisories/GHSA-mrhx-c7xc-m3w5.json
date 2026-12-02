@@ -128,11 +128,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Zod can exhaust memory while validating oversized constrained collections",
-    "plain": "A high-severity advisory affects zod. Fixed in zod 4.6.6. The source summary below has the details.",
-    "who": "Projects that install zod from npm in an affected version range, directly or through another package.",
+    "headline": "Zod can exhaust memory while checking a huge array",
+    "plain": "If an array schema has no length limit, Zod keeps a validation issue for every failing element and does not stop early. A very large array forces it to allocate those issue objects until the process runs out of memory and crashes. An app that checks attacker-controlled arrays with an unconstrained array schema can be taken down by one oversized submission.",
+    "who": "If you use Zod to validate arrays that have no maximum length and come from outside the app.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.817452+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package zod to version 4.6.6 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read zod's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-mrhx-c7xc-m3w5."
 }

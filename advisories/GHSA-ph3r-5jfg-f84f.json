@@ -171,11 +171,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vLLM: Mirrored multimodal IPC caches desync after a rejected request — a later request re…",
-    "plain": "A moderate-severity advisory affects vllm. Fixed in vllm 0.28.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "vLLM can crash after a rejected multimodal request",
+    "plain": "The default multimodal cache stores metadata in the frontend and the real payload in the engine, and the two sides must stay in lockstep. If a request is rejected after the frontend hashes the media but before the engine receives it, the frontend believes the item is cached and the engine does not. A later request with the same media hash then sends no payload. The engine asserts and fails.",
+    "who": "If you serve multimodal requests with vLLM and the default cache.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.817102+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.28.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-ph3r-5jfg-f84f."
 }

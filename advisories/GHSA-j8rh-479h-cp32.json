@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Axios: Header Injection via Inherited headers After Minimal Interceptor",
-    "plain": "A moderate-severity advisory affects axios. Fixed in axios 1.20.0. The source summary below has the details.",
-    "who": "Projects that install axios from npm in an affected version range, directly or through another package.",
+    "headline": "axios can copy inherited headers after a minimal interceptor",
+    "plain": "If a request interceptor returns a plain object that has no headers of its own, axios can read headers from the object prototype. Axios does not create that pollution. Given a prior same-process prototype pollution bug, later requests can send attacker-controlled headers that affect caching, conditional requests, metadata services, or app auth and routing. Interceptors that keep their own headers property are not affected.",
+    "who": "If you use axios interceptors that return a new config without headers, in a process that may already have prototype pollution.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.822967+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package axios to version 1.20.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read axios's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-j8rh-479h-cp32."
 }

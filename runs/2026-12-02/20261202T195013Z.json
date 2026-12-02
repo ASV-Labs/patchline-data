@@ -1,0 +1,65 @@
+{
+  "run_id": "20261202T195013Z",
+  "label": "scheduled",
+  "started": "2026-12-02T19:50:13.798777+00:00",
+  "date_pt": "2026-12-02",
+  "written": [
+    "GHSA-xm6h-2993-3ch9",
+    "GHSA-9hmx-4f52-v64x",
+    "GHSA-6qxp-vccf-f47h",
+    "GHSA-2phq-3phc-84px",
+    "GHSA-ph3r-5jfg-f84f",
+    "GHSA-mrhx-c7xc-m3w5",
+    "GHSA-4mh8-r7rc-xpvc",
+    "GHSA-gvp8-978c-rx2q",
+    "GHSA-hxh3-vqpv-xpqv",
+    "GHSA-667r-xxjv-c9mm",
+    "GHSA-p68q-wchp-6fh7",
+    "GHSA-hwr6-493r-vm6h",
+    "GHSA-9q9j-q6p8-xq58",
+    "GHSA-qh8j-hqjv-7m4x",
+    "GHSA-3cv6-jpf6-8222",
+    "PYSEC-2026-4186",
+    "GHSA-42vr-xj54-vc7v",
+    "GHSA-gfhx-hw2g-v5hg",
+    "GHSA-p98j-92pf-mc4p",
+    "GHSA-j8rh-479h-cp32",
+    "GHSA-4hqw-qxg8-jxx2",
+    "GHSA-m8m8-qj5v-23w3",
+    "GHSA-44g4-m2mj-wpvx",
+    "GHSA-r4gj-5m52-g5wh"
+  ],
+  "rejected": [],
+  "notes": [
+    {
+      "id": "GHSA-qh8j-hqjv-7m4x",
+      "notes": [
+        "urgency raised/fixed from 'when-convenient' to 'this-week' by data floor"
+      ]
+    }
+  ],
+  "model": {
+    "status": "read",
+    "output_file": "2026-12-02_11-39-25.md"
+  },
+  "collect": {
+    "feeds": {
+      "cisa_kev": {
+        "ok": true,
+        "count": 1810
+      },
+      "osv": {
+        "ok": true,
+        "ids": 2626
+      }
+    },
+    "new": 2,
+    "updated": 0,
+    "errors": 0,
+    "finished": "2026-12-02T19:30:20.440442+00:00"
+  },
+  "asked": 24,
+  "writer": "patchline-agent (Hermes)",
+  "finished": "2026-12-02T19:50:13.854341+00:00",
+  "library": 358
+}

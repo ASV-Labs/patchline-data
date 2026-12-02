@@ -170,11 +170,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "PyJWT.decode() reintroduces options-dict mutation, enabling silent claim-verification byp…",
-    "plain": "A moderate-severity advisory affects pyjwt. There is no fixed release yet. The source summary below has the details.",
-    "who": "Projects that install pyjwt from PyPI in an affected version range, directly or through another package.",
+    "headline": "PyJWT can skip claim checks when an options object is reused",
+    "plain": "When signature verification is off, the PyJWT decode function writes claim-check flags directly onto the options object the caller passed in. If that same object is reused, a later call that turns signature verification back on still carries those flags. An expired token, or one with the wrong audience, issuer, or subject, can then be accepted with no error. Signature verification itself still runs; only the claim checks are skipped.",
+    "who": "If you use PyJWT and reuse one options object across decode calls, such as a config object or module constant.",
     "urgency": "watch",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.818250+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "There is no fixed release of the PyPI package pyjwt yet. Do not upgrade or remove it. List every place this project uses pyjwt and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-gvp8-978c-rx2q."
 }

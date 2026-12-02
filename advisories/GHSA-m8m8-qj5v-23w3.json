@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Axios: Node HTTP adapter prototype-pollution gadget allows request socket hijack via inhe…",
-    "plain": "A high-severity advisory affects axios. Fixed in axios 1.20.0. The source summary below has the details.",
-    "who": "Projects that install axios from npm in an affected version range, directly or through another package.",
+    "headline": "axios can open Node sockets to an attacker-chosen host",
+    "plain": "The Node HTTP adapter does not set its own safe value for a sensitive connection option before handing options to Node. If prototype pollution has already planted a connection function, Node can call it and open a socket to an attacker-controlled endpoint while the request URL still looks legitimate. That endpoint can receive headers and bodies, including authorization headers, cookies, and API keys, and can return its own responses. Axios does not create the pollution.",
+    "who": "If you use the axios Node HTTP adapter in a process that may already have prototype pollution.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.823361+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package axios to version 1.20.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read axios's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-m8m8-qj5v-23w3."
 }

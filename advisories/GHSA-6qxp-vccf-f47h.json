@@ -117,11 +117,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen…",
-    "plain": "A high-severity advisory affects @modelcontextprotocol/sdk. Fixed in @modelcontextprotocol/sdk 1.31.0. The source summary below has the details.",
-    "who": "Projects that install @modelcontextprotocol/sdk from npm in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "@modelcontextprotocol/sdk can send OAuth secrets to the wrong server",
+    "plain": "The SDK OAuth client let the MCP server choose which authorization server received the client credentials, and those credentials were not tied to that server. A malicious or compromised MCP server can be sent a stored refresh token and client secret from an earlier sign-in, or a secret configured on a bundled provider, with no user prompt. Apps that keep real login secrets and also connect to MCP servers they do not fully trust can leak those secrets. Servers built with the SDK, and stdio clients, are not affected.",
+    "who": "If you use the MCP TypeScript SDK OAuth client over HTTP and may connect to an MCP server you do not fully trust.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.816065+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package @modelcontextprotocol/sdk to version 1.31.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read @modelcontextprotocol/sdk's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-6qxp-vccf-f47h."
 }

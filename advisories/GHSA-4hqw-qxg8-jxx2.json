@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Axios: Fetch Adapter Header Injection via Inherited FormData getHeaders",
-    "plain": "A moderate-severity advisory affects axios. Fixed in axios 1.20.0. The source summary below has the details.",
-    "who": "Projects that install axios from npm in an affected version range, directly or through another package.",
+    "headline": "axios fetch adapter can inject headers from a polluted prototype",
+    "plain": "The Node HTTP adapter ignores an inherited getHeaders used as a FormData header source. The fetch adapter does not have that guard. If prototype pollution has already added FormData-like properties, the fetch adapter can merge attacker-controlled headers into the request. Plain object bodies are blocked; the confirmed path uses arrays or class instances.",
+    "who": "If you use the axios fetch adapter in a process that may already have prototype pollution.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.823153+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package axios to version 1.20.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read axios's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-4hqw-qxg8-jxx2."
 }

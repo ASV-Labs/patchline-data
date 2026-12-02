@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "fastify vulnerable to authentication bypass via malformed URLs reaching encapsulated not-…",
-    "plain": "A high-severity advisory affects fastify. Fixed in fastify 5.12.2. The source summary below has the details.",
-    "who": "Projects that install fastify from npm in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "fastify can skip auth when a bad URL hits another plugin",
+    "plain": "A malformed URL under one plugin prefix can be routed to the custom not-found handler of a different sibling plugin. That path invokes the handler registered last and skips the pre-handler set on that not-found handler. An unauthenticated request to a public prefix can receive the full response from a protected handler under another prefix. Apps that return protected data from a private or tenant not-found handler are exposed.",
+    "who": "If you use fastify plugins whose not-found handlers return protected data.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.819401+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package fastify to version 5.12.2 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read fastify's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-p68q-wchp-6fh7."
 }

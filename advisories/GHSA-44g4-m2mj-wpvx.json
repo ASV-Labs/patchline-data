@@ -117,11 +117,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Axios: CIDR-form NOPROXY entries are ignored, causing proxy exclusion bypass for internal…",
-    "plain": "A moderate-severity advisory affects axios. Fixed in axios 1.20.0. The source summary below has the details.",
-    "who": "Projects that install axios from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "axios ignores CIDR no-proxy entries and may still use the proxy",
+    "plain": "Axios honors no-proxy exclusions in the Node adapter, but it does not read CIDR entries as IP ranges. A request to an address inside a configured range can still go through the proxy. If that proxy sits outside the intended trust boundary, it can see or change plaintext traffic, and it still sees connection metadata for encrypted traffic. Exact host and exact IP exclusions are not affected.",
+    "who": "If you use axios on Node and rely on CIDR ranges in no-proxy settings to keep internal calls off the proxy.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.823559+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package axios to version 1.20.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read axios's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-44g4-m2mj-wpvx."
 }

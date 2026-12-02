@@ -120,11 +120,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "hono/jsx renders plain strings unescaped in boundary components, leading to XSS",
-    "plain": "A moderate-severity advisory affects hono. Fixed in hono 4.13.7. The source summary below has the details.",
-    "who": "Projects that install hono from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "hono/jsx can treat an untrusted string as HTML",
+    "plain": "Some server render paths stringify a plain string and treat it as already-escaped markup. That covers a string child or fallback of Suspense, a string child of ErrorBoundary beside an async sibling, a single string child of a context provider, and a string passed as the root of the server renderer. An attacker who controls that string can inject HTML into the page and run it in the app origin. Strings inside an element, and client-side rendering, are not affected.",
+    "who": "If you use hono/jsx server rendering and place untrusted strings directly in those positions.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.818747+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package hono to version 4.13.7 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read hono's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-hxh3-vqpv-xpqv."
 }

@@ -128,11 +128,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "fastify vulnerable to Denial of Service via unhandled exception on HTTP/2 trailer respons…",
-    "plain": "A moderate-severity advisory affects fastify. Fixed in fastify 5.12.5. The source summary below has the details.",
-    "who": "Projects that install fastify from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "fastify can crash on one HTTP/2 request to a trailer route",
+    "plain": "When a route registers a response trailer, fastify always adds a chunked transfer-encoding header. That header is not allowed on HTTP/2, so Node throws while writing response headers, and the exception is not caught. One unauthenticated HTTP/2 request to any trailer route kills the process and drops in-flight work, and repeating it can keep the process down. Apps are affected only when HTTP/2 is enabled and at least one route registers a trailer.",
+    "who": "If you use fastify with HTTP/2 on and any route that sets a response trailer.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T19:50:13.817934+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package fastify to version 5.12.5 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read fastify's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-4mh8-r7rc-xpvc."
 }
