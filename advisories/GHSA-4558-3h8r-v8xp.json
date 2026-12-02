@@ -166,11 +166,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pillow: P;2L and P;4L decoders may read 1 to 3 bytes past the passed buffer size",
-    "plain": "A moderate-severity advisory affects pillow. Fixed in pillow 13.0.0. The source summary below has the details.",
-    "who": "Projects that install pillow from PyPI in an affected version range, directly or through another package.",
+    "headline": "pillow can read a few bytes past a buffer in two raw modes",
+    "plain": "Two raw decoders, P;2L and P;4L, can read one to three bytes past the end of the buffer they are given. The decoder and the unpacker disagree on how many bytes a line needs, so some widths are accepted with too little data. The report describes that small over-read and does not show a crash or other impact.",
+    "who": "If you use pillow to decode untrusted images in the P;2L or P;4L raw modes.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T01:50:13.388542+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pillow to version 13.0.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pillow's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-4558-3h8r-v8xp."
 }

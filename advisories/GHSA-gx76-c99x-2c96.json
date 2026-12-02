@@ -155,11 +155,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "AIOHTTP: Cookie from subdomain can remove Host-Only Scope from existing cookies",
-    "plain": "A low-severity advisory affects aiohttp. Fixed in aiohttp 3.14.4. The source summary below has the details.",
-    "who": "Projects that install aiohttp from PyPI in an affected version range, directly or through another package.",
+    "headline": "aiohttp can let a subdomain clear a cookie host-only flag",
+    "plain": "A subdomain can remove the host-only flag from an existing cookie so the cookie applies to the parent domain. Someone reaching an untrusted subdomain could lose that protection. The impact is limited, because most uses do not send these cookies back to a browser.",
+    "who": "If you use aiohttp cookies and untrusted subdomains can change them.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T01:50:13.389025+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package aiohttp to version 3.14.4 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read aiohttp's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-gx76-c99x-2c96."
 }

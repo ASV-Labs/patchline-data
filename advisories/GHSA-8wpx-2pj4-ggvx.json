@@ -169,11 +169,13 @@
   },
   "first_seen": "2026-12-01T19:30:15.695997+00:00",
   "copy": {
-    "headline": "React Router: Cross-scheme CSRF bypass in Origin validation",
-    "plain": "A moderate-severity advisory affects react-router. Fixed in react-router 7.18.3 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install react-router from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "react-router origin check can allow cross-site actions",
+    "plain": "Server-side origin validation in react-router can miss some cross-site requests under certain deployment and session setups. An attacker may then perform actions as a signed-in user. This applies to Framework mode and unstable RSC modes, and it depends on cookie settings and server-side actions.",
+    "who": "If you use react-router Framework or RSC modes with server-side actions and cookie-based sessions.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T01:50:13.386230+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package react-router to the patched release for the major line this project uses: 7.18.3, 8.3.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read react-router's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-8wpx-2pj4-ggvx."
 }

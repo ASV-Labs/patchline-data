@@ -155,11 +155,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "AIOHTTP: Pure-Python parser request smuggling",
-    "plain": "A moderate-severity advisory affects aiohttp. Fixed in aiohttp 3.14.4. The source summary below has the details.",
-    "who": "Projects that install aiohttp from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "aiohttp pure-Python parser can smuggle HTTP requests",
+    "plain": "The pure-Python parser in aiohttp can accept a smuggled HTTP request. The application may then handle a different request than a proxy or client intended. This applies only when the Python parser is in use, not the default compiled parser.",
+    "who": "If you use aiohttp with the pure-Python parser rather than the default compiled parser.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T01:50:13.388719+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package aiohttp to version 3.14.4 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read aiohttp's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-pqxq-w44r-73xw."
 }

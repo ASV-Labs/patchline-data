@@ -158,11 +158,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pillow: NULL dereference in ImagingExpand via rank filters on zero-size images",
-    "plain": "A high-severity advisory affects pillow. Fixed in pillow 13.0.0. The source summary below has the details.",
-    "who": "Projects that install pillow from PyPI in an affected version range, directly or through another package.",
+    "headline": "pillow rank filters can crash the process on an empty image",
+    "plain": "A median, minimum, maximum, or rank filter on an image with zero width or zero height crashes the process instead of raising an error. Empty images are easy to produce, for example a crop whose opposite edges are equal, or a page of a crafted multi-page file. An attacker who can supply crop coordinates or an upload can kill the worker. The effect is a crash only, with no memory disclosure or corruption.",
+    "who": "If you use pillow rank, median, min, or max filters on images or crops an attacker can influence.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T01:50:13.388341+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pillow to version 13.0.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pillow's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-27h8-gf7j-v5hc."
 }

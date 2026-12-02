@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-01T19:30:15.695997+00:00",
+  "started": "2026-12-02T01:30:15.682034+00:00",
   "rebuild": false,
   "feeds": {
     "cisa_kev": {
@@ -8,17 +8,11 @@
     },
     "osv": {
       "ok": true,
-      "ids": 2606
+      "ids": 2607
     }
   },
   "new": [
-    "GHSA-37g9-w4hg-h9qr",
-    "GHSA-7m2v-44vx-v55w",
-    "GHSA-8wpx-2pj4-ggvx",
-    "GHSA-hvp5-3mrg-q5hg",
-    "GHSA-qppr-rxr4-jjq2",
-    "GHSA-vp89-2qrg-8fwc",
-    "GHSA-x8j4-g9rr-8j87"
+    "GHSA-25mm-r35j-6hgm"
   ],
   "updated": [],
   "facts_changed": [],
@@ -26,6 +20,6 @@
   "moved": [],
   "kev_changed": [],
   "errors": [],
-  "finished": "2026-12-01T19:30:21.042989+00:00",
-  "consumed_by": "20261201T195013Z"
+  "finished": "2026-12-02T01:30:25.805728+00:00",
+  "consumed_by": "20261202T015013Z"
 }

@@ -155,11 +155,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "AIOHTTP: Absolute-form request targets can spoof Request.scheme",
-    "plain": "A moderate-severity advisory affects aiohttp. Fixed in aiohttp 3.14.4. The source summary below has the details.",
-    "who": "Projects that install aiohttp from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "aiohttp can report the wrong scheme for a request",
+    "plain": "An attacker sending an absolute-form request can spoof the scheme aiohttp attaches to the request. If app code uses that scheme for a security decision, it may treat an unencrypted connection as encrypted, or the reverse. Ordinary requests use this form mainly when speaking to a proxy.",
+    "who": "If you use aiohttp and rely on the request scheme for anything security related.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-02T01:50:13.389203+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package aiohttp to version 3.14.4 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read aiohttp's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-f9xw-jh8m-3mwq."
 }

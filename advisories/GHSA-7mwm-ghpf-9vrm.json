@@ -158,11 +158,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform",
-    "plain": "A high-severity advisory affects pillow. Fixed in pillow 13.0.0. The source summary below has the details.",
-    "who": "Projects that install pillow from PyPI in an affected version range, directly or through another package.",
+    "headline": "pillow can double-free memory on a huge image transform",
+    "plain": "Image.transform can free the same memory twice when an oversized transform runs out of memory, instead of only raising an error. Pillow frees the output image while handling the failure, then frees it again when the Python object is cleaned up. Someone who can choose the output size can crash a memory-limited worker or a 32-bit process. The heap is corrupted, but that corruption has not been shown to be controllable.",
+    "who": "If you use pillow Image.transform and an attacker can choose the output size.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-02T01:50:13.387526+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pillow to version 13.0.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pillow's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-7mwm-ghpf-9vrm."
 }
