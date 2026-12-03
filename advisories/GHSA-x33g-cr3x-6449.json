@@ -162,11 +162,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "PyJWT accepts inconsistent OKP x/d JWKs, causing public/private key identity confusion",
-    "plain": "A moderate-severity advisory affects pyjwt. Fixed in pyjwt 2.15.0. The source summary below has the details.",
-    "who": "Projects that install pyjwt from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "PyJWT can accept an OKP key whose public and private parts disagree",
+    "plain": "PyJWT accepts an OKP private key document whose declared public key does not match the private key. When the private part is present, it builds an Ed25519 or Ed448 key from that part and never checks it against the public part. The document can name one key identity while PyJWT uses a different key. In affected DPoP integrations, a stolen sender-constrained access token can be used without the real holder's private key.",
+    "who": "If you use PyJWT to import OKP private keys, such as Ed25519 or Ed448, especially in a DPoP flow.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T07:50:13.969108+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pyjwt to version 2.15.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pyjwt's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-x33g-cr3x-6449."
 }

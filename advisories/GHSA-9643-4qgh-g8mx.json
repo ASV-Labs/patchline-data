@@ -120,11 +120,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "elysia has Inefficient Algorithmic Complexity and Interpretation Conflict",
-    "plain": "A high-severity advisory affects elysia. Fixed in elysia 1.4.29. The source summary below has the details.",
-    "who": "Projects that install elysia from npm in an affected version range, directly or through another package.",
+    "headline": "elysia form parsing can burn CPU as the field count grows",
+    "plain": "elysia normalizes form data by scanning the whole form once for every field. Doubling the number of unique fields roughly quadruples the work. An attacker can send a large multipart form to an endpoint that accepts form data and exhaust CPU. No reliable workaround is described.",
+    "who": "If you use elysia and expose endpoints that accept multipart form data.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T07:50:13.970336+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package elysia to version 1.4.29 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read elysia's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-9643-4qgh-g8mx."
 }

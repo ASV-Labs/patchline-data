@@ -169,11 +169,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "undici vulnerable to response truncation via oversized chunked responses in the dump inte…",
-    "plain": "A low-severity advisory affects undici. Fixed in undici 7.29.1 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install undici from npm in an affected version range, directly or through another package.",
+    "headline": "undici dump can return a cut-off body as a success",
+    "plain": "undici's dump interceptor reads and discards a response body up to a size limit. If the response is chunked and the body exceeds that limit, the request is not aborted cleanly. The app can observe a 200 with an empty or truncated body while the connection is dropped. An app that trusts that success can act on incomplete data.",
+    "who": "If you use undici's dump interceptor against untrusted or misbehaving upstreams.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T07:50:13.963049+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package undici to the patched release for the major line this project uses: 7.29.1, 8.10.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read undici's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-2gqq-gqf2-x968."
 }

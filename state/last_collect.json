@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-03T01:30:16.376789+00:00",
+  "started": "2026-12-03T07:30:16.474678+00:00",
   "rebuild": false,
   "feeds": {
     "cisa_kev": {
@@ -11,15 +11,13 @@
       "ids": 2627
     }
   },
-  "new": [
-    "GHSA-rxm2-55pg-68q6"
-  ],
+  "new": [],
   "updated": [],
   "facts_changed": [],
   "withdrawn": [],
   "moved": [],
   "kev_changed": [],
   "errors": [],
-  "finished": "2026-12-03T01:30:23.648804+00:00",
-  "consumed_by": "20261203T015013Z"
+  "finished": "2026-12-03T07:30:20.118098+00:00",
+  "consumed_by": "20261203T075013Z"
 }

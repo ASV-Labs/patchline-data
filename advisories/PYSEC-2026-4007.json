@@ -104,11 +104,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vllm: moderate advisory",
-    "plain": "A moderate-severity advisory affects vllm. Fixed in vllm 0.30.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "vLLM Mooncake connector can stall valid requests for minutes",
+    "plain": "In the Mooncake connector, a rejected prefill request can create a transfer placeholder that nobody owns and that is never reclaimed. A caller can send rejected requests until the sender task pool is exhausted. Valid requests can then be delayed by up to 480 seconds, while health checks keep returning success.",
+    "who": "If you run vLLM with the Mooncake connector and accept prefill requests from callers.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T07:50:13.970652+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.30.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: PYSEC-2026-4007."
 }

@@ -169,11 +169,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "undici vulnerable to cross-user cookie disclosure via Set-Cookie caching in shared caches",
-    "plain": "A moderate-severity advisory affects undici. Fixed in undici 7.29.1 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install undici from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "undici shared cache can hand one user's cookie to another",
+    "plain": "undici's cache interceptor does not handle Set-Cookie. In the default shared-cache mode, a cacheable response that sets a cookie is stored, and that same cookie is served to a later caller that hits the same cache key. An untrusted upstream can also inject cookies into cached responses that every later caller receives. Private caches are not affected.",
+    "who": "If you use undici's shared cache interceptor against untrusted or multi-user upstreams.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T07:50:13.962525+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package undici to the patched release for the major line this project uses: 7.29.1, 8.10.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read undici's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-2jfj-6hjv-fm6j."
 }

@@ -169,11 +169,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "undici vulnerable to Denial of Service via WebSocketStream unclean close",
-    "plain": "A moderate-severity advisory affects undici. Fixed in undici 7.29.1 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install undici from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "undici WebSocketStream can crash Node on a sudden close",
+    "plain": "When a WebSocket closes abruptly, without a close handshake, undici's WebSocketStream aborts the writable stream even if the app still holds the writer, and that unobserved failure makes Node exit the process by default. A malicious or compromised server can cause this with one teardown, such as a connection reset. Apps that write through a writer, the normal way to send, are affected, and no workaround is described.",
+    "who": "If you use undici's WebSocketStream and write to a socket connected to a server you do not fully control.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T07:50:13.968107+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package undici to the patched release for the major line this project uses: 7.29.1, 8.10.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read undici's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-rx4f-c7p8-82vq."
 }

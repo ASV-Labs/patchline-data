@@ -98,11 +98,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vllm: high advisory",
-    "plain": "A high-severity advisory affects vllm. Fixed in vllm 0.30.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "vLLM can be forced to load huge media before size limits apply",
+    "plain": "vLLM fetches and fully materializes remote or inline media before it applies its documented size and per-prompt item limits, including on chat audio, the batch speech runner, and the tokenize route. A remote attacker can force the API server or batch runner to allocate memory and use outbound bandwidth matching a body size or item count they choose, and only then get rejected. Chat and batch require an API key when one is configured, but the tokenize route is unauthenticated. There is no code execution or data disclosure.",
+    "who": "If you run vLLM and accept remote or inline media, or expose the tokenize route.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-03T07:50:13.970176+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.30.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-p6g9-7v3x-m8mv."
 }

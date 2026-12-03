@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "undici vulnerable to cross-origin cache poisoning via missing origin isolation in interce…",
-    "plain": "A high-severity advisory affects undici. Fixed in undici 8.10.2. The source summary below has the details.",
-    "who": "Projects that install undici from npm in an affected version range, directly or through another package.",
+    "headline": "undici cache can serve one origin's response for another",
+    "plain": "If a cache or dedupe interceptor is shared across origins, or a request supplies its own origin, undici builds the cache key without the real destination. A response from an origin an attacker controls can then be returned for a matching request to a different, trusted origin. That can poison a cached signing key so a token the attacker signed is accepted as belonging to a trusted issuer. An Agent is not affected, because its dispatch includes the request origin.",
+    "who": "If you share one undici cache or dedupe interceptor across more than one origin.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T07:50:13.967711+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package undici to version 8.10.2 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read undici's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-vp8m-p9jh-q5pm."
 }

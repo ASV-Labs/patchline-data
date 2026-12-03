@@ -169,11 +169,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "undici vulnerable to TLS certificate validation bypass via dropped connect options in Bal…",
-    "plain": "A high-severity advisory affects undici. Fixed in undici 7.29.1 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install undici from npm in an affected version range, directly or through another package.",
+    "headline": "undici BalancedPool can accept a cert a custom check would reject",
+    "plain": "BalancedPool copies its options in a way that cannot keep functions, so a custom certificate check or connector is silently dropped before TLS runs. A peer your check was written to reject, but that passes Node's default hostname and chain checks, is accepted. Client, Pool, Agent, and RoundRobinPool are not affected.",
+    "who": "If you use undici BalancedPool with a function-valued connect or TLS option, such as a custom certificate check.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T07:50:13.963262+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package undici to the patched release for the major line this project uses: 7.29.1, 8.10.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read undici's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-w293-vg96-wgc3."
 }

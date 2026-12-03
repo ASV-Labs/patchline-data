@@ -169,11 +169,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "undici vulnerable to caching and replay of unsafe HTTP method responses",
-    "plain": "A low-severity advisory affects undici. Fixed in undici 7.29.1 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install undici from npm in an affected version range, directly or through another package.",
+    "headline": "undici cache can replay responses to POST and other writes",
+    "plain": "undici's cache interceptor is documented to cache only safe methods, but POST, PUT, PATCH, and DELETE are still looked up in the cache under the default settings. A cacheable response, such as a 404 with a max-age, can be stored and replayed for a later identical write. The state-changing request never reaches the origin. An untrusted origin can trigger this with its own response headers, with no app misconfiguration required.",
+    "who": "If you use undici's cache interceptor and send writes such as POST to an origin you do not fully trust.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T07:50:13.967508+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package undici to the patched release for the major line this project uses: 7.29.1, 8.10.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read undici's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-8436-99hf-9mmv."
 }

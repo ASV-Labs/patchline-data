@@ -112,11 +112,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vllm: high advisory",
-    "plain": "A high-severity advisory affects vllm. Fixed in vllm 0.30.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "vLLM can allocate unbounded memory from a transfer size field",
+    "plain": "On OpenAI-compatible completion endpoints, vLLM does not validate the tp size value inside kv transfer parameters. In prefill and decode split deployments, a caller can supply an arbitrary size and force a huge allocation. That can exhaust memory and cause the kernel to kill the decode worker.",
+    "who": "If you run vLLM with prefill and decode split across workers and expose completion endpoints.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-03T07:50:13.970494+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.30.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: PYSEC-2026-4008."
 }

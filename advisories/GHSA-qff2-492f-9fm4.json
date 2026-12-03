@@ -95,11 +95,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vllm: high advisory",
-    "plain": "A high-severity advisory affects vllm. Fixed in vllm 0.24.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "vLLM can be crashed by an out-of-range stop token id",
+    "plain": "vLLM does not check stop token ids against the vocabulary in its Rust HTTP and gRPC frontends. A caller can send min tokens greater than zero plus an out-of-range stop token id. That reaches the logits processor and triggers a CUDA indexing failure that leaves the engine in a fatal state. The service has to be restarted.",
+    "who": "If you run vLLM and expose completion endpoints that accept stop token ids from callers.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-03T07:50:13.969867+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.24.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-qff2-492f-9fm4."
 }

@@ -112,11 +112,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vllm: moderate advisory",
-    "plain": "A moderate-severity advisory affects vllm. Fixed in vllm 0.30.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "vLLM audio token ids can corrupt other requests' sampling",
+    "plain": "A sampling kernel uses prompt token ids to index a penalty bitset and does not check them against vocabulary size. A caller can submit a multimodal audio request with a token id equal to the vocabulary size and write past the end of that bitset. That can corrupt sampler state for concurrent requests and change how the repetition penalty behaves.",
+    "who": "If you run vLLM and accept multimodal audio requests from callers.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T07:50:13.971480+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.30.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: PYSEC-2026-3999."
 }

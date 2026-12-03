@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "multer vulnerable to Denial of Service via orphaned disk writes on aborted uploads",
-    "plain": "A moderate-severity advisory affects multer. Fixed in multer 2.4.0. The source summary below has the details.",
-    "who": "Projects that install multer from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "multer can leave orphaned upload files until the disk fills",
+    "plain": "If a multipart upload is aborted in the short window before disk storage assigns a file path, multer still writes the file and has nothing left to delete. The app is not given a handle to clean it up. An attacker who is not logged in can send aborted requests to any route that uses disk storage and fill the upload directory or the shared temporary directory. An asynchronous destination or filename makes that window wider.",
+    "who": "If you use multer disk storage on a route that accepts uploads from untrusted clients.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T07:50:13.968891+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package multer to version 2.4.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read multer's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-3pph-fpjx-jg34."
 }

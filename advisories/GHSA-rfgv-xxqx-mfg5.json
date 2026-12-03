@@ -197,11 +197,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "undici vulnerable to Denial of Service via unrequested WebSocket subprotocol",
-    "plain": "A high-severity advisory affects undici. Fixed in undici 6.28.1 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install undici from npm in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "undici WebSocket crash can take down the Node process",
+    "plain": "If a server completes a WebSocket opening handshake with a subprotocol the client never requested, undici throws inside a callback nothing catches, and that uncaught error ends the Node.js process. Any app that opens a WebSocket to an attacker-controlled or compromised server, or over a connection an attacker can tamper with, can be taken offline. The ordinary WebSocket call, with no subprotocol requested, is affected, and no workaround is described.",
+    "who": "If you use undici's WebSocket client and connect to a server an attacker can control or interfere with.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-03T07:50:13.961943+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package undici to the patched release for the major line this project uses: 6.28.1, 7.29.1, 8.10.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read undici's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-rfgv-xxqx-mfg5."
 }
