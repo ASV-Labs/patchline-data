@@ -198,11 +198,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "ChromaDB has a code injection vulnerability",
-    "plain": "A critical-severity advisory affects chromadb. There is no fixed release yet. The source summary below has the details.",
-    "who": "Projects that install chromadb from PyPI in an affected version range, directly or through another package.",
+    "headline": "ChromaDB can run attacker code on a collection update",
+    "plain": "An authenticated caller with permission to update a collection can send a malicious model repository with remote code trust turned on, and ChromaDB runs that code on the server. This affects ChromaDB from 0.4.17 on, including 1.5.9. There is no fixed version.",
+    "who": "If you run ChromaDB and an account can update a collection with remote code trust turned on.",
     "urgency": "watch",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.343815+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "There is no fixed release of the PyPI package chromadb yet. Do not upgrade or remove it. List every place this project uses chromadb and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-36p7-vc44-83pf."
 }

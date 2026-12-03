@@ -198,11 +198,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Hugging Face Transformers downloads custom generation code before trust consent",
-    "plain": "A high-severity advisory affects transformers. There is no fixed release yet. The source summary below has the details.",
-    "who": "Projects that install transformers from PyPI in an affected version range, directly or through another package.",
+    "headline": "transformers saves remote generation code before you consent",
+    "plain": "The custom generation loader fetches a remote Python file and writes it to the local cache before the trust prompt. Declining trust does not remove the file, and the write can persist across sessions. A later trusted model load can hit that cached file and run the attacker code. The run itself is still gated, but the file write is not. There is no fixed version.",
+    "who": "If you use Transformers, including 4.49.0 or 5.8.1, and load custom generation code from a model you do not fully trust.",
     "urgency": "watch",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.341545+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "There is no fixed release of the PyPI package transformers yet. Do not upgrade or remove it. List every place this project uses transformers and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-x9r9-c232-4q39."
 }

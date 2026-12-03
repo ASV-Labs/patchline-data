@@ -199,11 +199,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "LiteLLM: MCP Proxy Has Improper Authentication",
-    "plain": "A moderate-severity advisory affects litellm. Fixed in litellm 1.84.0. The source summary below has the details.",
-    "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "LiteLLM MCP proxy can treat an unauthorized caller as allowed",
+    "plain": "Authentication on the MCP proxy can be manipulated so a remote caller passes a check they should fail. A public exploit exists.",
+    "who": "If you run the LiteLLM MCP proxy.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.343246+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package litellm to version 1.84.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read litellm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-4jcj-7x88-m979."
 }

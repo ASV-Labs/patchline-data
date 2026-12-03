@@ -195,11 +195,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "LiteLLM: M2M JWT Handler Has Improper Authorization",
-    "plain": "A low-severity advisory affects litellm. There is no fixed release yet. The source summary below has the details.",
-    "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
+    "headline": "LiteLLM machine-to-machine JWT handler can authorize the wrong caller",
+    "plain": "The machine-to-machine JWT handler does not properly check authorization. The attack is remote, but it is described as difficult and high complexity. A public exploit exists. There is no fixed version.",
+    "who": "If you use LiteLLM machine-to-machine JWT authentication.",
     "urgency": "watch",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.343652+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "There is no fixed release of the PyPI package litellm yet. Do not upgrade or remove it. List every place this project uses litellm and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-qmf3-4767-5fg3."
 }

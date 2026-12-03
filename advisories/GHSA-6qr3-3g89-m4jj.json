@@ -199,11 +199,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "LiteLLM: Admin Key Handler Has Improper Authorization",
-    "plain": "A low-severity advisory affects litellm. There is no fixed release yet. The source summary below has the details.",
-    "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
+    "headline": "LiteLLM admin key handler can authorize the wrong caller",
+    "plain": "The admin key handler does not properly check authorization. A remote attacker can exploit that. A public exploit exists. There is no fixed version.",
+    "who": "If you run LiteLLM and expose admin key management.",
     "urgency": "watch",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.343374+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "There is no fixed release of the PyPI package litellm yet. Do not upgrade or remove it. List every place this project uses litellm and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-6qr3-3g89-m4jj."
 }

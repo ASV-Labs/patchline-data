@@ -195,11 +195,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "BerriAI litellm has Security Feature Bypass in BannedKeywords and AzureContentSafety Guar…",
-    "plain": "A low-severity advisory affects litellm. There is no fixed release yet. The source summary below has the details.",
-    "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
+    "headline": "LiteLLM guardrails can miss prompts on async endpoints",
+    "plain": "Banned-keyword and Azure content-safety checks can fail to see prompts on async endpoints because the call type does not match what the hook expects. A remote attacker can send a prompt that should have been blocked. A public exploit exists. There is no fixed version.",
+    "who": "If you use LiteLLM banned-keyword or Azure content-safety guardrails on async calls.",
     "urgency": "watch",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.342861+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "There is no fixed release of the PyPI package litellm yet. Do not upgrade or remove it. List every place this project uses litellm and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-p897-vf7j-f5h8."
 }

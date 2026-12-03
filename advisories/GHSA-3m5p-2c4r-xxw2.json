@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "fastify vulnerable to X-Forwarded- spoofing under trustProxy hop-count",
-    "plain": "A moderate-severity advisory affects fastify. Fixed in fastify 5.12.1. The source summary below has the details.",
-    "who": "Projects that install fastify from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "fastify hop-count trustProxy still allows forwarded-header spoofing",
+    "plain": "A prior fix tried to stop spoofed forwarded-header fields by checking the connecting address. The hop-count form of trustProxy ignores that address, so the check does not hold. An attacker who can reach the Fastify process directly, past the front proxy, can still spoof host, protocol, and client IP. That can inject hosts into generated links, skip HTTPS enforcement, bypass secure-cookie or origin checks, and poison caches.",
+    "who": "If you run Fastify with trustProxy set to a number of hops, including a single reverse proxy.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.340028+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package fastify to version 5.12.1 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read fastify's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-3m5p-2c4r-xxw2."
 }

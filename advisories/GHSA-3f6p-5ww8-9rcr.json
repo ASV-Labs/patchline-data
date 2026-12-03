@@ -114,11 +114,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "MySQL2: Auth Plugin Downgrade to mysqlclearpassword Leaks Plaintext Credentials",
-    "plain": "A high-severity advisory affects mysql2. Fixed in mysql2 3.22.0. The source summary below has the details.",
-    "who": "Projects that install mysql2 from npm in an affected version range, directly or through another package.",
+    "headline": "mysql2 can be forced to send the database password in plaintext",
+    "plain": "A rogue database server, or someone in the middle of the connection, can ask mysql2 to switch to the cleartext password plugin. The driver switches without checking that encryption is in use, then sends the password as readable text. Apps that connect without encryption can have that password captured.",
+    "who": "If you use mysql2 to connect to a database without encryption.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.341337+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package mysql2 to version 3.22.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read mysql2's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-3f6p-5ww8-9rcr."
 }

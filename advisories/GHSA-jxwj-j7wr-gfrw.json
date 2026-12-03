@@ -112,11 +112,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "ApostropheCMS: Mutation-XSS / allowedTags bypass via literal solidus close",
-    "plain": "A moderate-severity advisory affects sanitize-html. Fixed in sanitize-html 2.17.6. The source summary below has the details.",
-    "who": "Projects that install sanitize-html from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "sanitize-html can let blocked markup through a textarea close",
+    "plain": "If textarea or xmp is allowed, a closing textarea tag with a slash right after the name is not treated as a close by the parser sanitize-html uses. The markup after it is kept as raw text and is not escaped. A browser then treats that slash-close as a real end tag, so a blocked image handler can run. The default configuration is not affected.",
+    "who": "If you use sanitize-html and allow textarea or xmp tags.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.339667+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package sanitize-html to version 2.17.6 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read sanitize-html's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-jxwj-j7wr-gfrw."
 }

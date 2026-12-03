@@ -98,11 +98,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "MySQL2: Unbounded zlib inflate in compressed MySQL protocol handler allows decompression-…",
-    "plain": "A moderate-severity advisory affects mysql2. Fixed in mysql2 3.23.1. The source summary below has the details.",
-    "who": "Projects that install mysql2 from npm in an affected version range, directly or through another package.",
+    "headline": "mysql2 compressed protocol can exhaust process memory",
+    "plain": "With compression on, mysql2 inflates every incoming packet and does not cap how large the result can be. The header field that names the uncompressed length is not used as a limit. Someone who controls the database server, or sits in the middle of an unencrypted connection, can send a small packet that expands until the process runs out of memory.",
+    "who": "If you use mysql2 with compression enabled.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.341724+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package mysql2 to version 3.23.1 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read mysql2's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-rgwj-5xj2-c3m3."
 }

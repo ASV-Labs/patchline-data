@@ -195,11 +195,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "BerriAI litellm: SSO Login Does Not Invalidate Previous UI Session Tokens",
-    "plain": "A low-severity advisory affects litellm. There is no fixed release yet. The source summary below has the details.",
-    "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
+    "headline": "LiteLLM SSO login does not invalidate older UI sessions",
+    "plain": "After an SSO login, previous UI session tokens are not invalidated. A remote attacker who already holds an older token can keep using it. A public exploit exists. There is no fixed version.",
+    "who": "If you use LiteLLM UI login through SSO.",
     "urgency": "watch",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.342996+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "There is no fixed release of the PyPI package litellm yet. Do not upgrade or remove it. List every place this project uses litellm and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-w2mh-qq9q-453x."
 }

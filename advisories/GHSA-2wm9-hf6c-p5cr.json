@@ -206,11 +206,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "ChromaDB allows any authenticated users to arbitrarily read, write, update, or delete dat…",
-    "plain": "A high-severity advisory affects chromadb. There is no fixed release yet. The source summary below has the details.",
-    "who": "Projects that install chromadb from PyPI in an affected version range, directly or through another package.",
+    "headline": "ChromaDB lets any logged-in user change any tenant data",
+    "plain": "ChromaDB does not check that an authenticated user belongs to the tenant that owns a collection. Any logged-in user can read, write, update, or delete data in any tenant collection. This affects ChromaDB from 0.4.17 on, including 1.5.9. There is no fixed version.",
+    "who": "If you run ChromaDB and logged-in users should not be able to reach every tenant collection.",
     "urgency": "watch",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.343989+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "There is no fixed release of the PyPI package chromadb yet. Do not upgrade or remove it. List every place this project uses chromadb and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-2wm9-hf6c-p5cr."
 }

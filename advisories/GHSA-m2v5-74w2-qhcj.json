@@ -195,11 +195,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "BerriAI litellm: UI User Enumeration leads to System-Wide Information Disclosure",
-    "plain": "A low-severity advisory affects litellm. There is no fixed release yet. The source summary below has the details.",
-    "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
+    "headline": "LiteLLM user view can disclose accounts to the wrong caller",
+    "plain": "The UI function that lists users does not properly check authorization. A remote attacker can enumerate accounts and disclose information across the system. This is an incomplete fix of an earlier authorization bug. A public exploit exists, and there is no fixed version.",
+    "who": "If you run LiteLLM with the management UI user list enabled.",
     "urgency": "watch",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.342702+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "There is no fixed release of the PyPI package litellm yet. Do not upgrade or remove it. List every place this project uses litellm and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-m2v5-74w2-qhcj."
 }

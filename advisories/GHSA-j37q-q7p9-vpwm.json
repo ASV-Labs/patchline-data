@@ -195,11 +195,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "LiteLLM: SSO Debug Flow Has Improper Authentication",
-    "plain": "A moderate-severity advisory affects litellm. There is no fixed release yet. The source summary below has the details.",
-    "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
+    "headline": "LiteLLM SSO debug flow can be reached without authentication",
+    "plain": "The SSO debug flow does not require authentication. A remote attacker can call it. A public exploit exists. There is no fixed version.",
+    "who": "If you run LiteLLM and the SSO debug flow is reachable.",
     "urgency": "watch",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.343123+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "There is no fixed release of the PyPI package litellm yet. Do not upgrade or remove it. List every place this project uses litellm and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-j37q-q7p9-vpwm."
 }

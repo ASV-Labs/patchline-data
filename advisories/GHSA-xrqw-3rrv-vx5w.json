@@ -179,11 +179,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Transformers save_pretrained path traversal allows arbitrary file writes through chat tem…",
-    "plain": "A high-severity advisory affects transformers. Fixed in transformers 5.10.0. The source summary below has the details.",
-    "who": "Projects that install transformers from PyPI in an affected version range, directly or through another package.",
+    "headline": "transformers save can write files outside the intended folder",
+    "plain": "Saving a tokenizer or processor uses chat template names directly as file names. A malicious model repository can set those names so the save escapes the intended folder and writes attacker-chosen content. This happens when someone downloads that repository and then saves the tokenizer or processor. Processors that share this save path, including Idefics, Florence, Gemma, Phi, and Qwen-VL, are affected.",
+    "who": "If you use Transformers and save a tokenizer or processor from a repository you do not fully trust.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.342391+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package transformers to version 5.10.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read transformers's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-xrqw-3rrv-vx5w."
 }

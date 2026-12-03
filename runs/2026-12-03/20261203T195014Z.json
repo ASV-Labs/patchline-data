@@ -1,0 +1,58 @@
+{
+  "run_id": "20261203T195014Z",
+  "label": "scheduled",
+  "started": "2026-12-03T19:50:14.323253+00:00",
+  "date_pt": "2026-12-03",
+  "written": [
+    "GHSA-qm7q-q8h9-jg8q",
+    "GHSA-3qf3-8w2g-rqmx",
+    "GHSA-jxwj-j7wr-gfrw",
+    "GHSA-3m5p-2c4r-xxw2",
+    "GHSA-w2qp-rph6-63g4",
+    "GHSA-g8qq-57p8-ggw5",
+    "GHSA-xwg4-73v4-xw9w",
+    "GHSA-3f6p-5ww8-9rcr",
+    "GHSA-x9r9-c232-4q39",
+    "GHSA-rgwj-5xj2-c3m3",
+    "GHSA-6wvf-77m9-58rm",
+    "GHSA-wvqv-fj8w-qmhm",
+    "GHSA-xrqw-3rrv-vx5w",
+    "GHSA-c693-x898-5g4h",
+    "GHSA-m2v5-74w2-qhcj",
+    "GHSA-p897-vf7j-f5h8",
+    "GHSA-w2mh-qq9q-453x",
+    "GHSA-j37q-q7p9-vpwm",
+    "GHSA-4jcj-7x88-m979",
+    "GHSA-6qr3-3g89-m4jj",
+    "GHSA-mf52-j94g-746m",
+    "GHSA-qmf3-4767-5fg3",
+    "GHSA-36p7-vc44-83pf",
+    "GHSA-2wm9-hf6c-p5cr"
+  ],
+  "rejected": [],
+  "notes": [],
+  "model": {
+    "status": "read",
+    "output_file": "2026-12-03_11-41-48.md"
+  },
+  "collect": {
+    "feeds": {
+      "cisa_kev": {
+        "ok": true,
+        "count": 1811
+      },
+      "osv": {
+        "ok": true,
+        "ids": 2628
+      }
+    },
+    "new": 1,
+    "updated": 1,
+    "errors": 0,
+    "finished": "2026-12-03T19:30:23.691451+00:00"
+  },
+  "asked": 24,
+  "writer": "patchline-agent (Hermes)",
+  "finished": "2026-12-03T19:50:14.374473+00:00",
+  "library": 360
+}

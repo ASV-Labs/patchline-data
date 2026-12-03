@@ -205,11 +205,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "python-jose algorithm confusion guard bypassed by DER-encoded public keys",
-    "plain": "A critical-severity advisory affects python-jose. There is no fixed release yet. The source summary below has the details.",
-    "who": "Projects that install python-jose from PyPI in an affected version range, directly or through another package.",
+    "headline": "python-jose can accept forged tokens from a public key",
+    "plain": "python-jose does not fully check asymmetric keys when it sets up HMAC verification. It accepts DER-encoded public keys that lack the usual text wrapping. Someone who has the service public key can forge HS256 tokens that pass verification if algorithms are not explicitly restricted. This is an incomplete fix of an earlier algorithm-confusion issue. There is no fixed version.",
+    "who": "If you use python-jose to verify tokens and do not explicitly restrict which algorithms are allowed.",
     "urgency": "watch",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.339278+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "There is no fixed release of the PyPI package python-jose yet. Do not upgrade or remove it. List every place this project uses python-jose and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-3qf3-8w2g-rqmx."
 }

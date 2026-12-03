@@ -164,11 +164,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "nanoid: Integer Overflow or Wraparound",
-    "plain": "A high-severity advisory affects nanoid. Fixed in nanoid 3.3.12 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install nanoid from npm in an affected version range, directly or through another package.",
+    "headline": "nanoid can freeze every later ID to one repeated string",
+    "plain": "Passing a very large size to nanoid wraps an integer and corrupts the process-wide random pool. After that, every new ID in the process is the same fixed string of the letter u until the process restarts. Apps that let outside input influence size lose randomness for session tokens, CSRF tokens, and other IDs. One bad call affects later callers in the same process.",
+    "who": "If you use nanoid and any caller can influence the size argument.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.341008+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package nanoid to the patched release for the major line this project uses: 3.3.12, 5.1.11. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read nanoid's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-xwg4-73v4-xw9w."
 }

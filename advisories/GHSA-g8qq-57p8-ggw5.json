@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "ApostropheCMS: Stored XSS via SVG SMIL URI-list scheme-policy bypass",
-    "plain": "A moderate-severity advisory affects sanitize-html. Fixed in sanitize-html 2.17.7. The source summary below has the details.",
-    "who": "Projects that install sanitize-html from npm in an affected version range, directly or through another package.",
+    "headline": "sanitize-html can keep a javascript link inside SVG animation",
+    "plain": "When SVG animation is allowed, an animation that sets a link can carry a list of destinations. sanitize-html checks that list as one flat address, so a list that starts with a safe fragment can pass while a later javascript destination is kept. Activating the sanitized link can run that destination. Scheme checks on the values attribute do not stop this.",
+    "who": "If you use sanitize-html with SVG animation allowed and scheme checks on animation values.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T19:50:14.340662+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package sanitize-html to version 2.17.7 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read sanitize-html's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-g8qq-57p8-ggw5."
 }
