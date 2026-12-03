@@ -111,11 +111,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Next.js: Remote Code Execution in next/og ImageResponse",
-    "plain": "A critical-severity advisory affects next. Fixed in next 16.3.6. The source summary below has the details.",
-    "who": "Projects that install next from npm in an affected version range, directly or through another package.",
+    "headline": "Next.js image generation can run code from attacker SVG input",
+    "plain": "The Node image-response implementation in Next.js is hit by an upstream bug that can lead to remote code execution. An app is exposed when it places attacker-controlled values into SVG content, attributes, or styles while generating an image. The Edge implementation is not affected. Apps that never pass attacker-controlled values into those SVG fields are not affected either.",
+    "who": "If you use Next.js on Node to generate images and put request data into SVG content, attributes, or styles.",
     "urgency": "patch-now",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.007108+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package next to version 16.3.6 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read next's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-vcvr-r3jv-pc5j."
 }

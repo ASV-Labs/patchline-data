@@ -169,11 +169,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Axios: Prototype Pollution Gadget in axios toFormData Options",
-    "plain": "A high-severity advisory affects axios. Fixed in axios 0.34.0 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install axios from npm in an affected version range, directly or through another package.",
+    "headline": "Axios form encoding can change or fail after prototype pollution",
+    "plain": "Axios does not create prototype pollution. If the prototype is already polluted, form serialization can inherit options that rename fields or throw when a nested form is too deep. Renamed fields can make the receiver store different data than the app sent, and a depth error can deny service for that request.",
+    "who": "If you use Axios to serialize objects into multipart or URL-encoded form bodies.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.005966+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package axios to the patched release for the major line this project uses: 0.34.0, 1.20.0. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read axios's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-x97p-jq2g-jp4f."
 }

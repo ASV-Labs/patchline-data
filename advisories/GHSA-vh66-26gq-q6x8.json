@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Axios: Prototype pollution gadget in fetch adapter can alter outbound requests",
-    "plain": "A moderate-severity advisory affects axios. Fixed in axios 1.20.0. The source summary below has the details.",
-    "who": "Projects that install axios from npm in an affected version range, directly or through another package.",
+    "headline": "Axios fetch adapter can swap request headers after prototype pollution",
+    "plain": "Axios does not create prototype pollution. Its fetch adapter reads inherited properties when it builds a request, so a prior pollution bug in the same process can add attacker headers and drop headers the app set. That can affect authorization, caching, or other header-based controls. The Node HTTP adapter is not affected.",
+    "who": "If you use Axios with the fetch adapter in a process that could already have prototype pollution.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.004823+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package axios to version 1.20.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read axios's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-vh66-26gq-q6x8."
 }

@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Axios: Denial of Service via Unhandled 'error' Event in HTTP/2 ClientHttp2Session Initial…",
-    "plain": "A high-severity advisory affects axios. Fixed in axios 1.20.0. The source summary below has the details.",
-    "who": "Projects that install axios from npm in an affected version range, directly or through another package.",
+    "headline": "Axios HTTP/2 can crash the Node process on a failed session",
+    "plain": "With HTTP/2 enabled, Axios opens a client session and does not handle its error event. A malicious, down, or non-HTTP/2 endpoint can emit that error and terminate the Node process instead of failing the request normally. An attacker who can choose the destination, or who runs that server, may crash the app. Default HTTP/1.1 use is not affected.",
+    "who": "If you use Axios on Node with HTTP/2 turned on.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.006710+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package axios to version 1.20.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read axios's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-542g-h47m-68v8."
 }

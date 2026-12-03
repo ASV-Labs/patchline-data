@@ -186,11 +186,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "PyJWT: Malformed RSA JWK aborts parsing of an entire JWK Set",
-    "plain": "A moderate-severity advisory affects pyjwt. Fixed in pyjwt 2.14.0. The source summary below has the details.",
-    "who": "Projects that install pyjwt from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "PyJWT can drop a whole key set when one RSA key is malformed",
+    "plain": "When PyJWT loads a key set, it is supposed to skip a key it cannot use. A malformed RSA key can raise a plain value error that is not caught, so parsing of the entire set stops. Apps that needed the other keys in that set can then fail to verify tokens. The bad key is one that includes some private fields but not the factors needed to rebuild it.",
+    "who": "If you use PyJWT to load a key set that might include a malformed RSA key.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.010431+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pyjwt to version 2.14.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pyjwt's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-w6j9-cwv2-h6wq."
 }

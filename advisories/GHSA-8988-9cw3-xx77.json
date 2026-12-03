@@ -202,11 +202,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "urllib3: HTTPS proxy TLS configuration may be ignored or overridden",
-    "plain": "A high-severity advisory affects urllib3. Fixed in urllib3 2.8.0. The source summary below has the details.",
-    "who": "Projects that install urllib3 from PyPI in an affected version range, directly or through another package.",
+    "headline": "urllib3 can apply the wrong TLS checks to an HTTPS proxy",
+    "plain": "urllib3 lets you set TLS for an HTTPS proxy separately from TLS for the target server. Those settings can get mixed, so the proxy connection may use the target's certificate policy, hostname checks, or client certificate. Turning off certificate checks for the target can also stick on the shared context and weaken later proxy connections. An attacker who can intercept the path to the proxy may then impersonate it.",
+    "who": "If you use urllib3 through an HTTPS proxy and set TLS options separately for the proxy and the destination.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.007816+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package urllib3 to version 2.8.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read urllib3's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-8988-9cw3-xx77."
 }

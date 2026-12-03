@@ -186,11 +186,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "PyJWT: PyJWK accepts empty HMAC keys, bypassing PyJWT's empty-key validation",
-    "plain": "A high-severity advisory affects pyjwt. Fixed in pyjwt 2.14.0. The source summary below has the details.",
-    "who": "Projects that install pyjwt from PyPI in an affected version range, directly or through another package.",
+    "headline": "PyJWT can accept tokens signed with an empty HMAC key",
+    "plain": "PyJWT rejects an empty HMAC key when it is passed as raw text or bytes, but accepts the same empty key when it arrives as a symmetric JWK. With the default minimum-length check off, verification continues and only warns. Anyone can compute that signature and mint tokens with any claims. This matters only if the app already has an empty HMAC key, such as a missing secret stored as an empty value.",
+    "who": "If you use PyJWT to verify HMAC tokens through a JWK or a key set that might contain an empty key.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.008359+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pyjwt to version 2.14.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pyjwt's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-9j54-fg26-wv3r."
 }

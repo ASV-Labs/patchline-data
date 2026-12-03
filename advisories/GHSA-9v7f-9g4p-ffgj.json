@@ -179,11 +179,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "PyJWT: PyJWKClient follows redirects when fetching JWKS",
-    "plain": "A high-severity advisory affects pyjwt. Fixed in pyjwt 2.14.0. The source summary below has the details.",
-    "who": "Projects that install pyjwt from PyPI in an affected version range, directly or through another package.",
+    "headline": "PyJWT key fetch follows redirects and can trust the wrong keys",
+    "plain": "The client that fetches a remote key set follows redirects without checking where they go. If an attacker can influence that endpoint's response, the redirected request can expose caller-supplied headers, and the redirected body can be treated as the real signing keys. That can poison key trust and, in mixed setups, lead to forged tokens. A key id in the token alone does not trigger this.",
+    "who": "If you use PyJWT's remote key client against an endpoint an attacker might redirect.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.009452+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pyjwt to version 2.14.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pyjwt's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-9v7f-9g4p-ffgj."
 }

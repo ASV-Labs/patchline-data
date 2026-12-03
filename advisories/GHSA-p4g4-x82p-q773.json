@@ -186,11 +186,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "PyJWT: Public keys in DER form are accepted as HMAC secrets, bypassing the CVE-2022-29217…",
-    "plain": "A high-severity advisory affects pyjwt. Fixed in pyjwt 2.14.0. The source summary below has the details.",
-    "who": "Projects that install pyjwt from PyPI in an affected version range, directly or through another package.",
+    "headline": "PyJWT can accept forgeries signed with a binary public key",
+    "plain": "PyJWT blocks asymmetric keys from being HMAC secrets by searching for text markers such as a PEM header. The same key in DER form is binary and has no such marker, so it is used as the HMAC secret. If the app already allows HMAC with that same RSA or elliptic-curve public key, an attacker can forge a token using the public key. The app must hold the key as DER bytes, not as PEM text.",
+    "who": "If you use PyJWT, allow HMAC alongside an asymmetric algorithm, and store the public key as DER bytes rather than PEM text.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.009670+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pyjwt to version 2.14.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pyjwt's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-p4g4-x82p-q773."
 }

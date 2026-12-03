@@ -179,11 +179,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "PyJWT: PyJWKClient still amplifies unauthenticated JWKS fetches on unknown kid values (in…",
-    "plain": "A moderate-severity advisory affects pyjwt. Fixed in pyjwt 2.14.0. The source summary below has the details.",
-    "who": "Projects that install pyjwt from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "PyJWT still downloads keys again for every unknown key id",
+    "plain": "An earlier fix stopped one way of forcing repeated key-set downloads, but an unknown key id still triggers a fresh fetch every time. The id comes from the token header before the signature is checked, so no valid token is required. The same unknown id fetches again on every call because the failure is not cached. An attacker can use that to amplify load on the key endpoint.",
+    "who": "If you use PyJWT's remote key client and resolve signing keys from unverified token headers.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.010096+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pyjwt to version 2.14.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pyjwt's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-2gx3-rcp4-g85q."
 }

@@ -186,11 +186,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "PyJWT accepts public JWK containers as HMAC secrets",
-    "plain": "A high-severity advisory affects pyjwt. Fixed in pyjwt 2.14.0. The source summary below has the details.",
-    "who": "Projects that install pyjwt from PyPI in an affected version range, directly or through another package.",
+    "headline": "PyJWT wrapped public keys can be used to forge HMAC tokens",
+    "plain": "If an app allows both HMAC and asymmetric algorithms and passes raw public key JSON as the key, some wrapped forms of that public key are accepted as an HMAC secret. A key set, an array, or another container that hides the top-level key type is enough. An attacker who knows the public key can then forge HMAC tokens. Apps that keep symmetric and asymmetric verification on separate paths are not affected.",
+    "who": "If you use PyJWT, allow HMAC and asymmetric algorithms together, and pass public key JSON as the verification key.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.009250+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pyjwt to version 2.14.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pyjwt's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-w2cx-738m-mc7w."
 }

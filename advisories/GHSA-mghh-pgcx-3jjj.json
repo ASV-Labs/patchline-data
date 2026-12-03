@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Axios: ReDoS (O(N²)) in shouldBypassProxy host normalization, reachable via untrusted red…",
-    "plain": "A high-severity advisory affects axios. Fixed in axios 1.20.0. The source summary below has the details.",
-    "who": "Projects that install axios from npm in an affected version range, directly or through another package.",
+    "headline": "Axios can stall Node on a redirect while checking proxy bypass",
+    "plain": "Axios rechecks proxy-bypass rules when it follows a redirect, and that check can take a long time on a hostname made of many dots. A malicious server can return such a redirect and block the Node event loop while the check runs. Other work on that thread waits. This affects availability only.",
+    "who": "If you use Axios on Node with an environment proxy, a non-empty no-proxy list, and redirects enabled.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.005786+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package axios to version 1.20.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read axios's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-mghh-pgcx-3jjj."
 }

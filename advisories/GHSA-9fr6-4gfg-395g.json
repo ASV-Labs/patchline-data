@@ -161,11 +161,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Axios: Prototype-Pollution Gadget in the Default Instance Allows Inherited Object.prototy…",
-    "plain": "A moderate-severity advisory affects axios. Fixed in axios 0.34.0 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install axios from npm in an affected version range, directly or through another package.",
+    "headline": "Axios can send DELETE or POST instead of GET after pollution",
+    "plain": "Axios does not create prototype pollution. If something else in the same process has set an inherited method, default-instance calls that omit a method can send a state-changing method instead of GET. Depending on the endpoint, that can write or delete data the app meant only to read. Calls that set their own method, and method aliases such as get, are not affected.",
+    "who": "If you use the default Axios instance and call it without setting a method.",
     "urgency": "when-convenient",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.005285+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package axios to the patched release for the major line this project uses: 0.34.0, 1.20.0. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read axios's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-9fr6-4gfg-395g."
 }

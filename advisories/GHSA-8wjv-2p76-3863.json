@@ -186,11 +186,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "PyJWT: Uncaught RecursionError in jwt.decode() on deeply nested token header",
-    "plain": "A moderate-severity advisory affects pyjwt. Fixed in pyjwt 2.14.0. The source summary below has the details.",
-    "who": "Projects that install pyjwt from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "PyJWT can escape token error handling on a deeply nested header",
+    "plain": "PyJWT parses the token header before it checks any signature, and it only converts value errors into its own decode error. Nesting past the interpreter's limit raises a recursion error instead, which is not a token error and is not caught by the usual handler. No key and no valid signature are needed. One unsigned token can turn a rejection into a server error and a traceback in the log.",
+    "who": "If you use PyJWT to decode untrusted tokens, especially tokens sent in a request body rather than a header.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.008575+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package pyjwt to version 2.14.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read pyjwt's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-8wjv-2p76-3863."
 }

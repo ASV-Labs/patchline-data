@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Axios: HTTP/2 adapter bypasses configured DNS lookup and proxy controls",
-    "plain": "A high-severity advisory affects axios. Fixed in axios 1.20.0. The source summary below has the details.",
-    "who": "Projects that install axios from npm in an affected version range, directly or through another package.",
+    "headline": "Axios HTTP/2 can skip DNS and proxy controls on outbound requests",
+    "plain": "On HTTP/2, Axios drops the DNS lookup and proxy routing it applies on HTTP/1. If a user can influence the destination, the app can connect straight to hosts those controls would have blocked, including cloud metadata or internal services. This is not present in every Axios app. It needs HTTP/2 and a lookup or proxy policy that was meant to constrain those URLs.",
+    "who": "If you use Axios on Node with HTTP/2 and rely on a custom DNS lookup or a proxy to limit where requests go.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.006288+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package axios to version 1.20.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read axios's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-3pq3-5fj3-cg6v."
 }

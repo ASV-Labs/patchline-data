@@ -125,11 +125,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Axios: ReDoS in fromDataURI data: URL parser freezes the Node event loop (DoS)",
-    "plain": "A high-severity advisory affects axios. Fixed in axios 1.20.0. The source summary below has the details.",
-    "who": "Projects that install axios from npm in an affected version range, directly or through another package.",
+    "headline": "Axios can freeze Node while parsing a malformed data URL",
+    "plain": "Axios parses data URLs with a regular expression that tries many splits on a long string of slashes with no comma. If an app passes an untrusted URL to Axios, one request can block the Node event loop until parsing finishes, stalling other requests and health checks. This affects availability only. It does not disclose or change data.",
+    "who": "If you use Axios on Node and pass untrusted URL strings into requests.",
     "urgency": "this-week",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T01:50:14.005593+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package axios to version 1.20.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read axios's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-c29m-xwm3-cm6r."
 }
