@@ -191,11 +191,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vLLM: Derender endpoints decode caller-supplied GenerateResponse token IDs without output…",
-    "plain": "A moderate-severity advisory affects vllm. Fixed in vllm 0.26.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "vLLM: derender endpoints accept unbounded token lists",
+    "plain": "The derender endpoints accept caller-supplied generation results and detokenize every nested token list with no limit on length, choice count, or response size. Normal generation enforces those bounds; these routes do not. An authenticated caller can force CPU and memory use proportional to the payload they send, not to a real model response.",
+    "who": "If you use vLLM derender routes and callers can send generation-shaped payloads.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T13:50:14.265596+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.26.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-8737-qx52-hjff."
 }

@@ -112,11 +112,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Hono: Query parser reads parameters after the URL fragment, causing cache-key and proxy i…",
-    "plain": "A moderate-severity advisory affects hono. Fixed in hono 4.13.5. The source summary below has the details.",
-    "who": "Projects that install hono from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "Hono: query parser reads parameters hidden after a hash",
+    "plain": "Hono's query helpers do not stop at the URL fragment, so a question mark after a hash is treated as a query string. Proxies, browsers, and Hono's own routing ignore that fragment, so the app can act on parameters those layers never see. A cache that drops the fragment can store a response under a key that hides those parameters and later return it to other users.",
+    "who": "If you use Hono query helpers and a literal hash can reach the app. Apps behind a layer that strips fragments are not affected.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T13:50:14.264208+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package hono to version 4.13.5 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read hono's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-crvj-82cr-hjcx."
 }

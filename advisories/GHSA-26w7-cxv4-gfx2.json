@@ -106,11 +106,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Astro: Remote code execution through AVIF image optimization",
-    "plain": "A critical-severity advisory affects astro. Fixed in astro 7.2.8. The source summary below has the details.",
-    "who": "Projects that install astro from npm in an affected version range, directly or through another package.",
+    "headline": "Astro: malicious AVIF can run code during image optimization",
+    "plain": "A flaw in the image library used by Astro's default Sharp image service can run code when a malicious AVIF image is optimized. Projects are affected when an attacker can cause Astro to process an untrusted AVIF image. The code runs in the process that optimizes images.",
+    "who": "If you use Astro image optimization on AVIF files a visitor can supply.",
     "urgency": "patch-now",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T13:50:14.263247+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package astro to version 7.2.8 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read astro's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-26w7-cxv4-gfx2."
 }

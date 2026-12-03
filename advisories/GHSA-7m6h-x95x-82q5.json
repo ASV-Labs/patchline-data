@@ -195,11 +195,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "vLLM: Cross-User Data Leak Vulnerability",
-    "plain": "A moderate-severity advisory affects vllm. Fixed in vllm 0.27.0. The source summary below has the details.",
-    "who": "Projects that install vllm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "vLLM: one user's output can leak into another user's response",
+    "plain": "An integer overflow in a vLLM GPU activation kernel can mix one request's data into another request in the same batch. The last request can receive part or all of the first user's inference result. On a shared server, one caller can read another caller's model output.",
+    "who": "If you use vLLM to serve more than one user in the same batch.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T13:50:14.264876+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.27.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-7m6h-x95x-82q5."
 }

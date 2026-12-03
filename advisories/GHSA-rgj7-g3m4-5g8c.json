@@ -112,11 +112,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "sharp: Vulnerabilities in libheif: GHSA-g89c-p67h-r497 and GHSA-2jg2-4ch7-h545",
-    "plain": "A high-severity advisory affects sharp. Fixed in sharp 0.35.4. The source summary below has the details.",
-    "who": "Projects that install sharp from npm in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "sharp: untrusted image can lead to code execution on Linux",
+    "plain": "An image library bundled with sharp has flaws that can run code on glibc-based Linux under some conditions. sharp does not make network requests, so the risk is decoding untrusted images, including AVIF. Apps that pass untrusted images to sharp are affected.",
+    "who": "If you use sharp to process untrusted images on Linux.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-03T13:50:14.263673+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package sharp to version 0.35.4 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read sharp's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-rgj7-g3m4-5g8c."
 }

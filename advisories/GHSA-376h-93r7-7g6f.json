@@ -120,11 +120,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Astro: Authorization bypass from missing path-segment boundary check when stripping the c…",
-    "plain": "A moderate-severity advisory affects astro. Fixed in astro 7.2.4. The source summary below has the details.",
-    "who": "Projects that install astro from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "Astro: base path check can bypass middleware authorization",
+    "plain": "Astro strips a configured base path with a prefix check that does not require a path-segment boundary. With a base of /app, a request to /appX/admin is routed as /admin, while middleware still sees /appX/admin. Authorization that checks only the public pathname can be skipped by an unauthenticated attacker.",
+    "who": "If you use Astro with a non-root base and middleware that authorizes by public pathname.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T13:50:14.263520+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package astro to version 7.2.4 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read astro's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-376h-93r7-7g6f."
 }

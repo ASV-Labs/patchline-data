@@ -161,11 +161,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers",
-    "plain": "A critical-severity advisory affects next. Fixed in next 15.5.24 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install next from npm in an affected version range, directly or through another package.",
+    "headline": "Next.js: unauthenticated attacker can run code on Windows",
+    "plain": "Next.js apps using the Pages or App router without Cache Component can be driven to remote code execution when the server uses a Windows filesystem. The attacker does not need an account. The advisory reports no known workaround for affected Windows-hosted apps.",
+    "who": "If you use Next.js Pages or App router on Windows without Cache Component.",
     "urgency": "patch-now",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-03T13:50:14.264534+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package next to the patched release for the major line this project uses: 15.5.24, 16.3.3. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read next's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-p293-qw3h-jr36."
 }

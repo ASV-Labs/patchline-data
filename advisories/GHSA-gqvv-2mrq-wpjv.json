@@ -112,11 +112,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "Hono: Incomplete fix for CVE-2026-39408: toSSG() still writes files outside the output di…",
-    "plain": "A moderate-severity advisory affects hono. Fixed in hono 4.13.5. The source summary below has the details.",
-    "who": "Projects that install hono from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "Hono: static build can write files outside the output folder",
+    "plain": "An earlier fix for Hono static site generation does not cover every parent-directory sequence. A route parameter with several consecutive parent-directory segments can pass the output-directory check while the filesystem writes outside that folder. If those values come from a CMS, an API, or user submissions, the build can create or overwrite files elsewhere.",
+    "who": "If you use Hono static site generation with route parameters you do not fully control.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T13:50:14.263847+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package hono to version 4.13.5 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read hono's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-gqvv-2mrq-wpjv."
 }

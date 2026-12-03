@@ -179,11 +179,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "LiteLLM Proxy has server-side request forgery via the userconfig request parameter",
-    "plain": "A moderate-severity advisory affects litellm. Fixed in litellm 1.83.9. The source summary below has the details.",
-    "who": "Projects that install litellm from PyPI in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "LiteLLM: logged-in caller can redirect the proxy to any host",
+    "plain": "LiteLLM Proxy checks two top-level fields that set where a request is sent, but it does not check the same address when it is nested inside the user config object. A caller with a valid virtual key can put that address in the body and make the proxy call a host of their choosing. The proxy can then reach internal or external hosts the caller cannot access directly.",
+    "who": "If you use LiteLLM Proxy and issue virtual keys.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-03T13:50:14.261483+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the PyPI package litellm to version 1.83.9 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read litellm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-hx8v-g79f-8w5f."
 }
