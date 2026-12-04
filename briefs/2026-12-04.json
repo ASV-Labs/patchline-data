@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T13:50:14.808651+00:00",
+  "new_since": "2026-12-03T13:50:14.295963+00:00",
+  "quiet": false,
+  "new": [
+    "GHSA-hrxw-jjj6-2g2j",
+    "GHSA-m6qr-m48x-3xhh",
+    "GHSA-xfcm-rmv3-crmq",
+    "GHSA-25v4-hrwm-qj9f",
+    "GHSA-qm7q-q8h9-jg8q"
+  ],
+  "top": "GHSA-ghv9-86vm-4v8m",
+  "hardening": "webhook-signatures",
+  "counts": {
+    "new_24h": 5,
+    "last_7d": 37,
+    "library": 364
+  }
+}
