@@ -186,11 +186,13 @@
   },
   "first_seen": "2026-11-29T03:44:10.216855+00:00",
   "copy": {
-    "headline": "ChromaDB's SimpleRBACAuthorizationProvider doesn't check which tenant, database, or colle…",
-    "plain": "A high-severity advisory affects chromadb. There is no fixed release yet. The source summary below has the details.",
-    "who": "Projects that install chromadb from PyPI in an affected version range, directly or through another package.",
+    "headline": "ChromaDB role checks let users act across tenants",
+    "plain": "ChromaDB's SimpleRBACAuthorizationProvider, in 0.5.0 and later, checks whether a user holds a permission but never checks which tenant, database, or collection that permission applies to. A user can therefore perform actions across tenants. No fixed version is listed.",
+    "who": "If you use ChromaDB with SimpleRBACAuthorizationProvider to limit access by tenant, database, or collection.",
     "urgency": "watch",
-    "source": "template"
+    "source": "agent",
+    "written_at": "2026-12-04T01:50:14.458216+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "There is no fixed release of the PyPI package chromadb yet. Do not upgrade or remove it. List every place this project uses chromadb and which version is installed, and report back so I can decide on a workaround. Advisory: GHSA-xph7-9rjv-w5fr."
 }

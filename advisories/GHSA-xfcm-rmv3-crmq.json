@@ -1,0 +1,173 @@
+{
+  "id": "GHSA-xfcm-rmv3-crmq",
+  "osv_id": "GHSA-xfcm-rmv3-crmq",
+  "aliases": [
+    "CVE-2026-142596"
+  ],
+  "cves": [
+    "CVE-2026-142596"
+  ],
+  "feed_summary": "Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`",
+  "feed_details": "### Summary\n\nSince Mongoose 8.5.0, the `sanitizeProjection` option prevents untrusted projections from including fields that the schema deselects with `select: false`, like password hashes and reset tokens. Several projection forms got around that check, so a user-controlled projection could still return `select: false` fields even with `sanitizeProjection` enabled.\n\nMongoose versions before 8.5.0 do **not** make `sanitizeProjection` block including `select: false` keys - hiding `select: false` keys was a new feature introduced in Mongoose 8.5.0.\n\n### Details\n\nGiven:\n\n```javascript\nconst User = mongoose.model('User', new Schema({\n  name: String,\n  password: { type: String, select: false },\n  profile: { bio: String, ssn: { type: String, select: false } },\n  secrets: { type: Map, of: String, select: false },\n  recoveryCodes: { type: [String], select: false },\n  tags: [String],\n  comments: [{ text: String, secret: { type: String, select: false } }]\n}));\n```\n\neach of the following returned `select: false` data with `sanitizeProjection` enabled:\n\n| Projection | Why it got through |\n| --- | --- |\n| `select('-name +password')` | `+path` was only blocked in inclusive projections |\n| `select('-+password')` | Collapsing `-` paths turned it into `+password` |\n| `select('+secrets')` | `+path` was not blocked for map paths |\n| `select({ name: { $concat: ['$password'] } })`, `select({ name: ['$password'] })` | Object and array values are aggregation expressions; only string values were sanitized |\n| `select({ tags: { $slice: ['$recoveryCodes', 1] } })` | A two-element `$slice` with an expression is an aggregation expression |\n| `select({ name: { $meta: 'sortKey' } }).sort({ password: 1 })`, `{ $meta: 'indexKey' }` | `$meta` returned sort and index key values |\n| `select({ name: '$password' })` called before `sanitizeProjection(true)` | String values were only sanitized if the option was set first |\n| `select({ profile: { ssn: 1 } })`, `select({ profile: { bio: '$password' } })` | Nested sub-projections were not checked |\n| `select('profile')` | Selecting a parent path included its `select: false` children |\n| `select({ 'comments.$': 1 })` | The positional projection returned the whole array element |\n| `select(JSON.parse('{\"__proto__\":{\"password\":0}}'))` | An own `__proto__` key re-pointed the projection object's prototype, hiding `select: false` exclusions |\n| `select({ profile: { bio: 0 } })` | Nested exclusion objects were treated as inclusive, so `select: false` exclusions were not added |\n| `select({ tags: { $elemMatch: { $eq: 'a' } }, name: 0 })` | Treated as inclusive, but MongoDB treats it as exclusive |\n| `select({ name: { x: 1, $elemMatch: { $eq: 'a' } } })` | The `$elemMatch` cast error was swallowed and the whole projection was dropped |\n| `schemaLevelProjections(false)` with any expression above | Disabling schema-level projections also disabled `sanitizeProjection` |\n| `User.findOne({ __t: 'Admin' })` | `select: false` fields defined only on a discriminator were not excluded, even when the filter selects that discriminator |\n\nFor example:\n\n```javascript\nawait User.findOne().sanitizeProjection(true).select('-name +password');\n// { password: '<password hash>', ... }\n\nawait User.findOne().sanitizeProjection(true).select({ name: { $concat: ['$password'] } });\n// { name: '<password hash>' }\n```\n\nNested exclusion objects, `$elemMatch` combined with an exclusion, `$elemMatch` cast errors, and discriminator filters also affect queries that do not use `sanitizeProjection`, because they cause Mongoose to leave out the `select: false` exclusions it normally adds.\n\n### Proof of concept\n\nRequires a MongoDB server on `localhost` and `npm install mongoose@9.12.1` (or any affected version).\n\n```javascript\nconst mongoose = require('mongoose');\nconst { Schema } = mongoose;\n\n(async () => {\n  await mongoose.connect('mongodb://127.0.0.1:27017/sanitize_projection_poc');\n\n  const User = mongoose.model('User', new Schema({\n    name: String,\n    passw",
+  "published": "2026-12-04T00:02:36Z",
+  "modified": "2026-12-04T00:15:20.510664407Z",
+  "severity": "HIGH",
+  "severity_source": "feed (GHSA-xfcm-rmv3-crmq)",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "mongoose",
+      "layer": "database",
+      "introduced": [
+        "8.5.0"
+      ],
+      "fixed": [
+        "8.24.10"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/mongoose"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "mongoose",
+      "layer": "database",
+      "introduced": [
+        "9.0.0"
+      ],
+      "fixed": [
+        "9.12.2"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/mongoose"
+    }
+  ],
+  "versions": [
+    "8.24.10",
+    "8.5.0",
+    "9.0.0",
+    "9.12.2"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/Automattic/mongoose/security/advisories/GHSA-xfcm-rmv3-crmq"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142596"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Automattic/mongoose/commit/c369da407ee8bea907bb5af7bb94ce5deeb3e0e4"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Automattic/mongoose/commit/c5483b71438ececde3a272feef65e14666614093"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/Automattic/mongoose"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Automattic/mongoose/releases/tag/8.24.10"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Automattic/mongoose/releases/tag/9.12.2"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-xfcm-rmv3-crmq",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-xfcm-rmv3-crmq": {
+      "osv_id": "GHSA-xfcm-rmv3-crmq",
+      "aliases": [
+        "CVE-2026-142596"
+      ],
+      "summary": "Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`",
+      "details": "### Summary\n\nSince Mongoose 8.5.0, the `sanitizeProjection` option prevents untrusted projections from including fields that the schema deselects with `select: false`, like password hashes and reset tokens. Several projection forms got around that check, so a user-controlled projection could still return `select: false` fields even with `sanitizeProjection` enabled.\n\nMongoose versions before 8.5.0 do **not** make `sanitizeProjection` block including `select: false` keys - hiding `select: false` keys was a new feature introduced in Mongoose 8.5.0.\n\n### Details\n\nGiven:\n\n```javascript\nconst User = mongoose.model('User', new Schema({\n  name: String,\n  password: { type: String, select: false },\n  profile: { bio: String, ssn: { type: String, select: false } },\n  secrets: { type: Map, of: String, select: false },\n  recoveryCodes: { type: [String], select: false },\n  tags: [String],\n  comments: [{ text: String, secret: { type: String, select: false } }]\n}));\n```\n\neach of the following returned `select: false` data with `sanitizeProjection` enabled:\n\n| Projection | Why it got through |\n| --- | --- |\n| `select('-name +password')` | `+path` was only blocked in inclusive projections |\n| `select('-+password')` | Collapsing `-` paths turned it into `+password` |\n| `select('+secrets')` | `+path` was not blocked for map paths |\n| `select({ name: { $concat: ['$password'] } })`, `select({ name: ['$password'] })` | Object and array values are aggregation expressions; only string values were sanitized |\n| `select({ tags: { $slice: ['$recoveryCodes', 1] } })` | A two-element `$slice` with an expression is an aggregation expression |\n| `select({ name: { $meta: 'sortKey' } }).sort({ password: 1 })`, `{ $meta: 'indexKey' }` | `$meta` returned sort and index key values |\n| `select({ name: '$password' })` called before `sanitizeProjection(true)` | String values were only sanitized if the option was set first |\n| `select({ profile: { ssn: 1 } })`, `select({ profile: { bio: '$password' } })` | Nested sub-projections were not checked |\n| `select('profile')` | Selecting a parent path included its `select: false` children |\n| `select({ 'comments.$': 1 })` | The positional projection returned the whole array element |\n| `select(JSON.parse('{\"__proto__\":{\"password\":0}}'))` | An own `__proto__` key re-pointed the projection object's prototype, hiding `select: false` exclusions |\n| `select({ profile: { bio: 0 } })` | Nested exclusion objects were treated as inclusive, so `select: false` exclusions were not added |\n| `select({ tags: { $elemMatch: { $eq: 'a' } }, name: 0 })` | Treated as inclusive, but MongoDB treats it as exclusive |\n| `select({ name: { x: 1, $elemMatch: { $eq: 'a' } } })` | The `$elemMatch` cast error was swallowed and the whole projection was dropped |\n| `schemaLevelProjections(false)` with any expression above | Disabling schema-level projections also disabled `sanitizeProjection` |\n| `User.findOne({ __t: 'Admin' })` | `select: false` fields defined only on a discriminator were not excluded, even when the filter selects that discriminator |\n\nFor example:\n\n```javascript\nawait User.findOne().sanitizeProjection(true).select('-name +password');\n// { password: '<password hash>', ... }\n\nawait User.findOne().sanitizeProjection(true).select({ name: { $concat: ['$password'] } });\n// { name: '<password hash>' }\n```\n\nNested exclusion objects, `$elemMatch` combined with an exclusion, `$elemMatch` cast errors, and discriminator filters also affect queries that do not use `sanitizeProjection`, because they cause Mongoose to leave out the `select: false` exclusions it normally adds.\n\n### Proof of concept\n\nRequires a MongoDB server on `localhost` and `npm install mongoose@9.12.1` (or any affected version).\n\n```javascript\nconst mongoose = require('mongoose');\nconst { Schema } = mongoose;\n\n(async () => {\n  await mongoose.connect('mongodb://127.0.0.1:27017/sanitize_projection_poc');\n\n  const User = mongoose.model('User', new Schema({\n    name: String,\n    passw",
+      "published": "2026-12-04T00:02:36Z",
+      "modified": "2026-12-04T00:15:20.510664407Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "mongoose",
+          "layer": "database",
+          "introduced": [
+            "8.5.0"
+          ],
+          "fixed": [
+            "8.24.10"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/mongoose"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "mongoose",
+          "layer": "database",
+          "introduced": [
+            "9.0.0"
+          ],
+          "fixed": [
+            "9.12.2"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/mongoose"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/Automattic/mongoose/security/advisories/GHSA-xfcm-rmv3-crmq"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142596"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/Automattic/mongoose/commit/c369da407ee8bea907bb5af7bb94ce5deeb3e0e4"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/Automattic/mongoose/commit/c5483b71438ececde3a272feef65e14666614093"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/Automattic/mongoose"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/Automattic/mongoose/releases/tag/8.24.10"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/Automattic/mongoose/releases/tag/9.12.2"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-04T01:30:16.898518+00:00",
+  "copy": {
+    "headline": "mongoose can leak hidden fields past sanitizeProjection",
+    "plain": "Starting in mongoose 8.5.0, sanitizeProjection is supposed to stop untrusted projections from including fields the schema hides, such as password hashes and reset tokens. Several projection forms still get through that check. A caller who controls the projection can receive those hidden fields even with the option on.",
+    "who": "If you use mongoose with sanitizeProjection and let callers choose which fields a query returns.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-04T01:50:14.457829+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package mongoose to the patched release for the major line this project uses: 8.24.10, 9.12.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read mongoose's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-xfcm-rmv3-crmq."
+}

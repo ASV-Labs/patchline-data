@@ -1,0 +1,181 @@
+{
+  "id": "GHSA-m6qr-m48x-3xhh",
+  "osv_id": "GHSA-m6qr-m48x-3xhh",
+  "aliases": [
+    "CVE-2026-137198"
+  ],
+  "cves": [
+    "CVE-2026-137198"
+  ],
+  "feed_summary": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+  "feed_details": "### Impact\n\nOn Windows, when `cross-spawn` runs a command through `cmd.exe`, it quotes each argument and doubles the backslashes that precede a double quote or the end of the argument, so that they aren't taken as escaping the quote.\n\nSince `7.0.4`, `7.0.5` and `6.0.6`, which changed the regular expressions to fix a ReDoS vulnerability (GHSA-3xgq-45jj-v275), backslash runs weren't doubled correctly: `7.0.4` didn't double them at all, and `7.0.5`, `7.0.6` and `6.0.6` added only one backslash to each run. An argument with two or more backslashes before a double quote, or at its end, had its closing quote escaped, which let it split into extra arguments or swallow the next ones:\n\n```js\nconst spawn = require('cross-spawn');\n\n// On Windows, the program received two arguments: `x\\\\` and `--evil`\nspawn.sync('foo.cmd', ['x\\\\\\\\\" --evil']);\n```\n\nThe caller can't tell: the command still exits successfully and nothing is written to stderr. Even an ordinary directory path such as `C:\\some\\dir\\\\` makes the caller's following arguments disappear.\n\nApplications are affected if they pass untrusted input as arguments to a command that runs through `cmd.exe` on Windows, which includes every npm cmd-shim in `node_modules/.bin`. The impact depends on the program: one that accepts extra arguments may act on the injected ones, e.g. a tool called with `--check` receiving an injected `--write`, while one that rejects an unexpected argument fails instead. This doesn't allow running other commands. Other platforms aren't affected.\n\n### Patches\n\nThis is fixed in `7.1.0` and `6.0.7`, which escape backslashes with a loop that handles any number of them in linear time.\n\n### Workarounds\n\nValidate untrusted input so that only a safe subset is allowed.\n\n### Credits\n\nMOXY Studio thanks Duong Bui Thai ([LinkedIn](https://www.linkedin.com/in/thaiducng/)) for privately reporting this vulnerability, and both @trackoor and @ogffx for independently reporting and fixing it in #188 and #190.",
+  "published": "2026-12-04T00:14:09Z",
+  "modified": "2026-12-04T00:30:03.094090936Z",
+  "severity": "HIGH",
+  "severity_source": "feed (GHSA-m6qr-m48x-3xhh)",
+  "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:H/VA:L/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "cross-spawn",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "7.0.4"
+      ],
+      "fixed": [
+        "7.1.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/cross-spawn"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "cross-spawn",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "6.0.6"
+      ],
+      "fixed": [
+        "6.0.7"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/cross-spawn"
+    }
+  ],
+  "versions": [
+    "6.0.6",
+    "6.0.7",
+    "7.0.4",
+    "7.1.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-m6qr-m48x-3xhh"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137198"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/moxystudio/node-cross-spawn/issues/188"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/moxystudio/node-cross-spawn/pull/160"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/moxystudio/node-cross-spawn/pull/162"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/moxystudio/node-cross-spawn/pull/191"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/moxystudio/node-cross-spawn/pull/192"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/moxystudio/node-cross-spawn/commit/1b71aa519a2e4f97d1f3ee27f0e2fc24ba17cf1a"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-m6qr-m48x-3xhh": {
+      "osv_id": "GHSA-m6qr-m48x-3xhh",
+      "aliases": [
+        "CVE-2026-137198"
+      ],
+      "summary": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+      "details": "### Impact\n\nOn Windows, when `cross-spawn` runs a command through `cmd.exe`, it quotes each argument and doubles the backslashes that precede a double quote or the end of the argument, so that they aren't taken as escaping the quote.\n\nSince `7.0.4`, `7.0.5` and `6.0.6`, which changed the regular expressions to fix a ReDoS vulnerability (GHSA-3xgq-45jj-v275), backslash runs weren't doubled correctly: `7.0.4` didn't double them at all, and `7.0.5`, `7.0.6` and `6.0.6` added only one backslash to each run. An argument with two or more backslashes before a double quote, or at its end, had its closing quote escaped, which let it split into extra arguments or swallow the next ones:\n\n```js\nconst spawn = require('cross-spawn');\n\n// On Windows, the program received two arguments: `x\\\\` and `--evil`\nspawn.sync('foo.cmd', ['x\\\\\\\\\" --evil']);\n```\n\nThe caller can't tell: the command still exits successfully and nothing is written to stderr. Even an ordinary directory path such as `C:\\some\\dir\\\\` makes the caller's following arguments disappear.\n\nApplications are affected if they pass untrusted input as arguments to a command that runs through `cmd.exe` on Windows, which includes every npm cmd-shim in `node_modules/.bin`. The impact depends on the program: one that accepts extra arguments may act on the injected ones, e.g. a tool called with `--check` receiving an injected `--write`, while one that rejects an unexpected argument fails instead. This doesn't allow running other commands. Other platforms aren't affected.\n\n### Patches\n\nThis is fixed in `7.1.0` and `6.0.7`, which escape backslashes with a loop that handles any number of them in linear time.\n\n### Workarounds\n\nValidate untrusted input so that only a safe subset is allowed.\n\n### Credits\n\nMOXY Studio thanks Duong Bui Thai ([LinkedIn](https://www.linkedin.com/in/thaiducng/)) for privately reporting this vulnerability, and both @trackoor and @ogffx for independently reporting and fixing it in #188 and #190.",
+      "published": "2026-12-04T00:14:09Z",
+      "modified": "2026-12-04T00:30:03.094090936Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:H/VA:L/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "cross-spawn",
+          "layer": "build-and-tooling",
+          "introduced": [
+            "7.0.4"
+          ],
+          "fixed": [
+            "7.1.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/cross-spawn"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "cross-spawn",
+          "layer": "build-and-tooling",
+          "introduced": [
+            "6.0.6"
+          ],
+          "fixed": [
+            "6.0.7"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/cross-spawn"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-m6qr-m48x-3xhh"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137198"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/moxystudio/node-cross-spawn/issues/188"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/moxystudio/node-cross-spawn/pull/160"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/moxystudio/node-cross-spawn/pull/162"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/moxystudio/node-cross-spawn/pull/191"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/moxystudio/node-cross-spawn/pull/192"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/moxystudio/node-cross-spawn/commit/1b71aa519a2e4f97d1f3ee27f0e2fc24ba17cf1a"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-04T01:30:16.898518+00:00",
+  "copy": {
+    "headline": "cross-spawn can inject extra arguments on Windows",
+    "plain": "On Windows, cross-spawn quotes each argument before passing it to the command shell. A mistake in that quoting means an argument with several backslashes before a quote, or at the end, can escape its closing quote. The extra text becomes new arguments or swallows the ones that follow, and the call still looks successful. An attacker cannot start a different program, but a tool may act on the injected arguments.",
+    "who": "If you use cross-spawn and pass untrusted input as arguments to a command on Windows, including npm command shims.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-04T01:50:14.457334+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package cross-spawn to the patched release for the major line this project uses: 6.0.7, 7.1.0. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read cross-spawn's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-m6qr-m48x-3xhh."
+}
