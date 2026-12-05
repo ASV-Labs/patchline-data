@@ -1,0 +1,176 @@
+{
+  "id": "GHSA-w3gc-668g-rf8f",
+  "osv_id": "GHSA-w3gc-668g-rf8f",
+  "aliases": [
+    "CVE-2026-137197"
+  ],
+  "cves": [
+    "CVE-2026-137197"
+  ],
+  "feed_summary": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+  "feed_details": "### Impact\n\nOn Windows, cross-spawn runs commands that aren't executables, such as batch files (`.bat` and `.cmd`), through `cmd.exe`, and escapes their arguments for it. Batch files need a stricter escaping, because `cmd.exe` parses their arguments a second time. 7.1.0 and 6.0.7 fixed that escaping ([GHSA-ghv9-86vm-4v8m](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m)), but it only applies when cross-spawn detects that the command is a batch file.\n\nThe detection could be bypassed when the command isn't written as a plain program name or path, while `cmd.exe` still runs a batch file:\n\n- the command contains double quotes, e.g. `spawn('\"tool.bat\"', args)` or `spawn('\"tool\"', args)`;\n- the command contains a space, tab, `,`, `;` or `=`, where `cmd.exe` ends the command name, e.g. `spawn('npm install', args)`, which runs `npm.cmd`;\n- the command ends with a tab or other whitespace;\n- the `PATHEXT` passed in `options.env` makes `cmd.exe` find a batch file that the parent's `PATHEXT` doesn't.\n\nIn those cases the arguments were escaped for a regular program, and an argument such as `\"&calc` could run arbitrary commands.\n\nApplications are affected if they run on Windows, pass a command in one of these forms, and pass untrusted input as arguments.\n\n### Patches\n\nFixed in 7.1.1 and 6.0.8. The command is now always quoted when it runs through `cmd.exe`, so `cmd.exe` treats it as a single name. Double quotes are removed from it first, since Windows file names can't contain them, and it's looked up with the child's `PATHEXT`. As a consequence, the command must be the name or path of a single program, as documented: `spawn('npm install')` now fails with `ENOENT`, like on other platforms.\n\nVersions before 6.0.0 are not maintained and won't be fixed. Upgrade to 7.1.1, or force it with `overrides` in `package.json`.\n\n### Workarounds\n\nPass the program as the command and its arguments in `args`, without quotes, e.g. `spawn('npm', ['install', ...])`, and don't set `PATHEXT` in `options.env`.",
+  "published": "2026-12-04T19:52:52Z",
+  "modified": "2026-12-05T18:47:40.252503507Z",
+  "severity": "HIGH",
+  "severity_source": "feed (GHSA-w3gc-668g-rf8f)",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "cross-spawn",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "7.0.0"
+      ],
+      "fixed": [
+        "7.1.1"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/cross-spawn"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "cross-spawn",
+      "layer": "build-and-tooling",
+      "introduced": [],
+      "fixed": [
+        "6.0.8"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/cross-spawn"
+    }
+  ],
+  "versions": [
+    "6.0.8",
+    "7.0.0",
+    "7.1.1"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137197"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/moxystudio/node-cross-spawn/pull/196"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/moxystudio/node-cross-spawn/pull/197"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/moxystudio/node-cross-spawn/commit/4a15965b05415e9f817315206771b25558804b16"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/moxystudio/node-cross-spawn/commit/d0ead352a7380492cbb0f6548fa86f19448323c9"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/moxystudio/node-cross-spawn"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/moxystudio/node-cross-spawn/releases/tag/v6.0.8"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-w3gc-668g-rf8f": {
+      "osv_id": "GHSA-w3gc-668g-rf8f",
+      "aliases": [
+        "CVE-2026-137197"
+      ],
+      "summary": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+      "details": "### Impact\n\nOn Windows, cross-spawn runs commands that aren't executables, such as batch files (`.bat` and `.cmd`), through `cmd.exe`, and escapes their arguments for it. Batch files need a stricter escaping, because `cmd.exe` parses their arguments a second time. 7.1.0 and 6.0.7 fixed that escaping ([GHSA-ghv9-86vm-4v8m](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m)), but it only applies when cross-spawn detects that the command is a batch file.\n\nThe detection could be bypassed when the command isn't written as a plain program name or path, while `cmd.exe` still runs a batch file:\n\n- the command contains double quotes, e.g. `spawn('\"tool.bat\"', args)` or `spawn('\"tool\"', args)`;\n- the command contains a space, tab, `,`, `;` or `=`, where `cmd.exe` ends the command name, e.g. `spawn('npm install', args)`, which runs `npm.cmd`;\n- the command ends with a tab or other whitespace;\n- the `PATHEXT` passed in `options.env` makes `cmd.exe` find a batch file that the parent's `PATHEXT` doesn't.\n\nIn those cases the arguments were escaped for a regular program, and an argument such as `\"&calc` could run arbitrary commands.\n\nApplications are affected if they run on Windows, pass a command in one of these forms, and pass untrusted input as arguments.\n\n### Patches\n\nFixed in 7.1.1 and 6.0.8. The command is now always quoted when it runs through `cmd.exe`, so `cmd.exe` treats it as a single name. Double quotes are removed from it first, since Windows file names can't contain them, and it's looked up with the child's `PATHEXT`. As a consequence, the command must be the name or path of a single program, as documented: `spawn('npm install')` now fails with `ENOENT`, like on other platforms.\n\nVersions before 6.0.0 are not maintained and won't be fixed. Upgrade to 7.1.1, or force it with `overrides` in `package.json`.\n\n### Workarounds\n\nPass the program as the command and its arguments in `args`, without quotes, e.g. `spawn('npm', ['install', ...])`, and don't set `PATHEXT` in `options.env`.",
+      "published": "2026-12-04T19:52:52Z",
+      "modified": "2026-12-05T18:47:40.252503507Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "cross-spawn",
+          "layer": "build-and-tooling",
+          "introduced": [
+            "7.0.0"
+          ],
+          "fixed": [
+            "7.1.1"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/cross-spawn"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "cross-spawn",
+          "layer": "build-and-tooling",
+          "introduced": [],
+          "fixed": [
+            "6.0.8"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/cross-spawn"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137197"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/moxystudio/node-cross-spawn/pull/196"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/moxystudio/node-cross-spawn/pull/197"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/moxystudio/node-cross-spawn/commit/4a15965b05415e9f817315206771b25558804b16"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/moxystudio/node-cross-spawn/commit/d0ead352a7380492cbb0f6548fa86f19448323c9"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/moxystudio/node-cross-spawn"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/moxystudio/node-cross-spawn/releases/tag/v6.0.8"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-05T19:30:17.754024+00:00",
+  "copy": {
+    "headline": "cross-spawn on Windows can run arbitrary commands from arguments",
+    "plain": "On Windows, cross-spawn sends some commands through the command processor and escapes arguments as if they were for a normal program. That detection fails when the command is not a plain program name or path, such as when it contains quotes, spaces, or marks like a comma or semicolon, or when it ends in whitespace. If the app also passes untrusted input as arguments, those arguments can run as arbitrary commands.",
+    "who": "If you use cross-spawn on Windows and the command is not a plain program name or path, with arguments from outside the app.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-05T19:50:15.400067+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package cross-spawn to the patched release for the major line this project uses: 6.0.8, 7.1.1. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read cross-spawn's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-w3gc-668g-rf8f."
+}
