@@ -1,0 +1,22 @@
+{
+  "run_id": "20261206T195015Z",
+  "label": "scheduled",
+  "started": "2026-12-06T19:50:15.830060+00:00",
+  "date_pt": "2026-12-06",
+  "written": [],
+  "rejected": [],
+  "notes": [],
+  "model": {
+    "status": "rejected-whole-reply",
+    "output_file": "2026-12-06_11-35-15.md",
+    "reason": "no JSON object with an items list in the reply"
+  },
+  "collect": {
+    "new": 0,
+    "note": "no collect since the previous publish"
+  },
+  "asked": 0,
+  "writer": null,
+  "finished": "2026-12-06T19:50:15.875212+00:00",
+  "library": 366
+}
