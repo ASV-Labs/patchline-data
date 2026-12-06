@@ -1,12 +1,16 @@
 {
   "id": "GHSA-hhww-mrg2-969h",
   "osv_id": "GHSA-hhww-mrg2-969h",
-  "aliases": [],
-  "cves": [],
+  "aliases": [
+    "CVE-2026-145674"
+  ],
+  "cves": [
+    "CVE-2026-145674"
+  ],
   "feed_summary": "LiteLLM vulnerable to reflected XSS in /sso/debug/callback",
   "feed_details": "### Summary\n\nThe `/sso/debug/callback` endpoint reflected identity-provider-controlled fields into an inline `<script>` block via `json.dumps`, which escapes JSON string syntax but not HTML context characters such as `</script>`. An IdP-returned string field containing `</script>` (for example a user-editable display name) closed the script block and executed attacker JavaScript in the proxy's origin.\n\n### Impact\n\nReflected XSS on the LiteLLM proxy origin. The route required no authentication, so an attacker with an account on the configured IdP whose claims pass such strings through verbatim could complete the SSO flow themselves and deliver the resulting callback URL to a logged-in proxy admin. Scripts executing in the proxy origin can read the dashboard session cookie and act with the victim's privileges, up to full admin account takeover.",
   "published": "2026-10-27T15:31:56Z",
-  "modified": "2026-10-27T15:47:24.395753522Z",
+  "modified": "2026-12-06T02:11:18.450815993Z",
   "severity": "MODERATE",
   "severity_source": "feed (GHSA-hhww-mrg2-969h)",
   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
@@ -62,11 +66,13 @@
   "parts": {
     "GHSA-hhww-mrg2-969h": {
       "osv_id": "GHSA-hhww-mrg2-969h",
-      "aliases": [],
+      "aliases": [
+        "CVE-2026-145674"
+      ],
       "summary": "LiteLLM vulnerable to reflected XSS in /sso/debug/callback",
       "details": "### Summary\n\nThe `/sso/debug/callback` endpoint reflected identity-provider-controlled fields into an inline `<script>` block via `json.dumps`, which escapes JSON string syntax but not HTML context characters such as `</script>`. An IdP-returned string field containing `</script>` (for example a user-editable display name) closed the script block and executed attacker JavaScript in the proxy's origin.\n\n### Impact\n\nReflected XSS on the LiteLLM proxy origin. The route required no authentication, so an attacker with an account on the configured IdP whose claims pass such strings through verbatim could complete the SSO flow themselves and deliver the resulting callback URL to a logged-in proxy admin. Scripts executing in the proxy origin can read the dashboard session cookie and act with the victim's privileges, up to full admin account takeover.",
       "published": "2026-10-27T15:31:56Z",
-      "modified": "2026-10-27T15:47:24.395753522Z",
+      "modified": "2026-12-06T02:11:18.450815993Z",
       "severity": "MODERATE",
       "severity_source": "feed",
       "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
