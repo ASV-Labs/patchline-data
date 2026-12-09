@@ -1,0 +1,181 @@
+{
+  "id": "GHSA-77w5-j825-v4qm",
+  "osv_id": "GHSA-77w5-j825-v4qm",
+  "aliases": [
+    "CVE-2026-119179"
+  ],
+  "cves": [
+    "CVE-2026-119179"
+  ],
+  "feed_summary": "MongoDB Node.js driver timeout can expose other users’ database replies",
+  "feed_details": "### Impact\n\nApplications that set `timeoutMS` (the experimental Client-Side Operation Timeout feature) are affected. If a write uses almost all of its `timeoutMS` budget on a slow link to the database, the driver throws `MongoOperationTimeoutError` after the command was already sent, but in versions >= 6.11.0 through < 6.22.0 and >= 7.0.0 through < 7.8.0 it did not close the connection. The connection returned to the pool with the server's reply unread, so later operations on it received the previous operation's reply, with no error. In a multi-user application this can expose one user's data to another.\n\nApplications that never set `timeoutMS` are **not** affected.\n\n### Workarounds\nDo not pass `timeoutMS` anywhere (client options, connection string, `Db`, `Collection`, etc.).\n\nThe only other mitigation is upgrading to v7.8.0 (for users on 7.x) or v6.22.0 (for users on 6.x), where `timeoutMS` is deprecated and has no effect.\n\n### Proof of Concept\n1. Create a client with `timeoutMS` set and `maxPoolSize: 1`.\n2. Add latency between the application and the database so the driver measures a round-trip time above 0.\n3. Run a write that uses nearly all of the `timeoutMS` budget. It fails with `MongoOperationTimeoutError: Server roundtrip time is greater than the time remaining`.\n4. Run another operation. On an affected version it receives the reply to the earlier write.\n5. On v7.8.0 `timeoutMS` is ignored, so each operation receives its own reply.",
+  "published": "2026-12-08T23:19:11Z",
+  "modified": "2026-12-08T23:30:04.441599942Z",
+  "severity": "HIGH",
+  "severity_source": "feed (GHSA-77w5-j825-v4qm)",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:L/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "mongodb",
+      "layer": "database",
+      "introduced": [
+        "6.11.0"
+      ],
+      "fixed": [
+        "6.22.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/mongodb"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "mongodb",
+      "layer": "database",
+      "introduced": [
+        "7.0.0"
+      ],
+      "fixed": [
+        "7.8.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/mongodb"
+    }
+  ],
+  "versions": [
+    "6.11.0",
+    "6.22.0",
+    "7.0.0",
+    "7.8.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/node-mongodb-native/security/advisories/GHSA-77w5-j825-v4qm"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/node-mongodb-native/pull/5085"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/node-mongodb-native/pull/5091"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/node-mongodb-native/commit/389fb72694bf8407b41ee153a3a9f3554d7e0e0b"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/node-mongodb-native/commit/8345fe18cc7a22028e662c590ce49b1c48ded9bc"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/mongodb/node-mongodb-native"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/node-mongodb-native/releases/tag/v6.22.0"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/mongodb/node-mongodb-native/releases/tag/v7.8.0"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-77w5-j825-v4qm",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-77w5-j825-v4qm": {
+      "osv_id": "GHSA-77w5-j825-v4qm",
+      "aliases": [
+        "CVE-2026-119179"
+      ],
+      "summary": "MongoDB Node.js driver timeout can expose other users’ database replies",
+      "details": "### Impact\n\nApplications that set `timeoutMS` (the experimental Client-Side Operation Timeout feature) are affected. If a write uses almost all of its `timeoutMS` budget on a slow link to the database, the driver throws `MongoOperationTimeoutError` after the command was already sent, but in versions >= 6.11.0 through < 6.22.0 and >= 7.0.0 through < 7.8.0 it did not close the connection. The connection returned to the pool with the server's reply unread, so later operations on it received the previous operation's reply, with no error. In a multi-user application this can expose one user's data to another.\n\nApplications that never set `timeoutMS` are **not** affected.\n\n### Workarounds\nDo not pass `timeoutMS` anywhere (client options, connection string, `Db`, `Collection`, etc.).\n\nThe only other mitigation is upgrading to v7.8.0 (for users on 7.x) or v6.22.0 (for users on 6.x), where `timeoutMS` is deprecated and has no effect.\n\n### Proof of Concept\n1. Create a client with `timeoutMS` set and `maxPoolSize: 1`.\n2. Add latency between the application and the database so the driver measures a round-trip time above 0.\n3. Run a write that uses nearly all of the `timeoutMS` budget. It fails with `MongoOperationTimeoutError: Server roundtrip time is greater than the time remaining`.\n4. Run another operation. On an affected version it receives the reply to the earlier write.\n5. On v7.8.0 `timeoutMS` is ignored, so each operation receives its own reply.",
+      "published": "2026-12-08T23:19:11Z",
+      "modified": "2026-12-08T23:30:04.441599942Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:L/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "mongodb",
+          "layer": "database",
+          "introduced": [
+            "6.11.0"
+          ],
+          "fixed": [
+            "6.22.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/mongodb"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "mongodb",
+          "layer": "database",
+          "introduced": [
+            "7.0.0"
+          ],
+          "fixed": [
+            "7.8.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/mongodb"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/mongodb/node-mongodb-native/security/advisories/GHSA-77w5-j825-v4qm"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/mongodb/node-mongodb-native/pull/5085"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/mongodb/node-mongodb-native/pull/5091"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/mongodb/node-mongodb-native/commit/389fb72694bf8407b41ee153a3a9f3554d7e0e0b"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/mongodb/node-mongodb-native/commit/8345fe18cc7a22028e662c590ce49b1c48ded9bc"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/mongodb/node-mongodb-native"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/mongodb/node-mongodb-native/releases/tag/v6.22.0"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/mongodb/node-mongodb-native/releases/tag/v7.8.0"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-09T01:30:19.130436+00:00",
+  "copy": {
+    "headline": "mongodb timeout can expose one user's database reply to another",
+    "plain": "If an app sets timeoutMS and a write uses almost all of that time on a slow database link, the driver reports a timeout after the command was already sent but does not close the connection. That connection goes back to the pool with the server reply still unread, so a later operation can get the earlier reply and no error. In a multi-user app, one person's data can be returned to someone else. Apps that never set timeoutMS are not affected.",
+    "who": "If you use the mongodb package and set timeoutMS in client options, a connection string, or on a database or collection.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-09T01:50:16.911926+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package mongodb to the patched release for the major line this project uses: 6.22.0, 7.8.0. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read mongodb's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-77w5-j825-v4qm."
+}
