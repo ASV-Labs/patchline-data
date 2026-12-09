@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-09",
+  "text": "mongodb SRV bug can redirect database traffic to an attacker-controlled host (patch now).",
+  "link": "https://patchline.asv-labs.com/today?utm_source=social&utm_medium=agent",
+  "source": "template",
+  "status": "draft"
+}
