@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T13:50:17.539003+00:00",
+  "new_since": "2026-12-09T13:50:17.233743+00:00",
+  "quiet": false,
+  "new": [
+    "GHSA-5554-xpxf-j3jr"
+  ],
+  "top": "GHSA-qmhq-mh7j-xr7c",
+  "hardening": "mcp-scope",
+  "counts": {
+    "new_24h": 1,
+    "last_7d": 12,
+    "library": 371
+  }
+}
