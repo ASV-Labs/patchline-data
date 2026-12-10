@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-10T01:30:19.785483+00:00",
+  "started": "2026-12-10T07:30:23.304464+00:00",
   "rebuild": false,
   "feeds": {
     "cisa_kev": {
@@ -11,15 +11,13 @@
       "ids": 2639
     }
   },
-  "new": [
-    "GHSA-5554-xpxf-j3jr"
-  ],
+  "new": [],
   "updated": [],
   "facts_changed": [],
   "withdrawn": [],
   "moved": [],
   "kev_changed": [],
   "errors": [],
-  "finished": "2026-12-10T01:30:28.901339+00:00",
-  "consumed_by": "20261210T015017Z"
+  "finished": "2026-12-10T07:30:28.799815+00:00",
+  "consumed_by": "20261210T075017Z"
 }
