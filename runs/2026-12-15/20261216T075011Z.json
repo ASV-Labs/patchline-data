@@ -1,0 +1,34 @@
+{
+  "run_id": "20261216T075011Z",
+  "label": "scheduled",
+  "started": "2026-12-16T07:50:11.968692+00:00",
+  "date_pt": "2026-12-15",
+  "written": [],
+  "rejected": [],
+  "notes": [],
+  "model": {
+    "status": "rejected-whole-reply",
+    "output_file": "2026-12-15_23-49-23.md",
+    "reason": "no JSON object with an items list in the reply"
+  },
+  "collect": {
+    "feeds": {
+      "cisa_kev": {
+        "ok": true,
+        "count": 1828
+      },
+      "osv": {
+        "ok": true,
+        "ids": 2655
+      }
+    },
+    "new": 3,
+    "updated": 1,
+    "errors": 0,
+    "finished": "2026-12-16T07:49:23.386927+00:00"
+  },
+  "asked": 0,
+  "writer": null,
+  "finished": "2026-12-16T07:50:12.076965+00:00",
+  "library": 374
+}
