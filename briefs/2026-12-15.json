@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-15",
+  "generated_at": "2026-12-16T07:49:12.242364+00:00",
+  "new_since": "2026-12-10T13:50:17.539003+00:00",
+  "quiet": true,
+  "new": [],
+  "top": "GHSA-qmhq-mh7j-xr7c",
+  "hardening": "admin-routes",
+  "counts": {
+    "new_24h": 0,
+    "last_7d": 1,
+    "library": 371
+  }
+}

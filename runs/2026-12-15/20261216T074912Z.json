@@ -1,0 +1,25 @@
+{
+  "run_id": "20261216T074912Z",
+  "label": "scheduled",
+  "started": "2026-12-16T07:49:12.094627+00:00",
+  "date_pt": "2026-12-15",
+  "written": [],
+  "rejected": [],
+  "notes": [],
+  "model": {
+    "status": "not-asked"
+  },
+  "collect": {
+    "new": 0,
+    "note": "no collect since the previous publish"
+  },
+  "writer": null,
+  "brief": {
+    "date": "2026-12-15",
+    "quiet": true,
+    "new": 0,
+    "email": "skipped: built after 14:00 PT"
+  },
+  "finished": "2026-12-16T07:49:12.243481+00:00",
+  "library": 371
+}
