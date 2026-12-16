@@ -1,0 +1,265 @@
+{
+  "id": "GHSA-p4f5-76q4-ffq7",
+  "osv_id": "GHSA-p4f5-76q4-ffq7",
+  "aliases": [
+    "CVE-2026-140097"
+  ],
+  "cves": [
+    "CVE-2026-140097"
+  ],
+  "feed_summary": "Vite: Network-exposed development server permits remote code execution",
+  "feed_details": "### Summary\n\nBy sending an HTTP request to the dev server, a arbitrary code execution was possible.\n\n### Impact\n\nOnly apps that match the following condition are affected:\n\n- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host))\n\n### Details\n\nVite's resolver plugin has `__vite-browser-external:<suffix>` virtual module and `__vite-optional-peer-dep:<suffix>` virtual module. These modules embedded the module ID, which is derived from the URL, without escaping. The `<suffix>` can be any value, so any code was able to be injected in those modules.\n\nSince Vite trusts the module code, there was two problems with this injection.\n\nFirst, the modules referenced by a module are allowed for the `server.fs` check. For example, if the attacker injects `import '/path/to/some-secret-file.txt'`, `/path/to/some-secret-file.txt` can be fetched.\n\nSecond, Vite uses `eval` to extract the value in the module code for `new Worker` and `import.meta.glob`. By using that functionality, the attacker can make Vite evaluate the injected code on the server. Vite prevents some module / global variables like `exports`, `require` to avoid bugs, but because this is not a security boundary, there's a bypass like `globalThis.process.getBuiltinModule`.\n\n### PoC\n\n```sh\nprintf 'CANARY-SECRET-not-valid-js\\n' > /tmp/decoy-secret.txt   # outside the project\nvite\n```\n`/tmp/decoy-secret.txt` stands in for any sensitive file outside the allow list.\n\n1. Check that the target is correctly blocked. `GET /@fs/tmp/decoy-secret.txt` returns 403 Restricted (\"outside of Vite serving allow list\").\n2. Perform the injection. Send a request carrying the crafted id (it is shown decoded. \\n are real newlines in the sent URL, percent-encoded on the wire):\n   ```\n   GET /@id/__vite-browser-external:`);}});\n   import '/@fs/tmp/decoy-secret.txt';\n   var z=new Proxy({}, {get(_, key) {throw new Error(`?import\n   ```\n   This pulls `/tmp/decoy-secret.txt` into the module graph.\n3. Extract the file. `GET /@fs/tmp/decoy-secret.txt` returns the content in the body (`CANARY-SECRET-not-valid-js`).\n\n### Notes on the fixes\n\nThe vulnerable code in v8 lives in the Rolldown binary. The code is only meant to be used by Vite and thus the report is not linked to Rolldown. Vite 8.3.7 and Vite 8.2.5 relies on the fix in Rolldown 1.2.17. Vite 8.1.7 relies on the fix in Rolldown 1.1.7.",
+  "published": "2026-12-16T17:26:37Z",
+  "modified": "2026-12-16T17:30:04.019018773Z",
+  "severity": "CRITICAL",
+  "severity_source": "feed (GHSA-p4f5-76q4-ffq7)",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+  "kev": true,
+  "kev_date_added": "2026-12-11",
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "layer": "framework",
+      "introduced": [
+        "8.3.0"
+      ],
+      "fixed": [
+        "8.3.7"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/vite"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "layer": "framework",
+      "introduced": [
+        "8.2.0"
+      ],
+      "fixed": [
+        "8.2.5"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/vite"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "layer": "framework",
+      "introduced": [
+        "8.0.0"
+      ],
+      "fixed": [
+        "8.1.7"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/vite"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "layer": "framework",
+      "introduced": [
+        "7.0.0"
+      ],
+      "fixed": [
+        "7.3.8"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/vite"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "layer": "framework",
+      "introduced": [
+        "4.0.0"
+      ],
+      "fixed": [
+        "6.4.6"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/vite"
+    }
+  ],
+  "versions": [
+    "4.0.0",
+    "6.4.6",
+    "7.0.0",
+    "7.3.8",
+    "8.0.0",
+    "8.1.7",
+    "8.2.0",
+    "8.2.5",
+    "8.3.0",
+    "8.3.7"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vitejs/vite/pull/24043"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vitejs/vite/pull/24044"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vitejs/vite/commit/4b4291018a34d1591a6a18ab5c406d5b6a7a4ea1"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vitejs/vite/commit/517affb174632db347a6a2426f12eab020277946"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vitejs/vite/commit/8ef8a1b27bcd0e8e7693569f98b52b1b111025ca"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vitejs/vite/commit/e5f23b60f0c46a906a60986faad88a5bd7611a15"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-p4f5-76q4-ffq7",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-p4f5-76q4-ffq7": {
+      "osv_id": "GHSA-p4f5-76q4-ffq7",
+      "aliases": [
+        "CVE-2026-140097"
+      ],
+      "summary": "Vite: Network-exposed development server permits remote code execution",
+      "details": "### Summary\n\nBy sending an HTTP request to the dev server, a arbitrary code execution was possible.\n\n### Impact\n\nOnly apps that match the following condition are affected:\n\n- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host))\n\n### Details\n\nVite's resolver plugin has `__vite-browser-external:<suffix>` virtual module and `__vite-optional-peer-dep:<suffix>` virtual module. These modules embedded the module ID, which is derived from the URL, without escaping. The `<suffix>` can be any value, so any code was able to be injected in those modules.\n\nSince Vite trusts the module code, there was two problems with this injection.\n\nFirst, the modules referenced by a module are allowed for the `server.fs` check. For example, if the attacker injects `import '/path/to/some-secret-file.txt'`, `/path/to/some-secret-file.txt` can be fetched.\n\nSecond, Vite uses `eval` to extract the value in the module code for `new Worker` and `import.meta.glob`. By using that functionality, the attacker can make Vite evaluate the injected code on the server. Vite prevents some module / global variables like `exports`, `require` to avoid bugs, but because this is not a security boundary, there's a bypass like `globalThis.process.getBuiltinModule`.\n\n### PoC\n\n```sh\nprintf 'CANARY-SECRET-not-valid-js\\n' > /tmp/decoy-secret.txt   # outside the project\nvite\n```\n`/tmp/decoy-secret.txt` stands in for any sensitive file outside the allow list.\n\n1. Check that the target is correctly blocked. `GET /@fs/tmp/decoy-secret.txt` returns 403 Restricted (\"outside of Vite serving allow list\").\n2. Perform the injection. Send a request carrying the crafted id (it is shown decoded. \\n are real newlines in the sent URL, percent-encoded on the wire):\n   ```\n   GET /@id/__vite-browser-external:`);}});\n   import '/@fs/tmp/decoy-secret.txt';\n   var z=new Proxy({}, {get(_, key) {throw new Error(`?import\n   ```\n   This pulls `/tmp/decoy-secret.txt` into the module graph.\n3. Extract the file. `GET /@fs/tmp/decoy-secret.txt` returns the content in the body (`CANARY-SECRET-not-valid-js`).\n\n### Notes on the fixes\n\nThe vulnerable code in v8 lives in the Rolldown binary. The code is only meant to be used by Vite and thus the report is not linked to Rolldown. Vite 8.3.7 and Vite 8.2.5 relies on the fix in Rolldown 1.2.17. Vite 8.1.7 relies on the fix in Rolldown 1.1.7.",
+      "published": "2026-12-16T17:26:37Z",
+      "modified": "2026-12-16T17:30:04.019018773Z",
+      "severity": "CRITICAL",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "vite",
+          "layer": "framework",
+          "introduced": [
+            "8.3.0"
+          ],
+          "fixed": [
+            "8.3.7"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/vite"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "vite",
+          "layer": "framework",
+          "introduced": [
+            "8.2.0"
+          ],
+          "fixed": [
+            "8.2.5"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/vite"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "vite",
+          "layer": "framework",
+          "introduced": [
+            "8.0.0"
+          ],
+          "fixed": [
+            "8.1.7"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/vite"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "vite",
+          "layer": "framework",
+          "introduced": [
+            "7.0.0"
+          ],
+          "fixed": [
+            "7.3.8"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/vite"
+        },
+        {
+          "ecosystem": "npm",
+          "package": "vite",
+          "layer": "framework",
+          "introduced": [
+            "4.0.0"
+          ],
+          "fixed": [
+            "6.4.6"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/vite"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vitejs/vite/pull/24043"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vitejs/vite/pull/24044"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vitejs/vite/commit/4b4291018a34d1591a6a18ab5c406d5b6a7a4ea1"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vitejs/vite/commit/517affb174632db347a6a2426f12eab020277946"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vitejs/vite/commit/8ef8a1b27bcd0e8e7693569f98b52b1b111025ca"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vitejs/vite/commit/e5f23b60f0c46a906a60986faad88a5bd7611a15"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-16T19:30:15.758700+00:00",
+  "copy": {
+    "headline": "vite: a network-exposed dev server lets an attacker run code",
+    "plain": "A request to a Vite dev server that is open on the network can make the server run code the attacker supplies. Vite copies part of the request into a module it trusts, without neutralizing that text. The same flaw can also let the attacker read files the server can access. It is known to be exploited, and it applies only when the dev server is explicitly exposed to the network.",
+    "who": "If you use Vite and the dev server is explicitly exposed to the network.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-16T19:50:12.449075+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package vite to the patched release for the major line this project uses: 6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read vite's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-p4f5-76q4-ffq7."
+}

@@ -1,0 +1,124 @@
+{
+  "id": "GHSA-v267-gpq6-pvhv",
+  "osv_id": "GHSA-v267-gpq6-pvhv",
+  "aliases": [
+    "CVE-2026-59719"
+  ],
+  "cves": [
+    "CVE-2026-59719"
+  ],
+  "feed_summary": "vllm: Oversized images can exhaust server memory and disrupt service",
+  "feed_details": "## Summary\n\nThe vLLM multimodal image loader can exhaust server memory when it decodes an image with excessive dimensions. Deployments that accept user-supplied images are affected.\n\n## Details\n\nThe loader opened images with Pillow and proceeded to normalization and pixel decoding without enforcing a vLLM pixel limit. Decoding can allocate substantially more memory than the encoded file occupies.\n\n## Impact\n\nExhausting host memory can terminate the API worker and interrupt service for other requests.\n\n## Affected versions\n\nThis affects `vllm` versions `< 0.25.0`. The first fixed release is `0.25.0`.\n\n## Remediation\n\nThe image loader now checks the declared width and height against `VLLM_MAX_IMAGE_PIXELS` before normalization and pixel decoding. Keep a finite pixel limit enabled on deployments that accept untrusted images.\n\nA fix for this was introduced in https://github.com/vllm-project/vllm/pull/47010.",
+  "published": "2026-12-16T18:30:48Z",
+  "modified": "2026-12-16T18:45:08.236514459Z",
+  "severity": "HIGH",
+  "severity_source": "feed (GHSA-v267-gpq6-pvhv)",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "PyPI",
+      "package": "vllm",
+      "layer": "ai-sdk",
+      "introduced": [],
+      "fixed": [
+        "0.25.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:pypi/vllm"
+    }
+  ],
+  "versions": [
+    "0.25.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-v267-gpq6-pvhv"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vllm-project/vllm/pull/47010"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vllm-project/vllm/commit/364ee36af1ed72a7ae3700b14db8099bc1b94e6c"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/vllm-project/vllm"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.25.0"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-v267-gpq6-pvhv",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-v267-gpq6-pvhv": {
+      "osv_id": "GHSA-v267-gpq6-pvhv",
+      "aliases": [
+        "CVE-2026-59719"
+      ],
+      "summary": "vllm: Oversized images can exhaust server memory and disrupt service",
+      "details": "## Summary\n\nThe vLLM multimodal image loader can exhaust server memory when it decodes an image with excessive dimensions. Deployments that accept user-supplied images are affected.\n\n## Details\n\nThe loader opened images with Pillow and proceeded to normalization and pixel decoding without enforcing a vLLM pixel limit. Decoding can allocate substantially more memory than the encoded file occupies.\n\n## Impact\n\nExhausting host memory can terminate the API worker and interrupt service for other requests.\n\n## Affected versions\n\nThis affects `vllm` versions `< 0.25.0`. The first fixed release is `0.25.0`.\n\n## Remediation\n\nThe image loader now checks the declared width and height against `VLLM_MAX_IMAGE_PIXELS` before normalization and pixel decoding. Keep a finite pixel limit enabled on deployments that accept untrusted images.\n\nA fix for this was introduced in https://github.com/vllm-project/vllm/pull/47010.",
+      "published": "2026-12-16T18:30:48Z",
+      "modified": "2026-12-16T18:45:08.236514459Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "PyPI",
+          "package": "vllm",
+          "layer": "ai-sdk",
+          "introduced": [],
+          "fixed": [
+            "0.25.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:pypi/vllm"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-v267-gpq6-pvhv"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/pull/47010"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/commit/364ee36af1ed72a7ae3700b14db8099bc1b94e6c"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/vllm-project/vllm"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.25.0"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-16T19:30:15.758700+00:00",
+  "copy": {
+    "headline": "vllm: oversized images can exhaust memory and stop the API",
+    "plain": "The vllm image loader decodes a supplied image before it checks how many pixels the image has. Decoding can use far more memory than the file size. That can stop the API worker and interrupt other requests. Releases before 0.25.0 are affected when the app accepts images from other people.",
+    "who": "If you use vllm and the app accepts images from other people.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-16T19:50:12.448545+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the PyPI package vllm to version 0.25.0 or later. Update requirements.txt or pyproject.toml and any lock file, reinstall dependencies, then run the full test suite and the build. Read vllm's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-v267-gpq6-pvhv."
+}
