@@ -1,0 +1,43 @@
+{
+  "run_id": "20261216T135012Z",
+  "label": "scheduled",
+  "started": "2026-12-16T13:50:12.203196+00:00",
+  "date_pt": "2026-12-16",
+  "written": [
+    "GHSA-rfgr-cjwv-66j6",
+    "GHSA-x7w9-v9f4-288p",
+    "GHSA-9mw5-7p28-rvv4"
+  ],
+  "rejected": [],
+  "notes": [],
+  "model": {
+    "status": "read",
+    "output_file": "2026-12-16_05-39-21.md"
+  },
+  "collect": {
+    "feeds": {
+      "cisa_kev": {
+        "ok": true,
+        "count": 1828
+      },
+      "osv": {
+        "ok": true,
+        "ids": 2655
+      }
+    },
+    "new": 0,
+    "updated": 0,
+    "errors": 0,
+    "finished": "2026-12-16T13:30:22.512507+00:00"
+  },
+  "asked": 3,
+  "writer": "patchline-agent (Hermes)",
+  "brief": {
+    "date": "2026-12-16",
+    "quiet": false,
+    "new": 3,
+    "email": "requested"
+  },
+  "finished": "2026-12-16T13:50:12.312088+00:00",
+  "library": 374
+}

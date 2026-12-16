@@ -95,11 +95,13 @@
   },
   "first_seen": "2026-12-16T07:49:14.614232+00:00",
   "copy": {
-    "headline": "Convex CLI hardcoded local deployment secret enables code execution via malicious websites",
-    "plain": "A high-severity advisory affects convex. Fixed in convex 1.41.0. The source summary below has the details.",
-    "who": "Projects that install convex from npm in an affected version range, directly or through another package.",
-    "urgency": "this-week",
-    "source": "template"
+    "headline": "convex local secret lets a website run code on your computer",
+    "plain": "Before 1.41.0, the convex CLI started every local deployment with the same built-in secret. Anyone can turn that secret into an admin key. While a local deployment is running, a malicious website can use the key to deploy code that runs on the developer's computer. Other ways of using Convex are not affected.",
+    "who": "If you use convex to run a local deployment on your computer while you are logged in.",
+    "urgency": "patch-now",
+    "source": "agent",
+    "written_at": "2026-12-16T13:50:12.280844+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package convex to version 1.41.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read convex's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-x7w9-v9f4-288p."
 }

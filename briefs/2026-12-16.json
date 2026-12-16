@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T13:50:12.311356+00:00",
+  "new_since": "2026-12-16T07:49:12.242364+00:00",
+  "quiet": false,
+  "new": [
+    "GHSA-x7w9-v9f4-288p",
+    "GHSA-9mw5-7p28-rvv4",
+    "GHSA-rfgr-cjwv-66j6"
+  ],
+  "top": "GHSA-qmhq-mh7j-xr7c",
+  "hardening": "env-in-bundle",
+  "counts": {
+    "new_24h": 3,
+    "last_7d": 4,
+    "library": 374
+  }
+}

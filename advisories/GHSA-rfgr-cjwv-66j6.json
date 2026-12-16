@@ -192,11 +192,13 @@
   },
   "first_seen": "2026-12-16T07:49:14.614232+00:00",
   "copy": {
-    "headline": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-    "plain": "A moderate-severity advisory affects semver. Fixed in semver 5.7.3 (or the patch for your major line). The source summary below has the details.",
-    "who": "Projects that install semver from npm in an affected version range, directly or through another package.",
-    "urgency": "when-convenient",
-    "source": "template"
+    "headline": "semver can stall a process when parsing a long crafted range",
+    "plain": "Parsing a version range made of a long run of v or equals characters can make semver use a lot of CPU. Time grows with the square of the length, so a long string can block the process and delay other work in it. The impact is denial of service only. Apps are exposed if they pass untrusted range strings into range parsing without a length limit.",
+    "who": "If you use semver and pass untrusted version range strings into range parsing without a length limit.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-16T13:50:12.280441+00:00",
+    "writer": "patchline-agent (Hermes)"
   },
   "fix_prompt": "In this project, upgrade the npm package semver to the patched release for the major line this project uses: 5.7.3, 6.3.2, 7.8.6. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read semver's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-rfgr-cjwv-66j6."
 }
