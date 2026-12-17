@@ -1,10 +1,10 @@
 {
-  "started": "2026-12-17T13:30:15.013449+00:00",
+  "started": "2026-12-17T19:30:15.435850+00:00",
   "rebuild": false,
   "feeds": {
     "cisa_kev": {
       "ok": true,
-      "count": 1850
+      "count": 1852
     },
     "osv": {
       "ok": true,
@@ -18,6 +18,6 @@
   "moved": [],
   "kev_changed": [],
   "errors": [],
-  "finished": "2026-12-17T13:30:23.782887+00:00",
-  "consumed_by": "20261217T135012Z"
+  "finished": "2026-12-17T19:30:20.167855+00:00",
+  "consumed_by": "20261217T195012Z"
 }
