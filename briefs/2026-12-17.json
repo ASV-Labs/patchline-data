@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T13:50:12.832925+00:00",
+  "new_since": "2026-12-16T13:50:12.311356+00:00",
+  "quiet": false,
+  "new": [
+    "GHSA-p4f5-76q4-ffq7",
+    "GHSA-v267-gpq6-pvhv",
+    "GHSA-984c-w4rc-mv87"
+  ],
+  "top": "GHSA-p4f5-76q4-ffq7",
+  "hardening": "supabase-rls",
+  "counts": {
+    "new_24h": 3,
+    "last_7d": 6,
+    "library": 377
+  }
+}
