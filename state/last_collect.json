@@ -1,14 +1,14 @@
 {
-  "started": "2026-12-17T19:30:15.435850+00:00",
+  "started": "2026-12-18T01:30:15.215951+00:00",
   "rebuild": false,
   "feeds": {
     "cisa_kev": {
       "ok": true,
-      "count": 1852
+      "count": 1853
     },
     "osv": {
       "ok": true,
-      "ids": 2658
+      "ids": 2664
     }
   },
   "new": [],
@@ -18,6 +18,6 @@
   "moved": [],
   "kev_changed": [],
   "errors": [],
-  "finished": "2026-12-17T19:30:20.167855+00:00",
-  "consumed_by": "20261217T195012Z"
+  "finished": "2026-12-18T01:30:21.737067+00:00",
+  "consumed_by": "20261218T015012Z"
 }
