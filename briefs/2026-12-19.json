@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T13:50:13.817354+00:00",
+  "new_since": "2026-12-18T13:50:13.320154+00:00",
+  "quiet": true,
+  "new": [],
+  "top": "GHSA-p4f5-76q4-ffq7",
+  "hardening": "server-auth-checks",
+  "counts": {
+    "new_24h": 0,
+    "last_7d": 6,
+    "library": 377
+  }
+}
