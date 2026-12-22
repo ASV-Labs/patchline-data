@@ -1,0 +1,153 @@
+{
+  "id": "GHSA-6746-99mh-37fc",
+  "osv_id": "GHSA-6746-99mh-37fc",
+  "aliases": [
+    "CVE-2026-139876"
+  ],
+  "cves": [
+    "CVE-2026-139876"
+  ],
+  "feed_summary": "axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup",
+  "feed_details": "## Summary\n\naxios versions 1.7.6 through 1.20.0 contain an unsafe prototype-chain method lookup in fetch-adapter signal cleanup. If another vulnerability has polluted Object.prototype.unsubscribe, axios may treat that inherited value as a signal method when a request uses the fetch adapter with a real AbortSignal.\n\nA truthy non-callable value causes an asynchronous, uncaught TypeError; in Node.js this can terminate the application process. A callable inherited value is also invoked, but arbitrary code execution depends on a separate capability to place an attacker-controlled callable in the prototype and is not demonstrated by axios alone.\n\n## Impact\n\nThe confirmed security impact is conditional denial of service in Node.js and similar runtimes where an uncaught microtask exception terminates the process.\n\nAffected applications must satisfy all of these conditions:\n\n- A separate primitive pollutes Object.prototype.unsubscribe with a truthy value.\n- axios uses the fetch adapter, either explicitly or because earlier default adapters are unavailable.\n- The request supplies a real AbortSignal through config.signal.\n- Signal cleanup is reached through completion, failure, abort, or streamed-response cleanup.\n\nDefault Node.js requests normally use the HTTP adapter, and ordinary browser requests normally use XHR. Installing an affected axios version is therefore insufficient by itself. Browser runtimes typically surface the non-callable case as an uncaught script error rather than terminating the page; their practical impact should be assessed separately.\n\nNo request credentials, response data, or module state are exposed to the inherited function by this call alone. The function receives the AbortSignal as this and axios's internal onabort callback as its sole argument.\n\n## Affected Functionality\n\nAffected:\n\n- adapter: 'fetch', or automatic selection of the fetch adapter.\n- A native or equivalent real AbortSignal supplied as config.signal.\n- Request cleanup in lib/helpers/composeSignals.js.\n\nUnaffected by this exact gadget:\n\n- The Node.js HTTP adapter.\n- The browser XHR adapter.\n- Requests without config.signal.\n- Timeout-only composition.\n- CancelToken-derived signals, which receive an own unsubscribe property.\n- axios 0.x, which does not contain the fetch adapter.\n\n## Technical Details\n\nIn composeSignals.js, cleanup uses:\n\n```js\n  signal.unsubscribe\n  ? signal.unsubscribe(onabort)\n  : signal.removeEventListener('abort', onabort);\n```\n\nA real AbortSignal has no unsubscribe property on itself or AbortSignal.prototype, so the lookup can reach Object.prototype. If the inherited value is callable, axios invokes it with this set to the real signal and onabort as the argument. If it is truthy but not callable, invocation throws a TypeError.\n\nThe composed signal’s own cleanup method schedules this operation through utils.asap, normally queueMicrotask. Consequently, the exception occurs after the fetch adapter’s surrounding try/catch has unwound and is uncaught.\n\nVersion 1.7.5 used the safe branch order visible in composeSignals.js v1.7.5. Commit df9889b reversed the probe while adding cleanup for CancelToken-derived signals. Those derived signals remain safe because CancelToken.toAbortSignal() assigns an own unsubscribe.\n\nFixed in 1.21.0, which resolves unsubscribe with the project’s safe property helper, verifies that it is callable, and invokes it with the signal as receiver.\n\n## Proof of Concept of Attack\n\nRun this only in a disposable Node.js process. It uses a local data: URL and intercepts the uncaught exception so the demonstration process can report the result:\n\n```js\nconst axios = require('axios');\n\n(async function () {\n  const controller = new AbortController();\n  let observed = false;\n\n  process.once('uncaughtException', function (err) {\n    observed = true;\n    delete Object.prototype.unsubscribe;\n    console.log(err.name + ': ' + err.message);\n  });\n\n  Object.prototype.unsubscribe = 'polluted-data';\n\n  try {\n    await axios.g",
+  "published": "2026-12-22T18:38:17Z",
+  "modified": "2026-12-22T18:45:07.587313313Z",
+  "severity": "HIGH",
+  "severity_source": "feed (GHSA-6746-99mh-37fc)",
+  "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "axios",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "1.7.6"
+      ],
+      "fixed": [
+        "1.21.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/axios"
+    }
+  ],
+  "versions": [
+    "1.21.0",
+    "1.7.6"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/axios/axios/security/advisories/GHSA-6746-99mh-37fc"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139876"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/axios/axios/pull/11242"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/axios/axios/commit/2498c233438eb72c9a9ee8540ded19c6ef4224fa"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/axios/axios"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/axios/axios/blob/v1.20.0/lib/helpers/composeSignals.js#L36-L46"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/axios/axios/releases/tag/v1.21.0"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/axios-1.7.6-before-1.21.0-denial-of-service-via-prototype-polluted-unsubscribe"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-6746-99mh-37fc",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-6746-99mh-37fc": {
+      "osv_id": "GHSA-6746-99mh-37fc",
+      "aliases": [
+        "CVE-2026-139876"
+      ],
+      "summary": "axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup",
+      "details": "## Summary\n\naxios versions 1.7.6 through 1.20.0 contain an unsafe prototype-chain method lookup in fetch-adapter signal cleanup. If another vulnerability has polluted Object.prototype.unsubscribe, axios may treat that inherited value as a signal method when a request uses the fetch adapter with a real AbortSignal.\n\nA truthy non-callable value causes an asynchronous, uncaught TypeError; in Node.js this can terminate the application process. A callable inherited value is also invoked, but arbitrary code execution depends on a separate capability to place an attacker-controlled callable in the prototype and is not demonstrated by axios alone.\n\n## Impact\n\nThe confirmed security impact is conditional denial of service in Node.js and similar runtimes where an uncaught microtask exception terminates the process.\n\nAffected applications must satisfy all of these conditions:\n\n- A separate primitive pollutes Object.prototype.unsubscribe with a truthy value.\n- axios uses the fetch adapter, either explicitly or because earlier default adapters are unavailable.\n- The request supplies a real AbortSignal through config.signal.\n- Signal cleanup is reached through completion, failure, abort, or streamed-response cleanup.\n\nDefault Node.js requests normally use the HTTP adapter, and ordinary browser requests normally use XHR. Installing an affected axios version is therefore insufficient by itself. Browser runtimes typically surface the non-callable case as an uncaught script error rather than terminating the page; their practical impact should be assessed separately.\n\nNo request credentials, response data, or module state are exposed to the inherited function by this call alone. The function receives the AbortSignal as this and axios's internal onabort callback as its sole argument.\n\n## Affected Functionality\n\nAffected:\n\n- adapter: 'fetch', or automatic selection of the fetch adapter.\n- A native or equivalent real AbortSignal supplied as config.signal.\n- Request cleanup in lib/helpers/composeSignals.js.\n\nUnaffected by this exact gadget:\n\n- The Node.js HTTP adapter.\n- The browser XHR adapter.\n- Requests without config.signal.\n- Timeout-only composition.\n- CancelToken-derived signals, which receive an own unsubscribe property.\n- axios 0.x, which does not contain the fetch adapter.\n\n## Technical Details\n\nIn composeSignals.js, cleanup uses:\n\n```js\n  signal.unsubscribe\n  ? signal.unsubscribe(onabort)\n  : signal.removeEventListener('abort', onabort);\n```\n\nA real AbortSignal has no unsubscribe property on itself or AbortSignal.prototype, so the lookup can reach Object.prototype. If the inherited value is callable, axios invokes it with this set to the real signal and onabort as the argument. If it is truthy but not callable, invocation throws a TypeError.\n\nThe composed signal’s own cleanup method schedules this operation through utils.asap, normally queueMicrotask. Consequently, the exception occurs after the fetch adapter’s surrounding try/catch has unwound and is uncaught.\n\nVersion 1.7.5 used the safe branch order visible in composeSignals.js v1.7.5. Commit df9889b reversed the probe while adding cleanup for CancelToken-derived signals. Those derived signals remain safe because CancelToken.toAbortSignal() assigns an own unsubscribe.\n\nFixed in 1.21.0, which resolves unsubscribe with the project’s safe property helper, verifies that it is callable, and invokes it with the signal as receiver.\n\n## Proof of Concept of Attack\n\nRun this only in a disposable Node.js process. It uses a local data: URL and intercepts the uncaught exception so the demonstration process can report the result:\n\n```js\nconst axios = require('axios');\n\n(async function () {\n  const controller = new AbortController();\n  let observed = false;\n\n  process.once('uncaughtException', function (err) {\n    observed = true;\n    delete Object.prototype.unsubscribe;\n    console.log(err.name + ': ' + err.message);\n  });\n\n  Object.prototype.unsubscribe = 'polluted-data';\n\n  try {\n    await axios.g",
+      "published": "2026-12-22T18:38:17Z",
+      "modified": "2026-12-22T18:45:07.587313313Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "axios",
+          "layer": "build-and-tooling",
+          "introduced": [
+            "1.7.6"
+          ],
+          "fixed": [
+            "1.21.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/axios"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/axios/axios/security/advisories/GHSA-6746-99mh-37fc"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139876"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/axios/axios/pull/11242"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/axios/axios/commit/2498c233438eb72c9a9ee8540ded19c6ef4224fa"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/axios/axios"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/axios/axios/blob/v1.20.0/lib/helpers/composeSignals.js#L36-L46"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/axios/axios/releases/tag/v1.21.0"
+        },
+        {
+          "type": "WEB",
+          "url": "https://www.vulncheck.com/advisories/axios-1.7.6-before-1.21.0-denial-of-service-via-prototype-polluted-unsubscribe"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-22T19:30:24.982506+00:00",
+  "copy": {
+    "headline": "axios may crash the process when fetch cleanup hits a polluted method",
+    "plain": "axios looks up a signal cleanup method on the prototype chain in its fetch adapter. If a separate bug has already put a truthy non-callable value there, cleanup of a real abort signal throws an uncaught error, which can terminate the process in Node.js. A callable inherited value would also be invoked, but axios alone does not show how to place one. Default Node requests usually use the HTTP adapter, so an affected install is not enough by itself.",
+    "who": "If you use axios with the fetch adapter, pass a real abort signal, and something else can pollute object prototypes.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-22T19:50:22.484741+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package axios to version 1.21.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read axios's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-6746-99mh-37fc."
+}

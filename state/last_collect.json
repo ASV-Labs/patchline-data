@@ -1,23 +1,27 @@
 {
-  "started": "2026-12-22T13:30:24.563501+00:00",
+  "started": "2026-12-22T19:30:24.982506+00:00",
   "rebuild": false,
   "feeds": {
     "cisa_kev": {
       "ok": true,
-      "count": 1861
+      "count": 1863
     },
     "osv": {
       "ok": true,
-      "ids": 2673
+      "ids": 2676
     }
   },
-  "new": [],
+  "new": [
+    "GHSA-6746-99mh-37fc",
+    "GHSA-fchq-xxfc-3c5m",
+    "GHSA-q747-mqgr-4gh7"
+  ],
   "updated": [],
   "facts_changed": [],
   "withdrawn": [],
   "moved": [],
   "kev_changed": [],
   "errors": [],
-  "finished": "2026-12-22T13:30:31.358486+00:00",
-  "consumed_by": "20261222T135022Z"
+  "finished": "2026-12-22T19:30:29.471278+00:00",
+  "consumed_by": "20261222T195022Z"
 }
