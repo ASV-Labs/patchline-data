@@ -1,0 +1,140 @@
+{
+  "id": "GHSA-f763-mv98-7rv9",
+  "osv_id": "GHSA-f763-mv98-7rv9",
+  "aliases": [
+    "CVE-2026-139877"
+  ],
+  "cves": [
+    "CVE-2026-139877"
+  ],
+  "feed_summary": "mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
+  "feed_details": "## Summary\n\nWhen a MySQL server runs with the `NO_BACKSLASH_ESCAPES` SQL mode, `mysql2`'s\nclient-side escaping is unsafe and values passed to `connection.query()` are\nvulnerable to SQL injection - including through the standard parameterised\n`connection.query('… WHERE x = ?', [value])` pattern that is relied on as safe.\n\n- **Root cause:** mysql2 escapes a single quote as `\\'` regardless of SQL mode.\n  Under `NO_BACKSLASH_ESCAPES` the server reads `\\` as a literal character, so the\n  `'` closes the string literal and the text after it runs as SQL.\n- **Affected path:** values sent via `connection.query()` / `connection.escape()`\n  / `SqlString.escape()` (text protocol). `connection.execute()` (prepared\n  statements) is **not** affected.\n- **Fix:** fixed in 3.25.0 by commit `ef0dfa4` (PR #4684), which tracks the\n  server's `NO_BACKSLASH_ESCAPES` status and doubles quotes (`''`) when the mode is\n  active. 3.25.0 also adds the `noBackslashEscapes` connection option (PR #4718),\n  which always escapes for that mode regardless of what the server reports.\n\n## Details\n\n**Sink.** `connection.query(sql, values)` formats the SQL on the client by\nsubstituting each placeholder with an escaped value:\n\n```\nconnection.query(sql, [value])          lib/base/connection.js  (query)\n  -> this.format(sql, values)           lib/base/connection.js  (format)\n    -> SqlString.format(...)            -> SqlString.escape(value)   (sql-escaper)\n         escapes  '  ->  \\'   (backslash-quote), unconditionally\n  -> writePacket()                       sends the formatted SQL to the server\n```\n\nThe escape routine mysql2 `<= 3.24.6` uses has no awareness of the server's SQL\nmode; it always emits `\\'`.\n\n**Breakout.** With `NO_BACKSLASH_ESCAPES` enabled on the server:\n\n- input value: `x\\' UNION SELECT secret,2,3 FROM secrets -- `\n- mysql2 formats: `SELECT id, name, email FROM users WHERE name = 'x\\' UNION SELECT secret,2,3 FROM secrets -- '`\n- the server reads `\\` as a literal character, so the string literal is `'x\\'`\n  (contents: `x\\`); the following `UNION SELECT secret,2,3 FROM secrets` is SQL,\n  and `-- ` comments out the trailing quote that mysql2 appended.\n\nThe result set of the injected `UNION` is returned to the application - here a\n`secrets` table the application's query never selects.\n\n**Precondition.** The bug fires only when the server session has\n`NO_BACKSLASH_ESCAPES` in its `sql_mode`. This is **not** a MySQL default; it is a\nserver/session configuration (`my.cnf` `sql_mode`, `--sql-mode=…`, or\n`SET [GLOBAL|SESSION] sql_mode = …`) set by the deployment, outside the attacker's\ncontrol - e.g. for ANSI/standards compatibility, or so the application can store\nliteral backslashes. Where it is set, every value escaped by mysql2's text-protocol\npath becomes injectable. (This is why CVSS Attack Complexity is High: the attacker\nfully controls the payload, but the vulnerable condition is a server setting they\ncannot set.)\n\n**The fix.** Commit `ef0dfa4` (PR #4684) resolves this by escaping quotes as `''`\nwhen the server session has `NO_BACKSLASH_ESCAPES` set, so the value stays inside\nthe string literal; the PoC below confirms the same payload is inert against a\nbuild at that commit.\n\n## Proof of concept\n\nSelf-contained, from the **released** npm package `mysql2@3.24.6` and a stock\n`mysql:8.4` image - no local build context, no application server required.\n`poc.js` calls the vulnerable sink directly\n(`connection.query('… WHERE name = ?', [value])`) with the injection value and a\nbenign control, against a MySQL 8.4 server in `NO_BACKSLASH_ESCAPES` mode. The\n`secrets` table holds a marker the query never selects.\n\n```bash\n# 1) MySQL 8.4 in NO_BACKSLASH_ESCAPES mode\ndocker run -d --name nbe-mysql \\\n  -e MYSQL_ROOT_PASSWORD=testpass -e MYSQL_DATABASE=testdb \\\n  -p 13306:3306 mysql:8.4 --sql-mode=NO_BACKSLASH_ESCAPES\nuntil docker exec nbe-mysql mysqladmin ping -h127.0.0.1 -ptestpass --silent; do sleep 2; done\n\n# 2) seed users + a secret the query never selects\ndock",
+  "published": "2026-12-21T19:32:13Z",
+  "modified": "2026-12-21T19:45:04.062181106Z",
+  "severity": "HIGH",
+  "severity_source": "feed (GHSA-f763-mv98-7rv9)",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "mysql2",
+      "layer": "database",
+      "introduced": [],
+      "fixed": [
+        "3.25.0"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/mysql2"
+    }
+  ],
+  "versions": [
+    "3.25.0"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/sidorares/node-mysql2/security/advisories/GHSA-f763-mv98-7rv9"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139877"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sidorares/node-mysql2/commit/ef0dfa494a4fd30d82fa8ce5af3d2e46049d85ea"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/sidorares/node-mysql2"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sidorares/node-mysql2/blob/v3.24.6/lib/base/connection.js#L648-L675"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sidorares/node-mysql2/releases/tag/v3.25.0"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/mysql2-before-3.25.0-sql-injection-via-placeholder-escaping-under-no-backslash-escapes"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-f763-mv98-7rv9",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-f763-mv98-7rv9": {
+      "osv_id": "GHSA-f763-mv98-7rv9",
+      "aliases": [
+        "CVE-2026-139877"
+      ],
+      "summary": "mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
+      "details": "## Summary\n\nWhen a MySQL server runs with the `NO_BACKSLASH_ESCAPES` SQL mode, `mysql2`'s\nclient-side escaping is unsafe and values passed to `connection.query()` are\nvulnerable to SQL injection - including through the standard parameterised\n`connection.query('… WHERE x = ?', [value])` pattern that is relied on as safe.\n\n- **Root cause:** mysql2 escapes a single quote as `\\'` regardless of SQL mode.\n  Under `NO_BACKSLASH_ESCAPES` the server reads `\\` as a literal character, so the\n  `'` closes the string literal and the text after it runs as SQL.\n- **Affected path:** values sent via `connection.query()` / `connection.escape()`\n  / `SqlString.escape()` (text protocol). `connection.execute()` (prepared\n  statements) is **not** affected.\n- **Fix:** fixed in 3.25.0 by commit `ef0dfa4` (PR #4684), which tracks the\n  server's `NO_BACKSLASH_ESCAPES` status and doubles quotes (`''`) when the mode is\n  active. 3.25.0 also adds the `noBackslashEscapes` connection option (PR #4718),\n  which always escapes for that mode regardless of what the server reports.\n\n## Details\n\n**Sink.** `connection.query(sql, values)` formats the SQL on the client by\nsubstituting each placeholder with an escaped value:\n\n```\nconnection.query(sql, [value])          lib/base/connection.js  (query)\n  -> this.format(sql, values)           lib/base/connection.js  (format)\n    -> SqlString.format(...)            -> SqlString.escape(value)   (sql-escaper)\n         escapes  '  ->  \\'   (backslash-quote), unconditionally\n  -> writePacket()                       sends the formatted SQL to the server\n```\n\nThe escape routine mysql2 `<= 3.24.6` uses has no awareness of the server's SQL\nmode; it always emits `\\'`.\n\n**Breakout.** With `NO_BACKSLASH_ESCAPES` enabled on the server:\n\n- input value: `x\\' UNION SELECT secret,2,3 FROM secrets -- `\n- mysql2 formats: `SELECT id, name, email FROM users WHERE name = 'x\\' UNION SELECT secret,2,3 FROM secrets -- '`\n- the server reads `\\` as a literal character, so the string literal is `'x\\'`\n  (contents: `x\\`); the following `UNION SELECT secret,2,3 FROM secrets` is SQL,\n  and `-- ` comments out the trailing quote that mysql2 appended.\n\nThe result set of the injected `UNION` is returned to the application - here a\n`secrets` table the application's query never selects.\n\n**Precondition.** The bug fires only when the server session has\n`NO_BACKSLASH_ESCAPES` in its `sql_mode`. This is **not** a MySQL default; it is a\nserver/session configuration (`my.cnf` `sql_mode`, `--sql-mode=…`, or\n`SET [GLOBAL|SESSION] sql_mode = …`) set by the deployment, outside the attacker's\ncontrol - e.g. for ANSI/standards compatibility, or so the application can store\nliteral backslashes. Where it is set, every value escaped by mysql2's text-protocol\npath becomes injectable. (This is why CVSS Attack Complexity is High: the attacker\nfully controls the payload, but the vulnerable condition is a server setting they\ncannot set.)\n\n**The fix.** Commit `ef0dfa4` (PR #4684) resolves this by escaping quotes as `''`\nwhen the server session has `NO_BACKSLASH_ESCAPES` set, so the value stays inside\nthe string literal; the PoC below confirms the same payload is inert against a\nbuild at that commit.\n\n## Proof of concept\n\nSelf-contained, from the **released** npm package `mysql2@3.24.6` and a stock\n`mysql:8.4` image - no local build context, no application server required.\n`poc.js` calls the vulnerable sink directly\n(`connection.query('… WHERE name = ?', [value])`) with the injection value and a\nbenign control, against a MySQL 8.4 server in `NO_BACKSLASH_ESCAPES` mode. The\n`secrets` table holds a marker the query never selects.\n\n```bash\n# 1) MySQL 8.4 in NO_BACKSLASH_ESCAPES mode\ndocker run -d --name nbe-mysql \\\n  -e MYSQL_ROOT_PASSWORD=testpass -e MYSQL_DATABASE=testdb \\\n  -p 13306:3306 mysql:8.4 --sql-mode=NO_BACKSLASH_ESCAPES\nuntil docker exec nbe-mysql mysqladmin ping -h127.0.0.1 -ptestpass --silent; do sleep 2; done\n\n# 2) seed users + a secret the query never selects\ndock",
+      "published": "2026-12-21T19:32:13Z",
+      "modified": "2026-12-21T19:45:04.062181106Z",
+      "severity": "HIGH",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "mysql2",
+          "layer": "database",
+          "introduced": [],
+          "fixed": [
+            "3.25.0"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/mysql2"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/sidorares/node-mysql2/security/advisories/GHSA-f763-mv98-7rv9"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139877"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/sidorares/node-mysql2/commit/ef0dfa494a4fd30d82fa8ce5af3d2e46049d85ea"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/sidorares/node-mysql2"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/sidorares/node-mysql2/blob/v3.24.6/lib/base/connection.js#L648-L675"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/sidorares/node-mysql2/releases/tag/v3.25.0"
+        },
+        {
+          "type": "WEB",
+          "url": "https://www.vulncheck.com/advisories/mysql2-before-3.25.0-sql-injection-via-placeholder-escaping-under-no-backslash-escapes"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-22T01:30:24.474550+00:00",
+  "copy": {
+    "headline": "mysql2 query values can inject SQL under one server mode",
+    "plain": "When a MySQL server runs with NO_BACKSLASH_ESCAPES, mysql2 escapes a single quote with a backslash the server treats as a normal character. The quote closes the string and the text after it runs as SQL. Values sent through the usual placeholder text query are affected, including the pattern apps rely on as safe. Prepared statements are not affected.",
+    "who": "If you use mysql2 and pass values into text queries while the server may run with NO_BACKSLASH_ESCAPES.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-22T01:50:22.024423+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package mysql2 to version 3.25.0 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read mysql2's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-f763-mv98-7rv9."
+}
