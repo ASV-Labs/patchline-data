@@ -2,6 +2,7 @@
   "id": "GHSA-5554-xpxf-j3jr",
   "osv_id": "GHSA-5554-xpxf-j3jr",
   "aliases": [
+    "BIT-mongoose-2026-142597",
     "CVE-2026-142597"
   ],
   "cves": [
@@ -10,7 +11,7 @@
   "feed_summary": "Mongoose: sanitizeProjection does not strip projection expressions, allowing field values to be read under other keys",
   "feed_details": "### Summary\n\nMongoose's `sanitizeProjection` option is meant to make untrusted query projections safe by converting projection values to numbers. In Mongoose 5.13 through 7.x it only converted values that were **strings**. Projection values that are objects or arrays are aggregation expressions in MongoDB 4.4+, and they were passed to MongoDB unchanged. As a result, an attacker who controls projection values can still:\n\n- copy any field's value into another key, for example `{ name: { $concat: ['$password'] } }` or `{ name: ['$$ROOT'] }`\n- read index or sort key values with `$meta: 'indexKey'` or `$meta: 'sortKey'`\n- run server-side JavaScript with `$function`, if the MongoDB server has server-side JavaScript enabled, which is the default\n\nSeparately, if casting an `$elemMatch` projection failed, Mongoose silently dropped the **entire** projection. The query then returned every field, including fields with schema-level `select: false`. This happens with or without `sanitizeProjection`.\n\n### Details\n\n### 1. Expressions pass through `sanitizeProjection`\n\n```javascript\nmongoose.set('sanitizeProjection', true);\n\nconst User = mongoose.model('User', new Schema({\n  name: String,\n  password: { type: String, select: false }\n}));\n\n// Strings are converted to `1`, as documented: `name` is returned as-is\nawait User.findOne().select({ name: '$password' });\n\n// But object and array expressions are not\nawait User.findOne().select({ name: { $concat: ['$password'] } }); // { name: '<password hash>' }\nawait User.findOne().select({ name: ['$$ROOT'] });                 // { name: [<entire document>] }\nawait User.findOne().select({ name: { $function: { body: 'function(p) { return p; }', args: ['$password'], lang: 'js' } } });\n```\n\nThis defeats the pattern of letting users choose which fields to return from an allowlist of keys while relying on `sanitizeProjection` to neutralize the values. It also gets around application-level output filtering, like `toJSON()` transforms that delete `password`, because the secret comes back under a different key.\n\nOther expression forms that also passed through:\n\n- `$slice` with an expression argument, like `{ tags: { $slice: ['$otherArray', 1] } }`\n- nested objects, like `{ profile: { bio: '$password' } }`\n- `$meta` values other than `textScore`, like `{ name: { $meta: 'sortKey' } }` combined with `sort({ password: 1 })`\n\n### 2. `$elemMatch` cast errors drop the whole projection\n\n```javascript\nawait User.findOne().select({ name: { x: 1, $elemMatch: { $eq: 'test' } } });\n// { name: 'test', password: '<password hash>', ... }\n```\n\n`Query#_castFields()` returned the cast error instead of throwing it. `_optionsForExec()` then stored that error as the query's projection, and `_fieldsForExec()` ignored it, so no projection was sent to MongoDB. Every field came back, including fields excluded with `select: false`.\n\n### Proof of concept\n\n```javascript\nmongoose.set('sanitizeProjection', true);\n\nconst User = mongoose.model('User', new Schema({\n  name: String,\n  password: { type: String, select: false }\n}));\n\n// Strings are converted to `1`, as documented: `name` is returned as-is\nawait User.findOne().select({ name: '$password' });\n\n// But object and array expressions are not\nawait User.findOne().select({ name: { $concat: ['$password'] } }); // { name: '<password hash>' }\nawait User.findOne().select({ name: ['$$ROOT'] });                 // { name: [<entire document>] }\nawait User.findOne().select({ name: { $function: { body: 'function(p) { return p; }', args: ['$password'], lang: 'js' } } });\n\nawait User.findOne().select({ name: { x: 1, $elemMatch: { $eq: 'test' } } });\n// { name: 'test', password: '<password hash>', ... }\n```\n\n### Impact\n\nApplications are affected if they pass user-controlled data into `select()`, `find(filter, projection)`, or the `projection` option, and rely on `sanitizeProjection` to make it safe. An attacker can read any field of the matched documents, including fields the application meant to hide. I",
   "published": "2026-12-09T23:02:46Z",
-  "modified": "2026-12-09T23:15:16.084770215Z",
+  "modified": "2026-12-23T16:17:14.035647591Z",
   "severity": "MODERATE",
   "severity_source": "feed (GHSA-5554-xpxf-j3jr)",
   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L",
@@ -22,10 +23,10 @@
       "package": "mongoose",
       "layer": "database",
       "introduced": [],
-      "fixed": [],
-      "last_affected": [
+      "fixed": [
         "6.13.13"
       ],
+      "last_affected": [],
       "purl": "pkg:npm/mongoose"
     },
     {
@@ -117,12 +118,13 @@
     "GHSA-5554-xpxf-j3jr": {
       "osv_id": "GHSA-5554-xpxf-j3jr",
       "aliases": [
+        "BIT-mongoose-2026-142597",
         "CVE-2026-142597"
       ],
       "summary": "Mongoose: sanitizeProjection does not strip projection expressions, allowing field values to be read under other keys",
       "details": "### Summary\n\nMongoose's `sanitizeProjection` option is meant to make untrusted query projections safe by converting projection values to numbers. In Mongoose 5.13 through 7.x it only converted values that were **strings**. Projection values that are objects or arrays are aggregation expressions in MongoDB 4.4+, and they were passed to MongoDB unchanged. As a result, an attacker who controls projection values can still:\n\n- copy any field's value into another key, for example `{ name: { $concat: ['$password'] } }` or `{ name: ['$$ROOT'] }`\n- read index or sort key values with `$meta: 'indexKey'` or `$meta: 'sortKey'`\n- run server-side JavaScript with `$function`, if the MongoDB server has server-side JavaScript enabled, which is the default\n\nSeparately, if casting an `$elemMatch` projection failed, Mongoose silently dropped the **entire** projection. The query then returned every field, including fields with schema-level `select: false`. This happens with or without `sanitizeProjection`.\n\n### Details\n\n### 1. Expressions pass through `sanitizeProjection`\n\n```javascript\nmongoose.set('sanitizeProjection', true);\n\nconst User = mongoose.model('User', new Schema({\n  name: String,\n  password: { type: String, select: false }\n}));\n\n// Strings are converted to `1`, as documented: `name` is returned as-is\nawait User.findOne().select({ name: '$password' });\n\n// But object and array expressions are not\nawait User.findOne().select({ name: { $concat: ['$password'] } }); // { name: '<password hash>' }\nawait User.findOne().select({ name: ['$$ROOT'] });                 // { name: [<entire document>] }\nawait User.findOne().select({ name: { $function: { body: 'function(p) { return p; }', args: ['$password'], lang: 'js' } } });\n```\n\nThis defeats the pattern of letting users choose which fields to return from an allowlist of keys while relying on `sanitizeProjection` to neutralize the values. It also gets around application-level output filtering, like `toJSON()` transforms that delete `password`, because the secret comes back under a different key.\n\nOther expression forms that also passed through:\n\n- `$slice` with an expression argument, like `{ tags: { $slice: ['$otherArray', 1] } }`\n- nested objects, like `{ profile: { bio: '$password' } }`\n- `$meta` values other than `textScore`, like `{ name: { $meta: 'sortKey' } }` combined with `sort({ password: 1 })`\n\n### 2. `$elemMatch` cast errors drop the whole projection\n\n```javascript\nawait User.findOne().select({ name: { x: 1, $elemMatch: { $eq: 'test' } } });\n// { name: 'test', password: '<password hash>', ... }\n```\n\n`Query#_castFields()` returned the cast error instead of throwing it. `_optionsForExec()` then stored that error as the query's projection, and `_fieldsForExec()` ignored it, so no projection was sent to MongoDB. Every field came back, including fields excluded with `select: false`.\n\n### Proof of concept\n\n```javascript\nmongoose.set('sanitizeProjection', true);\n\nconst User = mongoose.model('User', new Schema({\n  name: String,\n  password: { type: String, select: false }\n}));\n\n// Strings are converted to `1`, as documented: `name` is returned as-is\nawait User.findOne().select({ name: '$password' });\n\n// But object and array expressions are not\nawait User.findOne().select({ name: { $concat: ['$password'] } }); // { name: '<password hash>' }\nawait User.findOne().select({ name: ['$$ROOT'] });                 // { name: [<entire document>] }\nawait User.findOne().select({ name: { $function: { body: 'function(p) { return p; }', args: ['$password'], lang: 'js' } } });\n\nawait User.findOne().select({ name: { x: 1, $elemMatch: { $eq: 'test' } } });\n// { name: 'test', password: '<password hash>', ... }\n```\n\n### Impact\n\nApplications are affected if they pass user-controlled data into `select()`, `find(filter, projection)`, or the `projection` option, and rely on `sanitizeProjection` to make it safe. An attacker can read any field of the matched documents, including fields the application meant to hide. I",
       "published": "2026-12-09T23:02:46Z",
-      "modified": "2026-12-09T23:15:16.084770215Z",
+      "modified": "2026-12-23T16:17:14.035647591Z",
       "severity": "MODERATE",
       "severity_source": "feed",
       "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L",
@@ -132,10 +134,10 @@
           "package": "mongoose",
           "layer": "database",
           "introduced": [],
-          "fixed": [],
-          "last_affected": [
+          "fixed": [
             "6.13.13"
           ],
+          "last_affected": [],
           "purl": "pkg:npm/mongoose"
         },
         {
@@ -213,12 +215,12 @@
   "first_seen": "2026-12-10T01:30:19.785483+00:00",
   "copy": {
     "headline": "Mongoose lets attackers read hidden fields through query projections",
-    "plain": "Mongoose's sanitizeProjection option is meant to make untrusted query projections safe by converting values to numbers, but it only converted strings. Object and array values are aggregation expressions and were passed to the database unchanged. An attacker who controls those values can copy any field into another key, read index or sort keys, and run server-side JavaScript if the database allows it by default. If casting an element-match projection fails, Mongoose can also drop the entire projection and return every field, including fields the schema hides.",
-    "who": "If you use mongoose and let untrusted input set query projections, or use element-match projections that can fail to cast.",
+    "plain": "Mongoose's sanitizeProjection option is meant to make untrusted query projections safe by turning their values into numbers, but it only did that for strings. Object and array values were passed to the database unchanged, so an attacker who controls them can copy any field value into another key, read index or sort keys, and run server-side JavaScript if the database has that enabled, which is the default. Separately, if casting an elemMatch projection fails, Mongoose drops the whole projection and the query returns every field, including fields that are normally hidden.",
+    "who": "If you use mongoose and pass outside data into query projections, or rely on projections to keep sensitive fields hidden.",
     "urgency": "this-week",
     "source": "agent",
-    "written_at": "2026-12-10T01:50:17.264318+00:00",
+    "written_at": "2026-12-23T19:50:22.926978+00:00",
     "writer": "patchline-agent (Hermes)"
   },
-  "fix_prompt": "In this project, upgrade the npm package mongoose to the patched release for the major line this project uses: 7.8.14, 8.24.10, 9.12.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read mongoose's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Some older release lines of mongoose have no fix; if this project is on one, move to a fixed line instead. Advisory: GHSA-5554-xpxf-j3jr."
+  "fix_prompt": "In this project, upgrade the npm package mongoose to the patched release for the major line this project uses: 6.13.13, 7.8.14, 8.24.10, 9.12.2. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read mongoose's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-5554-xpxf-j3jr."
 }
