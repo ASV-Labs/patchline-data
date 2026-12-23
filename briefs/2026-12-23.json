@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T13:50:22.852388+00:00",
+  "new_since": "2026-12-22T13:50:22.393414+00:00",
+  "quiet": false,
+  "new": [
+    "GHSA-6746-99mh-37fc",
+    "GHSA-q747-mqgr-4gh7",
+    "GHSA-8g6g-w2rq-xcmc",
+    "GHSA-fchq-xxfc-3c5m"
+  ],
+  "top": "GHSA-p4f5-76q4-ffq7",
+  "hardening": "ssrf",
+  "counts": {
+    "new_24h": 4,
+    "last_7d": 9,
+    "library": 383
+  }
+}
