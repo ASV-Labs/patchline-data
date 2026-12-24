@@ -1,6 +1,18 @@
 {
  "runs": [
   {
+   "run_id": "20261224T195023Z",
+   "label": "scheduled",
+   "started": "2026-12-24T19:50:23.337736+00:00",
+   "finished": "2026-12-24T19:50:23.444140+00:00",
+   "date_pt": "2026-12-24",
+   "new": 0,
+   "written": 0,
+   "rejected": 0,
+   "model": "rejected-whole-reply",
+   "brief": false
+  },
+  {
    "run_id": "20261224T135023Z",
    "label": "scheduled",
    "started": "2026-12-24T13:50:23.223209+00:00",
