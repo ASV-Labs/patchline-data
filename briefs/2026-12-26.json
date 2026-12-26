@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T13:50:24.347389+00:00",
+  "new_since": "2026-12-25T13:50:23.665061+00:00",
+  "quiet": true,
+  "new": [],
+  "top": "GHSA-p4f5-76q4-ffq7",
+  "hardening": "upload-limits",
+  "counts": {
+    "new_24h": 0,
+    "last_7d": 6,
+    "library": 383
+  }
+}
