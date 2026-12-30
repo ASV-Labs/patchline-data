@@ -1,0 +1,129 @@
+{
+  "id": "GHSA-h4px-73qx-fmc4",
+  "osv_id": "GHSA-h4px-73qx-fmc4",
+  "aliases": [
+    "CVE-2026-161966"
+  ],
+  "cves": [
+    "CVE-2026-161966"
+  ],
+  "feed_summary": "node-tar: On Windows, extract() writes a file through a symbolic link whose target does not exist",
+  "feed_details": "### Summary\n\nSince 8.2.0, `extract()` and `extractSync()` make each file with an open that has `O_EXCL`, and call `lstat` only when that open fails with `EEXIST`. On Windows this open follows a symbolic link whose target does not exist. The target is created, the content is written there, and the link stays. No warning is given. 8.1.12 removes the link and writes a regular file at the path of the entry.\n\n### Classification\n\n- Type: file written through a symbolic link. CWE-59: Improper Link Resolution Before File Access.\n- Package: `tar` (npm), `extract()` and `extractSync()`, default options.\n- Boundary crossed: README.md:1616 at v8.2.1, section \"What `extract()` does\": \"No entry is extracted through a symbolic link.\" README.md:289-291, in the notes for an `ExtractFS`, says of the open with `O_EXCL`: \"That `open` must fail with the error code `EEXIST` if an object of any type is at the path, also a symbolic link.\"\n- Who can do it: the author of an archive. Cases 1 to 3 below need only archives. Cases 4 and 5 need a link that the extraction directory already has.\n- Setting: Windows. The file entry is smaller than 512 KiB. In cases 1 to 3 the process that extracts can make symbolic links (an administrator, or Developer Mode).\n- A `filter` that refuses link entries (README, \"What you must do\", item 2) stops cases 1 to 3 (read, not run). Cases 4 and 5 have no link in the archive.\n- No other process acts during the extraction. The link is at the path before the open, from the archive or from the directory.\n\n### Details\n\n### Root cause\n\nLines at v8.2.1:\n\n- src/write-flag.ts:56, `newFileFlags`: the flag for a new file gets `O_EXCL` on each platform. On Windows the flag is a number, and so gets `O_EXCL`, for a size below 512 KiB (src/write-flag.ts:12, :36).\n- src/unpack.ts:706-714 (`extract`) and :1042-1052 (`extractSync`): the file is opened with that flag before any `lstat` of the path. The `lstat`, the `keep` and `newer` checks, and the removal of an object at the path run only after `EEXIST`.\n- libuv opens `O_CREAT | O_EXCL` on Windows with `CREATE_NEW` (src/win/fs.c, `fs__open`) and without `FILE_FLAG_OPEN_REPARSE_POINT`, so Windows resolves the link. A target that exists gives `EEXIST`. A target that does not exist is created. The Node.js documentation of the file system flags states the refusal of a link for POSIX only: \"On POSIX, if the path is a symbolic link, using `O_EXCL` returns an error even if the link is to a path that does not exist.\"\n- Commit f259207 added the open with `!win32 &&` in `newFileFlags`. Commit d1fdefd removed that condition: \"On Windows, libuv gives EEXIST for an open with O_EXCL of a path that is a file or a directory.\"\n- test/extract-security.test.ts:487 skips the group \"the open of a new file\" on Windows. Its test \"a raced-in symlink to no file makes no target\" (:531) checks this case on the other systems.\n\n### Proof of concept\n\n### Steps\n\nOn Windows, in an empty directory, as a user who can make symbolic links: run `npm install tar@8.2.1`, save the script as `poc.mjs`, run `node poc.mjs`. Repeat with `tar@8.1.12`.\n\n```js\nimport fs from 'node:fs'\nimport path from 'node:path'\nimport { createRequire } from 'node:module'\nimport { extract } from 'tar'\n\n// One ustar header and its content.\nconst entry = (name, type, body = '', link = '') => {\n  const b = Buffer.alloc(512)\n  const oct = (n, w) => n.toString(8).padStart(w - 1, '0') + '\\0'\n  b.write(name, 0)\n  b.write(oct(0o644, 8), 100)\n  b.write(oct(body.length, 12), 124)\n  b.write(oct(0, 12), 136)\n  b.write('        ', 148)\n  b.write(type, 156)\n  b.write(link, 157)\n  b.write('ustar\\x0000', 257)\n  b.write(oct(b.reduce((a, x) => a + x, 0), 7), 148)\n  return Buffer.concat([b, Buffer.from(body.padEnd(Math.ceil(body.length / 512) * 512, '\\0'))])\n}\nconst FILE = '0', LINK = '2', DIR = '5'\nconst root = path.resolve('poc-dir')\nfs.rmSync(root, { recursive: true, force: true })\nconst dir = (...p) => {\n  const d = path.join(root, ...p)\n  fs.mkdirSync(d, { recursive:",
+  "published": "2026-12-30T00:44:21Z",
+  "modified": "2026-12-30T01:00:04.515270428Z",
+  "severity": "LOW",
+  "severity_source": "feed (GHSA-h4px-73qx-fmc4)",
+  "cvss": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "tar",
+      "layer": "build-and-tooling",
+      "introduced": [
+        "8.2.0"
+      ],
+      "fixed": [
+        "8.2.2"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/tar"
+    }
+  ],
+  "versions": [
+    "8.2.0",
+    "8.2.2"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-h4px-73qx-fmc4"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161966"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/isaacs/node-tar/commit/83a94584b0e96770d4a9c9bd7d73fd799350bcef"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/isaacs/node-tar"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/isaacs/node-tar/releases/tag/v8.2.2"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-h4px-73qx-fmc4",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-h4px-73qx-fmc4": {
+      "osv_id": "GHSA-h4px-73qx-fmc4",
+      "aliases": [
+        "CVE-2026-161966"
+      ],
+      "summary": "node-tar: On Windows, extract() writes a file through a symbolic link whose target does not exist",
+      "details": "### Summary\n\nSince 8.2.0, `extract()` and `extractSync()` make each file with an open that has `O_EXCL`, and call `lstat` only when that open fails with `EEXIST`. On Windows this open follows a symbolic link whose target does not exist. The target is created, the content is written there, and the link stays. No warning is given. 8.1.12 removes the link and writes a regular file at the path of the entry.\n\n### Classification\n\n- Type: file written through a symbolic link. CWE-59: Improper Link Resolution Before File Access.\n- Package: `tar` (npm), `extract()` and `extractSync()`, default options.\n- Boundary crossed: README.md:1616 at v8.2.1, section \"What `extract()` does\": \"No entry is extracted through a symbolic link.\" README.md:289-291, in the notes for an `ExtractFS`, says of the open with `O_EXCL`: \"That `open` must fail with the error code `EEXIST` if an object of any type is at the path, also a symbolic link.\"\n- Who can do it: the author of an archive. Cases 1 to 3 below need only archives. Cases 4 and 5 need a link that the extraction directory already has.\n- Setting: Windows. The file entry is smaller than 512 KiB. In cases 1 to 3 the process that extracts can make symbolic links (an administrator, or Developer Mode).\n- A `filter` that refuses link entries (README, \"What you must do\", item 2) stops cases 1 to 3 (read, not run). Cases 4 and 5 have no link in the archive.\n- No other process acts during the extraction. The link is at the path before the open, from the archive or from the directory.\n\n### Details\n\n### Root cause\n\nLines at v8.2.1:\n\n- src/write-flag.ts:56, `newFileFlags`: the flag for a new file gets `O_EXCL` on each platform. On Windows the flag is a number, and so gets `O_EXCL`, for a size below 512 KiB (src/write-flag.ts:12, :36).\n- src/unpack.ts:706-714 (`extract`) and :1042-1052 (`extractSync`): the file is opened with that flag before any `lstat` of the path. The `lstat`, the `keep` and `newer` checks, and the removal of an object at the path run only after `EEXIST`.\n- libuv opens `O_CREAT | O_EXCL` on Windows with `CREATE_NEW` (src/win/fs.c, `fs__open`) and without `FILE_FLAG_OPEN_REPARSE_POINT`, so Windows resolves the link. A target that exists gives `EEXIST`. A target that does not exist is created. The Node.js documentation of the file system flags states the refusal of a link for POSIX only: \"On POSIX, if the path is a symbolic link, using `O_EXCL` returns an error even if the link is to a path that does not exist.\"\n- Commit f259207 added the open with `!win32 &&` in `newFileFlags`. Commit d1fdefd removed that condition: \"On Windows, libuv gives EEXIST for an open with O_EXCL of a path that is a file or a directory.\"\n- test/extract-security.test.ts:487 skips the group \"the open of a new file\" on Windows. Its test \"a raced-in symlink to no file makes no target\" (:531) checks this case on the other systems.\n\n### Proof of concept\n\n### Steps\n\nOn Windows, in an empty directory, as a user who can make symbolic links: run `npm install tar@8.2.1`, save the script as `poc.mjs`, run `node poc.mjs`. Repeat with `tar@8.1.12`.\n\n```js\nimport fs from 'node:fs'\nimport path from 'node:path'\nimport { createRequire } from 'node:module'\nimport { extract } from 'tar'\n\n// One ustar header and its content.\nconst entry = (name, type, body = '', link = '') => {\n  const b = Buffer.alloc(512)\n  const oct = (n, w) => n.toString(8).padStart(w - 1, '0') + '\\0'\n  b.write(name, 0)\n  b.write(oct(0o644, 8), 100)\n  b.write(oct(body.length, 12), 124)\n  b.write(oct(0, 12), 136)\n  b.write('        ', 148)\n  b.write(type, 156)\n  b.write(link, 157)\n  b.write('ustar\\x0000', 257)\n  b.write(oct(b.reduce((a, x) => a + x, 0), 7), 148)\n  return Buffer.concat([b, Buffer.from(body.padEnd(Math.ceil(body.length / 512) * 512, '\\0'))])\n}\nconst FILE = '0', LINK = '2', DIR = '5'\nconst root = path.resolve('poc-dir')\nfs.rmSync(root, { recursive: true, force: true })\nconst dir = (...p) => {\n  const d = path.join(root, ...p)\n  fs.mkdirSync(d, { recursive:",
+      "published": "2026-12-30T00:44:21Z",
+      "modified": "2026-12-30T01:00:04.515270428Z",
+      "severity": "LOW",
+      "severity_source": "feed",
+      "cvss": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "tar",
+          "layer": "build-and-tooling",
+          "introduced": [
+            "8.2.0"
+          ],
+          "fixed": [
+            "8.2.2"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/tar"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-h4px-73qx-fmc4"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161966"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/isaacs/node-tar/commit/83a94584b0e96770d4a9c9bd7d73fd799350bcef"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/isaacs/node-tar"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/isaacs/node-tar/releases/tag/v8.2.2"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-30T01:30:56.375253+00:00",
+  "copy": {
+    "headline": "tar on Windows writes files through a link to a missing target",
+    "plain": "On Windows, tar follows a symbolic link whose target does not exist, creates that target, and writes the archive entry there. The link stays and no warning is given. The author of an archive can do this when the extracting process may create symbolic links. Some cases instead need a link already in the extraction folder, and the file entry must be smaller than 512 KiB.",
+    "who": "If you use tar to extract archives on Windows.",
+    "urgency": "when-convenient",
+    "source": "agent",
+    "written_at": "2026-12-30T01:50:53.827897+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package tar to version 8.2.2 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read tar's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-h4px-73qx-fmc4."
+}

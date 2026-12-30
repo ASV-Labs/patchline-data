@@ -1,0 +1,124 @@
+{
+  "id": "GHSA-p4w4-63wp-74wq",
+  "osv_id": "GHSA-p4w4-63wp-74wq",
+  "aliases": [
+    "CVE-2026-162100"
+  ],
+  "cves": [
+    "CVE-2026-162100"
+  ],
+  "feed_summary": "node-tar: Trailing-slash regular-file header coerced to Directory discards native size, smuggling body bytes as extra entries past GNU tar",
+  "feed_details": "## Summary\nWhen a ustar header declares typeflag `0` (regular file) but has a name ending in `/`, node-tar reclassifies it to a Directory and then force-zeros its size, discarding the non-zero native ustar size field. The parser then interprets the bytes the header declared as its body as the NEXT header blocks, surfacing entries that both GNU tar and Python `tarfile` hide. Because npm extracts packages with node-tar, a supply-chain audit scanner built on GNU tar or Python sees a benign archive while `npm install` (node-tar) extracts the smuggled files.\n\n## Root Cause\nIn `src/header.ts`:\n- Lines 140-141: `if (this.#type === '0' && this.path.slice(-1) === '/') { this.#type = '5' }` coerces a trailing-slash regular file to Directory.\n- Lines 149-151: `if (this.#type === '5') { this.size = 0 }` force-zeros the size, discarding the native ustar size field.\n\nThe abort guard in `src/parser.ts:361-366` — `(size && noBodyTypes.has(type)) || (type === 'Directory' && ex?.size)` — only fires on a **PAX-supplied** `ex.size`. By the time it runs, `header.size` is already `0` (zeroed at header.ts:150) and `ex?.size` is `undefined` (no PAX header present), so neither disjunct is truthy. The native-size path is unguarded.\n\n## Impact\nInterpretation differential (CWE-436): node-tar reads MORE entries than both GNU tar 1.35 and Python `tarfile`, all three reading the archive cleanly with no error or warning. This violates node-tar's own documented invariant (README §\"Archives that tar programs read in different ways\"). A scanner/extractor pipeline where node-tar is the extractor (e.g. npm) and the scanner uses GNU/Python lets an attacker smuggle files (e.g. a `postinstall.js` or a `.bin` script) past the audit.\n\n## Proof of Concept\nCarrier header: name=`pkg/`, typeflag=`0`, native size field = octal(1024); immediately followed by two crafted 512-byte headers (`pkg/.bin/evil`, `pkg/postinstall.js`) occupying the region the carrier declared as its 1024-byte body; then end blocks.\n\n```\nnode-tar : pkg/package.json, pkg/(Directory), pkg/.bin/evil, pkg/postinstall.js   warns=[]   (4 entries)\nGNU 1.35 : pkg/package.json, pkg                                    clean, rc=0    (2 entries)\nPython   : pkg/package.json, pkg/(size=1024)                        clean          (2 entries)\nCONTROL native-type-5 carrier : ALL THREE read 4 entries  -> isolates the 0->5 coercion as the cause\nCONTROL no-slash name 'pkgX'  : ALL THREE read 1 entry (size 1024) -> isolates the trailing slash\n```\nThe two controls prove the divergence is caused specifically by the trailing-slash `0->5` coercion combined with native-size zeroing.\n\n## Attack Chain\n1. **Entry:** malicious npm tarball parsed by node-tar (`tar.x` / `tar.t`). Carrier header name=`pkg/`, typeflag=`0`, native size=octal(1024).\n   - Guard: none at entry — any consumer parsing an untrusted tar is reachable, unauthenticated.\n   - Bypass proof: no auth or configuration required.\n2. **Check:** `src/parser.ts:361-366` abort for \"Directory entry with a body\".\n   - Guard: `(size && noBodyTypes.has(type)) || (type === 'Directory' && ex?.size)`.\n   - Bypass proof: `header.size` already `0` (zeroed at header.ts:150) and `ex?.size` is `undefined` (no PAX) -> both disjuncts falsy -> no abort.\n3. **Processing:** `header.ts:140` coerces `0`->`5` (trailing slash); `header.ts:150` sets `size=0`; parser `#remain=#blockRemain=0` (parser.ts:382-383).\n   - Guard: none.\n   - Bypass proof: control archive with native type `5` reproduces 4 entries across ALL parsers, isolating the coercion.\n4. **Sink:** next `next()` iteration treats offset+512 as a fresh header -> emits `pkg/.bin/evil`, `pkg/postinstall.js` as real File entries; Unpack extracts them.\n5. **Impact:** files invisible to a GNU-tar/Python-tarfile scanner are extracted by npm -> supply-chain scanner evasion.\n\n## Bypass Evidence\nOn-disk reproduction with external GNU tar 1.35 and Python 3.14.7 `tarfile` (not just the in-process harness), independently rebuilt during final rev",
+  "published": "2026-12-29T23:01:11Z",
+  "modified": "2026-12-29T23:15:06.197531064Z",
+  "severity": "MODERATE",
+  "severity_source": "feed (GHSA-p4w4-63wp-74wq)",
+  "cvss": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:P/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+  "kev": false,
+  "kev_date_added": null,
+  "affected": [
+    {
+      "ecosystem": "npm",
+      "package": "tar",
+      "layer": "build-and-tooling",
+      "introduced": [],
+      "fixed": [
+        "8.0.5"
+      ],
+      "last_affected": [],
+      "purl": "pkg:npm/tar"
+    }
+  ],
+  "versions": [
+    "8.0.5"
+  ],
+  "has_fix": true,
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-p4w4-63wp-74wq"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162100"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/isaacs/node-tar/commit/55ad345be42e4db2c164a2b9beab3b0332132710"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/isaacs/node-tar"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.5"
+    }
+  ],
+  "source": {
+    "name": "OSV.dev / GitHub Advisory Database",
+    "url": "https://osv.dev/vulnerability/GHSA-p4w4-63wp-74wq",
+    "license": "CC-BY-4.0"
+  },
+  "parts": {
+    "GHSA-p4w4-63wp-74wq": {
+      "osv_id": "GHSA-p4w4-63wp-74wq",
+      "aliases": [
+        "CVE-2026-162100"
+      ],
+      "summary": "node-tar: Trailing-slash regular-file header coerced to Directory discards native size, smuggling body bytes as extra entries past GNU tar",
+      "details": "## Summary\nWhen a ustar header declares typeflag `0` (regular file) but has a name ending in `/`, node-tar reclassifies it to a Directory and then force-zeros its size, discarding the non-zero native ustar size field. The parser then interprets the bytes the header declared as its body as the NEXT header blocks, surfacing entries that both GNU tar and Python `tarfile` hide. Because npm extracts packages with node-tar, a supply-chain audit scanner built on GNU tar or Python sees a benign archive while `npm install` (node-tar) extracts the smuggled files.\n\n## Root Cause\nIn `src/header.ts`:\n- Lines 140-141: `if (this.#type === '0' && this.path.slice(-1) === '/') { this.#type = '5' }` coerces a trailing-slash regular file to Directory.\n- Lines 149-151: `if (this.#type === '5') { this.size = 0 }` force-zeros the size, discarding the native ustar size field.\n\nThe abort guard in `src/parser.ts:361-366` — `(size && noBodyTypes.has(type)) || (type === 'Directory' && ex?.size)` — only fires on a **PAX-supplied** `ex.size`. By the time it runs, `header.size` is already `0` (zeroed at header.ts:150) and `ex?.size` is `undefined` (no PAX header present), so neither disjunct is truthy. The native-size path is unguarded.\n\n## Impact\nInterpretation differential (CWE-436): node-tar reads MORE entries than both GNU tar 1.35 and Python `tarfile`, all three reading the archive cleanly with no error or warning. This violates node-tar's own documented invariant (README §\"Archives that tar programs read in different ways\"). A scanner/extractor pipeline where node-tar is the extractor (e.g. npm) and the scanner uses GNU/Python lets an attacker smuggle files (e.g. a `postinstall.js` or a `.bin` script) past the audit.\n\n## Proof of Concept\nCarrier header: name=`pkg/`, typeflag=`0`, native size field = octal(1024); immediately followed by two crafted 512-byte headers (`pkg/.bin/evil`, `pkg/postinstall.js`) occupying the region the carrier declared as its 1024-byte body; then end blocks.\n\n```\nnode-tar : pkg/package.json, pkg/(Directory), pkg/.bin/evil, pkg/postinstall.js   warns=[]   (4 entries)\nGNU 1.35 : pkg/package.json, pkg                                    clean, rc=0    (2 entries)\nPython   : pkg/package.json, pkg/(size=1024)                        clean          (2 entries)\nCONTROL native-type-5 carrier : ALL THREE read 4 entries  -> isolates the 0->5 coercion as the cause\nCONTROL no-slash name 'pkgX'  : ALL THREE read 1 entry (size 1024) -> isolates the trailing slash\n```\nThe two controls prove the divergence is caused specifically by the trailing-slash `0->5` coercion combined with native-size zeroing.\n\n## Attack Chain\n1. **Entry:** malicious npm tarball parsed by node-tar (`tar.x` / `tar.t`). Carrier header name=`pkg/`, typeflag=`0`, native size=octal(1024).\n   - Guard: none at entry — any consumer parsing an untrusted tar is reachable, unauthenticated.\n   - Bypass proof: no auth or configuration required.\n2. **Check:** `src/parser.ts:361-366` abort for \"Directory entry with a body\".\n   - Guard: `(size && noBodyTypes.has(type)) || (type === 'Directory' && ex?.size)`.\n   - Bypass proof: `header.size` already `0` (zeroed at header.ts:150) and `ex?.size` is `undefined` (no PAX) -> both disjuncts falsy -> no abort.\n3. **Processing:** `header.ts:140` coerces `0`->`5` (trailing slash); `header.ts:150` sets `size=0`; parser `#remain=#blockRemain=0` (parser.ts:382-383).\n   - Guard: none.\n   - Bypass proof: control archive with native type `5` reproduces 4 entries across ALL parsers, isolating the coercion.\n4. **Sink:** next `next()` iteration treats offset+512 as a fresh header -> emits `pkg/.bin/evil`, `pkg/postinstall.js` as real File entries; Unpack extracts them.\n5. **Impact:** files invisible to a GNU-tar/Python-tarfile scanner are extracted by npm -> supply-chain scanner evasion.\n\n## Bypass Evidence\nOn-disk reproduction with external GNU tar 1.35 and Python 3.14.7 `tarfile` (not just the in-process harness), independently rebuilt during final rev",
+      "published": "2026-12-29T23:01:11Z",
+      "modified": "2026-12-29T23:15:06.197531064Z",
+      "severity": "MODERATE",
+      "severity_source": "feed",
+      "cvss": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:P/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+      "affected": [
+        {
+          "ecosystem": "npm",
+          "package": "tar",
+          "layer": "build-and-tooling",
+          "introduced": [],
+          "fixed": [
+            "8.0.5"
+          ],
+          "last_affected": [],
+          "purl": "pkg:npm/tar"
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-p4w4-63wp-74wq"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162100"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/isaacs/node-tar/commit/55ad345be42e4db2c164a2b9beab3b0332132710"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/isaacs/node-tar"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.5"
+        }
+      ]
+    }
+  },
+  "first_seen": "2026-12-30T01:30:56.375253+00:00",
+  "copy": {
+    "headline": "tar can extract extra files that GNU tar and Python never list",
+    "plain": "A regular-file header whose name ends in a slash is treated as a directory, and tar then zeroes its size. The bytes that were the file body are read as later archive entries. GNU tar and Python hide those bytes and still read the archive cleanly. Because npm extracts packages with tar, a scanner using those tools can approve an archive that npm writes differently.",
+    "who": "If you install npm packages, or you extract archives that a GNU tar or Python review also checks.",
+    "urgency": "this-week",
+    "source": "agent",
+    "written_at": "2026-12-30T01:50:53.829625+00:00",
+    "writer": "patchline-agent (Hermes)"
+  },
+  "fix_prompt": "In this project, upgrade the npm package tar to version 8.0.5 or later. Update package.json and the lockfile, reinstall dependencies, then run the full test suite and the build. Read tar's release notes between the current version and the target for breaking changes, and change only what the upgrade requires. Advisory: GHSA-p4w4-63wp-74wq."
+}
