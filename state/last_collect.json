@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-30T19:30:56.427247+00:00",
+  "started": "2026-12-31T01:30:56.923728+00:00",
   "rebuild": false,
   "feeds": {
     "cisa_kev": {
@@ -8,16 +8,21 @@
     },
     "osv": {
       "ok": true,
-      "ids": 2694
+      "ids": 2698
     }
   },
-  "new": [],
+  "new": [
+    "GHSA-25qv-j4h4-x525",
+    "GHSA-8862-65x6-997w",
+    "GHSA-rx28-c24h-x234",
+    "GHSA-w7p6-25gg-jppr"
+  ],
   "updated": [],
   "facts_changed": [],
   "withdrawn": [],
   "moved": [],
   "kev_changed": [],
   "errors": [],
-  "finished": "2026-12-30T19:31:00.430093+00:00",
-  "consumed_by": "20261230T195054Z"
+  "finished": "2026-12-31T01:31:00.865778+00:00",
+  "consumed_by": "20261231T015054Z"
 }
