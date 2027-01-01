@@ -1,0 +1,14 @@
+{
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T13:50:55.084895+00:00",
+  "new_since": "2026-12-31T13:50:54.511880+00:00",
+  "quiet": true,
+  "new": [],
+  "top": "GHSA-8862-65x6-997w",
+  "hardening": "supabase-rls",
+  "counts": {
+    "new_24h": 0,
+    "last_7d": 20,
+    "library": 403
+  }
+}
